@@ -379,6 +379,22 @@
 @media(max-width:850px){.information-layout{grid-template-columns:1fr}.section-inner{width:90%}.exhibition-showcase{margin-inline:-5.5%;padding-left:5.5%}}
 @media(max-width:600px){.section{padding-top:58px;padding-bottom:58px}.section-head{display:block;margin-bottom:25px}.section-desc{margin-top:12px}.information-layout{gap:14px}.notice-board,.guide-board,.faq-board{padding:20px}.notice-item{grid-template-columns:78px minmax(0,1fr) 14px;gap:8px;font-size:11px}.guide-grid{gap:0 14px}.exhibition-rail{padding-top:22px}.exhibition-side{padding-top:28px}}
 
+
+/* MEMENTO exhibition schedule and contact refinements */
+.exhibition-side .exhibition-more{display:none!important}
+.exhibition-controls #exhibitionPause,.exhibition-controls #exhibitionPlay{display:none!important}
+.exhibition-status.current{background:#315b4c;color:#fff}
+.show-tag-ended{justify-self:end;border:1px solid rgba(70,64,56,.2);background:rgba(70,64,56,.06);padding:6px 10px;color:#756d63;font-size:9px;letter-spacing:.08em;white-space:nowrap}
+.contact{background:#e3ded4!important;color:var(--ink)!important}
+.contact .section-title,.contact .section-desc{color:var(--ink)!important}
+.contact .contact-lead{color:var(--ink)}
+.contact .contact-small{color:#625a51}
+.contact .field label{color:#554d45}
+.contact .form-note{color:#6d645a}
+.contact .field input,.contact .field select,.contact .field textarea{color:#29231f}
+.contact .field input::placeholder,.contact .field textarea::placeholder{color:#898075}
+@media(max-width:760px){.show-item{grid-template-columns:1fr;gap:9px;padding:20px 8px}.show-tag,.show-tag-ended{justify-self:start}}
+
   </style>
 </head>
 <body>
@@ -440,12 +456,9 @@
             <span class="section-kicker">MEMENTO / PROGRAMME</span>
             <h2>전시</h2>
             <p>모두의 감각과 기억이 머무는 곳.<br>MEMENTO가 기획한 전시와 새로운 예술적 시도를 소개합니다.</p>
-            <a class="exhibition-more" href="#exhibition-calendar">더보기 <b>＋</b></a>
           </div>
           <div class="exhibition-controls">
             <span class="exhibition-count"><b id="exhibitionCurrent">01</b> <i>|</i> <span id="exhibitionTotal">04</span></span>
-            <button type="button" class="exhibition-control" id="exhibitionPause" aria-label="자동 넘김 일시정지">Ⅱ</button>
-            <button type="button" class="exhibition-control" id="exhibitionPlay" aria-label="자동 넘김 재생">▶</button>
             <button type="button" class="exhibition-control" id="exhibitionPrev" aria-label="이전 전시">‹</button>
             <button type="button" class="exhibition-control" id="exhibitionNext" aria-label="다음 전시">›</button>
           </div>
@@ -458,7 +471,7 @@
             </article>
             <article class="exhibition-slide">
               <div class="exhibition-poster poster-sense"><span class="poster-index">SENSORY INSTALLATION / 02</span><strong>손의 감각<br>영혼의 물성</strong><span class="poster-sub">THE TEXTURE OF SOUL</span><span class="poster-poster-date">3012.04.17 — 05.09</span><span class="poster-mark">Ⅱ</span></div>
-              <div class="exhibition-slide-meta"><div><span class="exhibition-status upcoming">전시</span><span class="exhibition-dates">3012.04.17 ~ 3012.05.09</span></div><h3>손의 감각, 영혼의 물성</h3><button class="text-link reserve-trigger" data-show="손의 감각, 영혼의 물성">전시 상세 및 신청 <span>↗</span></button></div>
+              <div class="exhibition-slide-meta"><div><span class="exhibition-status current">진행중</span><span class="exhibition-dates">3012.04.17 ~ 3012.05.09</span></div><h3>손의 감각, 영혼의 물성</h3><button class="text-link reserve-trigger" data-show="손의 감각, 영혼의 물성">전시 상세 및 신청 <span>↗</span></button></div>
             </article>
             <article class="exhibition-slide">
               <div class="exhibition-poster poster-neverland"><span class="poster-index">IMMERSIVE ARCHIVE / 03</span><strong>굿바이,<br>네버랜드</strong><span class="poster-sub">GOODBYE, NEVERLAND</span><span class="poster-poster-date">3012.05.22 — 06.14</span><span class="poster-mark">✳</span></div>
@@ -474,10 +487,11 @@
         <div class="schedule-heading" id="exhibition-calendar"><div><span class="section-kicker">EXHIBITION CALENDAR / 3012</span><h3>전시 일정</h3></div><span class="schedule-note">전시 종료일 및 휴관일을 확인해 주세요.</span></div>
         <div class="filter-row" role="group" aria-label="전시 분류"><button class="filter-btn active" data-filter="all">전체</button><button class="filter-btn" data-filter="current">진행 중</button><button class="filter-btn" data-filter="upcoming">예정 전시</button><button class="filter-btn" data-filter="past">지난 전시</button></div>
         <div class="show-list exhibition-list" id="showList">
-          <article class="show-item" data-category="current"><div class="show-date">03.12<small>3012 / CURRENT</small></div><div class="show-name">기억의 객석 <small>THE SEAT OF MEMORY · 기획전</small></div><div class="show-copy">제1전시실 · 10:00–18:00 · 무료</div><button class="show-tag reserve-trigger" data-show="기억의 객석">관람 신청 ↗</button></article>
-          <article class="show-item" data-category="upcoming"><div class="show-date">04.17<small>3012 / UPCOMING</small></div><div class="show-name">손의 감각, 영혼의 물성 <small>THE TEXTURE OF SOUL · 설치미술</small></div><div class="show-copy">제2전시실 · 10:00–18:00 · 무료</div><button class="show-tag reserve-trigger" data-show="손의 감각, 영혼의 물성">관람 신청 ↗</button></article>
-          <article class="show-item" data-category="upcoming"><div class="show-date">05.22<small>3012 / UPCOMING</small></div><div class="show-name">굿바이, 네버랜드 <small>GOODBYE, NEVERLAND · 미디어아트</small></div><div class="show-copy">프로젝트룸 · 10:00–18:00 · 무료</div><button class="show-tag reserve-trigger" data-show="굿바이, 네버랜드">관람 신청 ↗</button></article>
-        </div>
+          <article class="show-item" data-category="current"><div class="show-date">04.17 — 05.09<small>3012 / NOW ON VIEW</small></div><div class="show-name">손의 감각, 영혼의 물성 <small>THE TEXTURE OF SOUL · 설치미술</small></div><div class="show-copy">제2전시실 · 10:00–18:00 · 무료</div><button class="show-tag reserve-trigger" data-show="손의 감각, 영혼의 물성">관람 신청 ↗</button></article>
+          <article class="show-item" data-category="upcoming"><div class="show-date">05.22 — 06.14<small>3012 / UPCOMING</small></div><div class="show-name">굿바이, 네버랜드 <small>GOODBYE, NEVERLAND · 미디어아트</small></div><div class="show-copy">프로젝트룸 · 10:00–18:00 · 무료</div><button class="show-tag reserve-trigger" data-show="굿바이, 네버랜드">관람 신청 ↗</button></article>
+          <article class="show-item" data-category="upcoming"><div class="show-date">06.26 — 07.19<small>3012 / UPCOMING</small></div><div class="show-name">유리 정원의 잔향 <small>ECHOES IN A GLASS GARDEN · 아카이브 프로젝트</small></div><div class="show-copy">제3전시실 · 10:00–18:00 · 무료</div><button class="show-tag reserve-trigger" data-show="유리 정원의 잔향">관람 신청 ↗</button></article>
+          <article class="show-item" data-category="past"><div class="show-date">03.12 — 04.05<small>3012 / ARCHIVED</small></div><div class="show-name">기억의 객석 <small>THE SEAT OF MEMORY · 기획전</small></div><div class="show-copy">제1전시실 · 전시 종료</div><span class="show-tag show-tag-ended">종료</span></article>
+        </div>  </div>
         <div class="visit-notice"><div><span>VISITOR INFORMATION</span><strong>관람 안내</strong></div><p>운영 시간 10:00–18:00 · 입장 마감 17:30<br>매주 월요일 및 공휴일 휴관 · 전시별 운영 일정은 공지사항을 확인해 주세요.<br>단체 관람 및 접근성 지원은 방문 전 안내 데스크로 문의 바랍니다.</p></div>
       </div>
     </section>

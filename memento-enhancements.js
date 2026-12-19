@@ -30,11 +30,11 @@ const catalog=[
 const staffItems=[
  ['DASHBOARD','내부 메인 대시보드'],['INCIDENTS','이상현상 사건 관리'],['REPORTS','사건 처리 보고서'],['ARCHIVE','사건 아카이브'],['COMMUNITY','직원 커뮤니티'],['ANONYMOUS','익명 게시판'],['NOTICES','공지사항'],['DIRECTORY','직원 명부'],['LIBRARY','내부 자료실'],['PROFILE','개인 프로필']
 ];
-function addStyleLink(){if(!$('link[data-memento-enhancements]')){const l=document.createElement('link');l.rel='stylesheet';l.href='memento-enhancements.css?v=6';l.dataset.mementoEnhancements='1';document.head.append(l)}}
+function addStyleLink(){let l=$('link[data-memento-enhancements]')||$('link[href*="memento-enhancements.css"]');if(!l){l=document.createElement('link');l.rel='stylesheet';document.head.append(l)}l.dataset.mementoEnhancements='1';l.href='memento-enhancements.css?v=10';}
 function create(tag,cls,html){const n=document.createElement(tag);if(cls)n.className=cls;if(html!==undefined)n.innerHTML=html;return n}
 function mountEntry(){
  const root=create('div','memento-entry');root.id='mementoEntry';root.setAttribute('role','dialog');root.setAttribute('aria-label','MEMENTO 극장 입장');root.innerHTML='<div class="mx-stage-light"></div><div class="mx-curtain left"></div><div class="mx-curtain right"></div><div class="mx-entry-brand"><strong>MEMENTO</strong><span>THEATRE COMPANY · EST. IN MEMORY</span></div><div class="mx-entry-instruction">THE SHOW IS READY · PULL THE GOLDEN CORD<small>금색 끈을 아래로 당겨 입장하세요 · 키보드 Enter 또는 Space</small><span class="mx-entry-status" aria-live="polite">필수 리소스를 준비하고 있습니다</span></div><button class="mx-tie" type="button" aria-label="금색 끈을 아래로 당겨 입장하기" disabled><span class="mx-tassel"></span></button>';
- document.body.prepend(root);document.body.classList.add('mx-entry-locked');
+ document.body.append(root);document.body.classList.add('mx-entry-locked');
  const tie=$('.mx-tie',root),left=$('.mx-curtain.left',root),right=$('.mx-curtain.right',root),status=$('.mx-entry-status',root);
  let ready=false,drag=false,startY=0,progress=0,done=false;
  function setProgress(p){progress=Math.max(0,Math.min(1,p));const x=progress*49;left.style.transform='translateX(-'+x+'%)';right.style.transform='translateX('+x+'%)';$('.mx-stage-light',root).style.opacity=String(progress*.95)}

@@ -325,6 +325,60 @@
     @media(max-width:900px){.exhibition-showcase{grid-template-columns:220px minmax(0,1fr)}.exhibition-side{padding-right:20px}.exhibition-rail{padding-left:24px;gap:18px}.exhibition-slide{flex-basis:280px}}
     @media(max-width:700px){.exhibition-showcase{grid-template-columns:1fr;margin:0 -7.5%;padding:0 0 0 7.5%;min-height:0}.exhibition-side{min-height:0;border-right:0;border-bottom:1px solid #bdb8b0;padding:30px 7.5% 18px 0;display:grid;grid-template-columns:1fr auto;gap:15px;align-items:end}.exhibition-side h2{margin:8px 0 10px}.exhibition-side-copy p{font-size:12px;margin:0}.exhibition-more{margin-top:15px}.exhibition-controls{gap:8px;align-self:end}.exhibition-rail{padding:22px 7.5% 18px 0;gap:14px}.exhibition-slide{flex-basis:min(76vw,310px)}.exhibition-poster{height:420px;min-height:420px}.exhibition-slide-meta h3{font-size:16px}}
 
+
+/* Cleaner site rhythm and information hierarchy */
+.section{padding-top:clamp(68px,8vw,112px);padding-bottom:clamp(68px,8vw,112px)}
+.section-inner{width:min(1240px,89%);margin-inline:auto}
+.section-head{margin-bottom:38px;gap:28px}
+.section-title{letter-spacing:-.055em}
+.section-desc{max-width:390px;line-height:1.9}
+.site-header .header-inner{gap:clamp(12px,2vw,28px)}
+.main-nav{gap:clamp(12px,1.6vw,24px)}
+.nav-category{letter-spacing:.035em}
+.hero-inner{max-width:1240px}
+.about-grid,.venue-grid,.contact-grid{gap:clamp(22px,3vw,42px)}
+.exhibition-showcase{margin-inline:calc((100vw - min(1240px,89vw))/ -2);padding-left:calc((100vw - min(1240px,89vw))/2)}
+.exhibition-side{padding-top:48px;padding-bottom:28px}
+.exhibition-rail{padding-top:40px}
+.exhibition-rail{cursor:grab;touch-action:pan-x;user-select:none;-webkit-user-select:none}
+.exhibition-rail.is-dragging{cursor:grabbing;scroll-behavior:auto;scroll-snap-type:none}
+.exhibition-rail.is-dragging *{pointer-events:none}
+.exhibition-poster{box-shadow:0 5px 20px rgba(35,28,22,.07)}
+.exhibition-slide-meta{padding-top:15px}
+.information-section{background:#e5e0d7}
+.information-layout{display:grid;grid-template-columns:1.08fr .92fr;gap:22px;align-items:stretch}
+.notice-board,.guide-board,.faq-board{background:#f5f2ec;border:1px solid rgba(48,41,34,.14);padding:clamp(22px,3vw,36px)}
+.info-panel-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding-bottom:20px;border-bottom:1px solid rgba(48,41,34,.2)}
+.info-kicker{font:10px var(--serif);letter-spacing:.2em;color:var(--gold)}
+.info-panel-head h3{font-size:25px;letter-spacing:-.05em;margin:5px 0 0}
+.info-count{font:10px var(--serif);letter-spacing:.14em;color:#8d8377}
+.notice-item{display:grid;grid-template-columns:92px minmax(0,1fr) 18px;gap:12px;align-items:center;padding:19px 0;border-bottom:1px solid rgba(48,41,34,.11);font-size:12px}
+.notice-date{font:11px var(--serif);color:#8a7659;white-space:nowrap}
+.notice-item strong{font-weight:500;line-height:1.6}
+.notice-pin{font-style:normal;font-size:9px;color:#fff;background:#752f37;padding:3px 5px;margin-right:7px}
+.notice-arrow{color:#9a805b}
+.notice-footnote{font-size:10px;color:#8a8176;margin:18px 0 0}
+.guide-symbol{font:28px var(--serif);color:#b49a70}
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.guide-grid>div{padding:18px 0;border-bottom:1px solid rgba(48,41,34,.11)}
+.guide-grid span{display:block;font:9px var(--serif);letter-spacing:.16em;color:#a18a68}
+.guide-grid strong{display:block;font-size:13px;margin:6px 0}
+.guide-grid p{font-size:11px;line-height:1.8;color:#72695f;margin:0}
+.faq-board{margin-top:22px}
+.faq-item{border-bottom:1px solid rgba(48,41,34,.13)}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:17px 0;font-size:12px;font-weight:500}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary span{font-size:18px;color:#9c835f;transition:transform .2s}
+.faq-item[open] summary span{transform:rotate(45deg)}
+.faq-item p{font-size:11px;color:#746b61;line-height:1.9;margin:0;padding:0 25px 18px 0}
+.contact-section,.contact{background:#201c1a}
+.contact .section-title,.contact .section-desc{color:#f0e9df}
+.contact .contact-small{line-height:2.1}
+.contact-form{gap:16px}
+.footer{margin-top:0}
+@media(max-width:850px){.information-layout{grid-template-columns:1fr}.section-inner{width:90%}.exhibition-showcase{margin-inline:-5.5%;padding-left:5.5%}}
+@media(max-width:600px){.section{padding-top:58px;padding-bottom:58px}.section-head{display:block;margin-bottom:25px}.section-desc{margin-top:12px}.information-layout{gap:14px}.notice-board,.guide-board,.faq-board{padding:20px}.notice-item{grid-template-columns:78px minmax(0,1fr) 14px;gap:8px;font-size:11px}.guide-grid{gap:0 14px}.exhibition-rail{padding-top:22px}.exhibition-side{padding-top:28px}}
+
   </style>
 </head>
 <body>
@@ -339,7 +393,7 @@
         <div class="nav-group"><button class="nav-category" type="button" aria-expanded="false">ORGANIZATION</button><div class="nav-dropdown"><a href="#about">회사 소개</a><a href="#about">조직 구조</a><a href="#about">부서 안내</a></div></div>
         <div class="nav-group"><button class="nav-category" type="button" aria-expanded="false">ARCHIVE</button><div class="nav-dropdown"><a href="archive.html" target="_blank" rel="noopener">세계관 소개 ↗</a><a href="archive.html#cases" target="_blank" rel="noopener">사건 기록 ↗</a><a href="archive.html#classification" target="_blank" rel="noopener">이상현상 분류 ↗</a></div></div>
         <div class="nav-group"><button class="nav-category" type="button" aria-expanded="false">FACILITY</button><div class="nav-dropdown"><a href="#performances">전시공간 안내</a><a href="#contact">사무실</a><a href="#contact">출입 제한 구역</a></div></div>
-        <div class="nav-group"><button class="nav-category" type="button" aria-expanded="false">INFORMATION</button><div class="nav-dropdown"><a href="#contact">공지사항</a><a href="#contact">이용 안내</a><a href="#contact">자주 묻는 질문</a></div></div>
+        <div class="nav-group"><button class="nav-category" type="button" aria-expanded="false">INFORMATION</button><div class="nav-dropdown"><a href="#information">공지사항</a><a href="#visitor-guide">이용 안내</a><a href="#faq">자주 묻는 질문</a></div></div>
       </nav>
       <div class="header-actions">
         <div class="social-links" aria-label="MEMENTO 소셜 채널">
@@ -477,11 +531,44 @@
       </div>
     </section>
 
+    <section class="section information-section" id="information">
+      <div class="section-inner">
+        <div class="section-head">
+          <div><div class="section-kicker">06 / INFORMATION</div><h2 class="section-title">극장 소식과 관람 안내.</h2></div>
+          <p class="section-desc">MEMENTO의 새로운 소식과 방문 전 확인해야 할 정보를 한곳에 정리했습니다.</p>
+        </div>
+        <div class="information-layout">
+          <section class="notice-board" aria-labelledby="noticeTitle">
+            <div class="info-panel-head"><div><span class="info-kicker">LATEST UPDATES</span><h3 id="noticeTitle">공지사항</h3></div><span class="info-count">NOTICE / 03</span></div>
+            <a class="notice-item" href="#contact"><span class="notice-date">3012.03.02</span><strong><i class="notice-pin">공지</i> 3012년 상반기 전시 프로그램 안내</strong><span class="notice-arrow">↗</span></a>
+            <a class="notice-item" href="#visitor-guide"><span class="notice-date">3012.02.21</span><strong>전시 관람 및 사전 신청 방법 안내</strong><span class="notice-arrow">↗</span></a>
+            <a class="notice-item" href="#contact"><span class="notice-date">3012.02.01</span><strong>객원 창작자 및 협업 문의 접수 안내</strong><span class="notice-arrow">↗</span></a>
+            <p class="notice-footnote">※ 본 공지사항은 MEMENTO 가상 홈페이지의 창작 콘텐츠입니다.</p>
+          </section>
+          <section class="guide-board" id="visitor-guide" aria-labelledby="guideTitle">
+            <div class="info-panel-head"><div><span class="info-kicker">VISITOR GUIDE</span><h3 id="guideTitle">이용 안내</h3></div><span class="guide-symbol">M.</span></div>
+            <div class="guide-grid">
+              <div><span>01 / HOURS</span><strong>운영 시간</strong><p>10:00 – 18:00<br>입장 마감 17:30</p></div>
+              <div><span>02 / CLOSED</span><strong>휴관일</strong><p>매주 월요일<br>공휴일 및 별도 지정일</p></div>
+              <div><span>03 / TICKET</span><strong>관람 신청</strong><p>온라인 사전 신청 또는<br>현장 안내 데스크</p></div>
+              <div><span>04 / ACCESS</span><strong>관람 편의</strong><p>단체 관람 및 접근성 지원은<br>방문 전 문의 바랍니다.</p></div>
+            </div>
+          </section>
+        </div>
+        <section class="faq-board" id="faq">
+          <div class="info-panel-head"><div><span class="info-kicker">HELP / FAQ</span><h3>자주 묻는 질문</h3></div><span class="info-count">Q & A</span></div>
+          <details class="faq-item"><summary>전시 관람은 사전 예약이 필요한가요?<span>＋</span></summary><p>전시별 운영 방식에 따라 다릅니다. 각 전시의 상세 안내와 관람 신청 페이지를 확인해 주세요.</p></details>
+          <details class="faq-item"><summary>관람 신청 후 일정을 변경할 수 있나요?<span>＋</span></summary><p>변경 및 취소 관련 문의는 문의하기 양식에 신청 정보를 남겨 주세요.</p></details>
+          <details class="faq-item"><summary>단체 관람이나 접근성 지원을 신청할 수 있나요?<span>＋</span></summary><p>가능합니다. 방문 희망일과 인원을 문의 내용에 적어 주시면 담당 안내를 확인할 수 있습니다.</p></details>
+        </section>
+      </div>
+    </section>
+
     <section class="section contact" id="contact">
       <div class="section-inner">
-        <div class="section-head"><div><div class="section-kicker">06 / CONTACT & NOTICE</div><h2 class="section-title">극장에 문의하기.</h2></div><p class="section-desc">공연 관람, 대관, 오디션 및 협업에 관한 문의를 접수합니다.</p></div>
+        <div class="section-head"><div><div class="section-kicker">07 / CONTACT</div><h2 class="section-title">극장에 문의하기.</h2></div><p class="section-desc">공연 관람, 대관, 오디션 및 협업에 관한 문의를 접수합니다.</p></div>
         <div class="contact-grid">
-          <div><div class="contact-lead">다음 장면은<br><em>당신과 함께</em><br>만듭니다.</div><p class="contact-small"><strong>MEMENTO THEATRE COMPANY</strong><br>공연 및 예매 문의　02-3012-0417<br>대관 및 협업 문의　02-3012-0421<br>운영 시간　평일 10:00–18:00<br><br><span class="notice-line">NOTICE 3012.02.01</span><br>3012 시즌 정기 공연 일정이 공개되었습니다.<br><span class="notice-line">NOTICE 3012.01.18</span><br>상반기 객원 배우 오디션 결과 안내</p></div>
+          <div><div class="contact-lead">다음 장면은<br><em>당신과 함께</em><br>만듭니다.</div><p class="contact-small"><strong>MEMENTO THEATRE COMPANY</strong><br>공연 및 예매 문의　02-3012-0417<br>대관 및 협업 문의　02-3012-0421<br>운영 시간　평일 10:00–18:00<br><br>문의 접수 후 담당 부서에서 확인합니다.</p></div>
           <form class="contact-form demo-form">
             <div class="field"><label for="inqName">이름</label><input id="inqName" name="name" placeholder="이름을 입력해 주세요" required></div>
             <div class="field"><label for="inqEmail">이메일</label><input id="inqEmail" name="email" type="text" placeholder="회신 받을 연락처 또는 이메일" required></div>
@@ -610,6 +697,31 @@
  rail.addEventListener('mouseenter',()=>{if(timer)clearInterval(timer);timer=null});
  rail.addEventListener('mouseleave',()=>{if(playing)play()});
  update();play();
+})();
+</script>
+
+
+<script>
+(()=> {
+ const rail=document.getElementById('exhibitionRail');
+ if(!rail)return;
+ let down=false,startX=0,startScroll=0,moved=false;
+ rail.addEventListener('pointerdown',e=>{
+   if(e.pointerType!=='mouse'||e.button!==0)return;
+   if(e.target.closest('button,a'))return;
+   down=true;moved=false;startX=e.clientX;startScroll=rail.scrollLeft;
+   rail.classList.add('is-dragging');rail.setPointerCapture(e.pointerId);
+ });
+ rail.addEventListener('pointermove',e=>{
+   if(!down)return;
+   const dx=e.clientX-startX;
+   if(Math.abs(dx)>4)moved=true;
+   rail.scrollLeft=startScroll-dx;
+ });
+ function finish(){if(!down)return;down=false;rail.classList.remove('is-dragging');if(moved){rail.dataset.justDragged='1';setTimeout(()=>delete rail.dataset.justDragged,180)}}
+ rail.addEventListener('pointerup',finish);
+ rail.addEventListener('pointercancel',finish);
+ rail.addEventListener('click',e=>{if(rail.dataset.justDragged==='1'){e.preventDefault();e.stopPropagation()}},true);
 })();
 </script>
 

@@ -91,7 +91,7 @@ function init(){
  addStyleLink();
  const loginOpen=mountInternal();
  const nav=$('#mainNav');
- if(nav){$('.employee-only-trigger',nav).forEach(button=>button.addEventListener('click',loginOpen));$('a[href="staff.html"]',nav).forEach(link=>{link.href='#staff-login';link.addEventListener('click',e=>{e.preventDefault();loginOpen()})})}
+ if(nav){$$('.employee-only-trigger',nav).forEach(button=>button.addEventListener('click',loginOpen));$('a[href="staff.html"]',nav).forEach(link=>{link.href='#staff-login';link.addEventListener('click',e=>{e.preventDefault();loginOpen()})})}
  $$('.footer-nav a[href="staff.html"],.footer-bottom a[href="staff.html"]').forEach(a=>{a.href='#staff-login';a.addEventListener('click',e=>{e.preventDefault();loginOpen()})});
  mountEntry();
 }

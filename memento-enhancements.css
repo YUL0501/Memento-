@@ -201,3 +201,5 @@ body.mx-internal-mode>header,body.mx-internal-mode>main,body.mx-internal-mode>fo
 /* Exhibition filter empty state */
 .exhibition-empty{grid-column:1/-1;padding:30px 12px;text-align:center;color:#84796c;font-size:12px;border-top:1px solid rgba(48,41,34,.15);border-bottom:1px solid rgba(48,41,34,.15)}
 .exhibition-empty[hidden]{display:none!important}
+
+html,body{max-width:100%;overflow-x:hidden}

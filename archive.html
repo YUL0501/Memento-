@@ -91,6 +91,6 @@ if(editing)data[k]=data[k].map(x=>x.id===editing.id?item:x);else data[k].push(it
 $('export-data').addEventListener('click',()=>{const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='memento-world-archive.json';a.click();URL.revokeObjectURL(url)});
 $('import-data').addEventListener('click',()=>$('import-file').click());
 $('import-file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;try{const parsed=JSON.parse(await f.text());categories.forEach(k=>{if(Array.isArray(parsed[k]))data[k]=parsed[k]});persist();alert('자료를 가져왔습니다.')}catch(err){alert('JSON 파일을 읽을 수 없습니다.')}e.target.value=''});
-renderAll();showPanel('overview');
+renderAll();const initial=location.hash==='#departments'?'departments':location.hash==='#structure'?'structure':'overview';showPanel(initial);window.addEventListener('hashchange',()=>{const key=location.hash.slice(1);if(['departments','structure'].includes(key))showPanel(key)});
 })();
 </script></body></html>

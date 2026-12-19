@@ -211,3 +211,8 @@ html,body{max-width:100%;overflow-x:clip}
   .nav-category:after{display:block;width:auto;height:auto;margin:0;background:none;transition:none}
   .nav-group:hover .nav-category:after,.nav-group.open .nav-category:after{width:auto}
 }
+
+ 
+/* Employee-only item in the public navigation */
+.nav-employee .employee-only-trigger{white-space:nowrap}
+@media(max-width:790px){.nav-employee .employee-only-trigger:after{display:none!important;content:none!important}}

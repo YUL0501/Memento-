@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#191615">
+  <title>직원 로그인 — MEMENTO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#191615;--paper:#eee9df;--gold:#b99b6d;--wine:#6c222c;--muted:#a59a8d;--line:rgba(221,204,177,.2);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Noto Sans KR',sans-serif}
+    *{box-sizing:border-box}body{margin:0;min-height:100vh;background:var(--bg);color:var(--paper);font-family:var(--sans);font-size:13px}
+    .backdrop{position:fixed;inset:0;pointer-events:none;overflow:hidden;background:radial-gradient(ellipse at 50% 12%,rgba(164,112,66,.2),transparent 31%),radial-gradient(ellipse at 90% 90%,rgba(107,28,39,.25),transparent 34%)}
+    .curtain{position:absolute;right:-3%;top:0;width:39%;height:100%;opacity:.5;background:repeating-linear-gradient(90deg,#301018 0,#69202a 5%,#32131a 10%,#7b2d36 14%,#291016 19%);mask-image:linear-gradient(90deg,transparent,#000 22%,#000)}
+    .curtain:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.5),transparent 34%,rgba(0,0,0,.68))}
+    .top{height:78px;position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:0 6%;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:12px}.mark{width:32px;height:32px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-family:var(--serif);font-size:20px}.word{font-family:var(--serif);font-size:26px;letter-spacing:.15em}.sub{font-size:8px;letter-spacing:.2em;color:#9b8f81;display:block;margin-top:2px}
+    .back{color:#b8ad9f;text-decoration:none;font-size:11px;letter-spacing:.06em}.back:hover{color:var(--gold)}
+    .layout{position:relative;z-index:1;min-height:calc(100vh - 78px);display:grid;grid-template-columns:1fr 430px;gap:8%;align-items:center;max-width:1180px;margin:auto;padding:70px 7%}
+    .intro{max-width:520px}.eyebrow{font-size:9px;color:var(--gold);letter-spacing:.25em}.intro h1{font-family:var(--serif);font-weight:400;font-size:clamp(52px,6.4vw,84px);line-height:.94;margin:28px 0}.intro h1 em{font-style:normal;color:#b88d73}.intro p{font-size:12px;color:#b7ada0;line-height:2.1;max-width:390px}.footnote{margin-top:72px;font-family:var(--serif);font-size:13px;color:#877d72;letter-spacing:.1em}
+    .login-card{background:rgba(238,233,223,.97);color:#28221e;padding:43px 39px;box-shadow:0 25px 80px rgba(0,0,0,.3)}
+    .card-top{display:flex;justify-content:space-between;align-items:center;color:#8a775d;font-size:9px;letter-spacing:.17em}.card-mark{font-family:var(--serif);font-size:25px}
+    .login-card h2{font-family:var(--serif);font-size:37px;font-weight:500;margin:29px 0 5px}.desc{color:#82796e;font-size:10px;margin:0 0 28px}
+    .field{display:flex;flex-direction:column;gap:8px;margin-top:19px}.field label{font-size:10px;color:#72695f}.field input{border:0;border-bottom:1px solid #c9c0b4;background:transparent;padding:12px 1px;outline:none;border-radius:0;font-size:12px;color:#2b2520}.field input:focus{border-color:#8d333b}
+    .options{display:flex;justify-content:space-between;align-items:center;margin:19px 0 25px;color:#83796e;font-size:9px}.remember{display:flex;align-items:center;gap:7px}.remember input{accent-color:#762933}
+    .login-button{width:100%;height:48px;background:#28211e;border:1px solid #28211e;color:#eee6d9;letter-spacing:.13em;font-size:10px;transition:.2s}.login-button:hover{background:#792d36;border-color:#792d36}
+    .login-message{display:none;background:#e5ddd0;color:#6b3a34;padding:11px 13px;margin-top:14px;font-size:10px;line-height:1.8}.login-message.show{display:block}
+    .or{display:flex;align-items:center;gap:13px;color:#a49a8e;font-size:9px;margin:24px 0}.or:before,.or:after{content:"";height:1px;background:#d8d0c4;flex:1}
+    .preview-link{display:block;text-align:center;border:1px solid #b9ab98;padding:13px 15px;color:#55483b;text-decoration:none;font-size:10px;letter-spacing:.08em;transition:.2s}.preview-link:hover{background:#e4dacb;border-color:#9c896f}
+    .notice{font-size:9px;line-height:1.8;color:#93897e;margin-top:20px}
+    @media(max-width:850px){.layout{grid-template-columns:1fr;gap:42px;max-width:600px;padding:55px 7%}.intro h1{font-size:58px}.intro .footnote{display:none}.curtain{width:72%;opacity:.27}.login-card{padding:35px 29px}}
+    @media(max-width:480px){.top{height:68px;padding:0 5%}.word{font-size:23px}.layout{padding:45px 6%}.intro h1{font-size:51px}.login-card{padding:30px 23px}}
+  </style>
+</head>
+<body>
+  <div class="backdrop"><div class="curtain"></div></div>
+  <header class="top"><a class="brand" href="index.html" style="color:inherit;text-decoration:none"><span class="mark">M</span><span><span class="word">MEMENTO</span><span class="sub">THEATRE COMPANY</span></span></a><a class="back" href="index.html">← 메인 홈페이지</a></header>
+  <main class="layout">
+    <section class="intro"><div class="eyebrow">PRIVATE ACCESS / STAFF ONLY</div><h1>Behind the<br><em>curtain.</em></h1><p>무대가 열리기 전, 모든 장면은 이곳에서 준비됩니다.<br>공연 제작과 일정, 구성원 소식 및 내부 자료를 확인하는 MEMENTO 구성원 전용 공간입니다.</p><div class="footnote">EVERY PERFORMANCE BEGINS SOMEWHERE.</div></section>
+    <section class="login-card" aria-labelledby="loginTitle">
+      <div class="card-top"><span>MEMBER ACCESS</span><span class="card-mark">M.</span></div>
+      <h2 id="loginTitle">직원 로그인</h2><p class="desc">등록된 사내 계정으로 접속해 주세요.</p>
+      <form id="loginForm">
+        <div class="field"><label for="staffId">아이디</label><input id="staffId" name="staffId" autocomplete="username" placeholder="사내 아이디" required></div>
+        <div class="field"><label for="staffPassword">비밀번호</label><input id="staffPassword" name="staffPassword" type="password" autocomplete="current-password" placeholder="비밀번호" required></div>
+        <div class="options"><label class="remember"><input type="checkbox" disabled> 아이디 저장 <span style="color:#a49a8e">(준비 중)</span></label><span>SECURE AREA</span></div>
+        <button class="login-button" type="submit">로그인</button>
+        <div class="login-message" id="loginMessage" role="status">현재 화면은 로그인 UI 시안입니다. 실제 계정 인증은 연결되어 있지 않으며 입력한 정보는 전송·저장되지 않습니다. 아래 미리보기 링크에서 직원 홈페이지의 화면 구성을 확인할 수 있습니다.</div>
+      </form>
+      <div class="or">OR</div>
+      <a class="preview-link" href="staff-home.html">직원 홈페이지 화면 미리보기　↗</a>
+      <p class="notice">본 페이지는 디자인 프로토타입입니다. 실제 직원 전용 서비스로 운영하려면 서버 기반 인증, 접근 권한 확인, 세션 관리가 별도로 필요합니다.</p>
+    </section>
+  </main>
+  <script>
+    document.getElementById('loginForm').addEventListener('submit',function(e){e.preventDefault();const message=document.getElementById('loginMessage');message.classList.add('show');document.getElementById('staffPassword').value='';});
+  </script>
+</body>
+</html>

@@ -1,0 +1,622 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171514">
+  <meta name="description" content="MEMENTO는 설명되지 않는 장면을 공연과 기록으로 남기는 극장형 창작 회사입니다.">
+  <title>INFORMATION — MEMENTO</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="memento-enhancements.css">
+  <style>
+    :root{--ink:#211e1b;--black:#171514;--paper:#eeeae2;--paper2:#e4dfd5;--white:#f8f5ef;--muted:#80796f;--line:rgba(48,41,34,.15);--gold:#a58b61;--gold2:#c1a77b;--wine:#651d27;--wine2:#8b3039;--sans:'Noto Sans KR',sans-serif;--serif:'Cormorant Garamond',Georgia,serif}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.75;letter-spacing:-.025em}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    button,a{ -webkit-tap-highlight-color:transparent}
+    button{cursor:pointer}
+    .topline{height:3px;background:linear-gradient(90deg,#4d171d,#a37b50,#4d171d)}
+    .site-header{height:82px;position:sticky;top:0;z-index:50;background:rgba(23,21,20,.97);color:#f3eee5;border-bottom:1px solid rgba(193,167,123,.2);backdrop-filter:blur(12px)}
+    .header-inner{max-width:1400px;height:100%;margin:auto;padding:0 5.4%;display:flex;align-items:center;justify-content:space-between;gap:30px}
+    .brand{display:flex;align-items:center;gap:13px;min-width:210px}
+    .brand-mark{width:34px;height:34px;border:1px solid var(--gold2);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-family:var(--serif);font-size:21px}
+    .brand-name{font-family:var(--serif);font-size:29px;line-height:1;letter-spacing:.14em}
+    .brand-sub{display:block;font-size:8px;letter-spacing:.22em;color:#aaa094;margin-top:5px}
+    .main-nav{display:flex;align-items:center;gap:clamp(15px,2.25vw,34px);font-size:12px;color:#ded7cb}
+    .main-nav a{position:relative;white-space:nowrap;transition:color .2s}
+    .main-nav a:after{content:"";position:absolute;left:0;bottom:-8px;width:0;height:1px;background:var(--gold2);transition:width .25s}
+    .main-nav a:hover{color:var(--gold2)}.main-nav a:hover:after{width:100%}
+    .main-nav{display:flex;align-items:center;gap:clamp(12px,1.8vw,28px);font-size:12px;color:#ded7cb}
+    .nav-group{position:relative;padding:18px 0}
+    .nav-category{border:0;background:none;color:inherit;font:inherit;letter-spacing:.12em;white-space:nowrap;cursor:pointer;transition:color .2s}
+    .nav-category:hover,.nav-group.open .nav-category{color:var(--gold2)}
+    .nav-category:after{content:"";display:block;width:0;height:1px;background:var(--gold2);margin-top:7px;transition:width .25s}
+    .nav-group:hover .nav-category:after,.nav-group.open .nav-category:after{width:100%}
+    .nav-dropdown{position:absolute;top:100%;left:50%;transform:translate(-50%,8px);min-width:190px;padding:9px 18px;background:#eeeae2;border-top:2px solid var(--gold2);box-shadow:0 14px 35px #0003;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .18s,transform .18s,visibility .18s;z-index:120}
+    .nav-group.open .nav-dropdown,.nav-group:hover .nav-dropdown{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
+    .nav-dropdown a{display:block;padding:13px 2px;color:#62594f;border-bottom:1px solid #d8d1c7;white-space:nowrap;transition:color .2s,padding-left .2s}
+    .nav-dropdown a:last-child{border-bottom:0}
+    .nav-dropdown a:hover{color:#9c7948;padding-left:7px}
+    @media(max-width:900px){.main-nav{gap:10px;font-size:10px}.nav-dropdown{min-width:155px}}
+    .header-actions{display:flex;align-items:center;gap:12px}
+    .header-ticket{border:1px solid rgba(193,167,123,.7);padding:10px 17px;color:#eadcc2;font-size:11px;letter-spacing:.08em;transition:.25s}
+    .header-ticket:hover{background:var(--gold2);color:var(--black)}
+    .menu-toggle{display:none;background:none;border:0;color:#f3eee5;font-size:23px;padding:7px}
+    .hero{min-height:690px;position:relative;overflow:hidden;background:#151313;color:#f4eee3;display:flex;align-items:center}
+    .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 72% 32%,rgba(177,126,71,.24),transparent 24%),radial-gradient(ellipse at 75% 72%,rgba(99,25,33,.34),transparent 38%),linear-gradient(90deg,#161312 0%,rgba(22,19,18,.97) 39%,rgba(22,19,18,.42) 100%);z-index:1}
+    .hero-curtain{position:absolute;right:-2%;top:-7%;height:115%;width:56%;overflow:hidden;opacity:.94;background:linear-gradient(90deg,rgba(0,0,0,.8),transparent 16%,rgba(0,0,0,.3) 35%,transparent 60%,rgba(0,0,0,.55)),repeating-linear-gradient(90deg,#3c1018 0,#7b202c 4%,#4c111b 8%,#8f3038 11%,#3c1018 16%);clip-path:polygon(0 0,100% 0,100% 100%,5% 100%);box-shadow:inset 25px 0 45px #0b0909,inset -28px 0 50px #0b0909}
+    .hero-curtain:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 3%,rgba(0,0,0,.25) 4%,transparent 7%),linear-gradient(180deg,rgba(0,0,0,.5),transparent 32%,rgba(0,0,0,.55));}
+    .hero-curtain:after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(0deg,#0b0909,transparent);opacity:.75}
+    .stage-glow{position:absolute;z-index:1;right:25%;top:2%;width:280px;height:500px;transform:rotate(17deg);background:linear-gradient(180deg,rgba(223,192,137,.17),rgba(223,192,137,0));filter:blur(28px);clip-path:polygon(43% 0,57% 0,100% 100%,0 100%)}
+    .bulbs{position:absolute;z-index:2;right:7%;top:12%;display:flex;gap:29px;opacity:.9}
+    .bulbs span{width:5px;height:5px;border-radius:50%;background:#f0d5a2;box-shadow:0 0 8px 3px rgba(230,186,112,.65),0 0 26px 9px rgba(230,186,112,.22)}
+    .hero-inner{width:min(1400px,100%);padding:100px 8% 115px;margin:auto;position:relative;z-index:3}
+    .eyebrow{display:flex;align-items:center;gap:13px;color:var(--gold2);font-size:10px;letter-spacing:.28em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:35px;height:1px;background:var(--gold2)}
+    .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(55px,7.5vw,108px);line-height:.97;letter-spacing:-.035em;margin:31px 0 25px;max-width:780px}
+    .hero h1 em{font-style:normal;color:#c4a77d}
+    .hero-copy{font-size:14px;line-height:2;color:#c8c0b3;max-width:400px;font-weight:300}
+    .hero-buttons{display:flex;align-items:center;gap:14px;margin-top:40px}
+    .btn-primary,.btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:28px;padding:14px 21px;font-size:11px;letter-spacing:.09em;transition:.25s}
+    .btn-primary{background:#9b7c56;color:#191513;border:1px solid #9b7c56}
+    .btn-primary:hover{background:#c3a77d;border-color:#c3a77d}
+    .btn-outline{border:1px solid rgba(230,220,202,.42);color:#eee6d7}
+    .btn-outline:hover{border-color:var(--gold2);color:var(--gold2)}
+    .hero-side-note{position:absolute;right:5.5%;bottom:70px;z-index:3;writing-mode:vertical-rl;color:rgba(245,232,211,.58);font-family:var(--serif);font-size:13px;letter-spacing:.16em}
+    .hero-index{position:absolute;left:8%;bottom:37px;z-index:3;color:#8d857b;font-family:var(--serif);font-size:12px;letter-spacing:.18em}
+    .marquee{height:58px;background:#211d1b;color:#c8b28f;display:flex;align-items:center;overflow:hidden;border-top:1px solid rgba(193,167,123,.25);border-bottom:1px solid rgba(193,167,123,.25)}
+    .marquee-track{white-space:nowrap;animation:marquee 34s linear infinite;font-family:var(--serif);font-size:14px;letter-spacing:.24em}
+    .marquee-track span{padding:0 37px}.marquee-track b{font-size:9px;color:#7d3438;font-weight:400}
+    @keyframes marquee{to{transform:translateX(-50%)}}
+    .section{padding:118px 7.5%}
+    .section-inner{max-width:1260px;margin:auto}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:54px}
+    .section-kicker{font-family:var(--serif);font-size:13px;color:#92764e;letter-spacing:.2em;text-transform:uppercase}
+    .section-title{font-family:var(--serif);font-size:clamp(38px,4.7vw,63px);font-weight:500;line-height:1.03;letter-spacing:-.025em;margin:13px 0 0}
+    .section-desc{max-width:360px;color:#777067;font-size:12px;line-height:2.05}
+    .about{background:var(--paper)}
+    .about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:9%;align-items:center}
+    .about-statement{font-size:clamp(22px,2.3vw,31px);font-weight:400;line-height:1.75;letter-spacing:-.055em}
+    .about-statement strong{font-weight:500;color:#8c343b}
+    .about-text{color:#777067;font-size:13px;line-height:2.15;margin-top:23px;max-width:560px}
+    .about-visual{position:relative;min-height:420px;background:#27211d;overflow:hidden}
+    .about-visual:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 5%,rgba(204,169,114,.32),transparent 34%),linear-gradient(180deg,transparent,rgba(0,0,0,.75)),repeating-linear-gradient(90deg,#38151a 0,#5e1e27 5%,#2b1218 9%,#6a2730 13%,#32131b 17%)}
+    .about-visual:after{content:"";position:absolute;inset:9% 15%;border:1px solid rgba(208,179,132,.42);box-shadow:0 0 0 12px rgba(255,255,255,.025),0 0 60px rgba(0,0,0,.5)}
+    .visual-caption{position:absolute;z-index:2;left:9%;right:9%;bottom:10%;color:#f0e7d8;text-align:center}
+    .visual-caption span{font-family:var(--serif);font-size:12px;letter-spacing:.3em;color:#c2a579}
+    .visual-caption strong{display:block;font-family:var(--serif);font-size:clamp(35px,5vw,60px);font-weight:400;letter-spacing:.04em;margin:8px 0}
+    .visual-caption small{font-size:9px;color:#c6bdb0;letter-spacing:.17em}
+    .about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border-top:1px solid var(--line);margin-top:65px;padding-top:27px}
+    .stat strong{font-family:var(--serif);font-size:38px;font-weight:500;color:#8e6e49;display:block}
+    .stat span{font-size:10px;color:#80776d;letter-spacing:.12em}
+    .performances{background:#e4dfd5}
+    .performance-feature{background:#201a19;color:#eee7da;display:grid;grid-template-columns:1fr 1fr;min-height:450px;overflow:hidden;margin-bottom:55px}
+    .feature-art{position:relative;min-height:420px;background:radial-gradient(ellipse at 50% 20%,rgba(221,182,117,.25),transparent 30%),repeating-linear-gradient(90deg,#2d1118 0,#5b1b26 5%,#32141b 9%,#742d35 13%,#291117 18%)}
+    .feature-art:before{content:"";position:absolute;left:20%;right:20%;top:0;height:100%;background:linear-gradient(180deg,rgba(230,190,125,.12),transparent 48%,rgba(0,0,0,.75));clip-path:polygon(38% 0,62% 0,100% 100%,0 100%)}
+    .feature-art:after{content:"M";position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:230px;color:rgba(232,210,178,.13);font-style:italic}
+    .feature-info{padding:clamp(34px,5vw,72px);display:flex;flex-direction:column;justify-content:center}
+    .feature-label{color:#c5a574;font-size:9px;letter-spacing:.24em}
+    .feature-info h3{font-family:var(--serif);font-size:clamp(38px,4.4vw,59px);font-weight:400;line-height:1.08;margin:19px 0 8px}
+    .feature-subtitle{color:#c3a77d;font-family:var(--serif);font-size:17px;letter-spacing:.08em}
+    .feature-info p{color:#bbb2a6;font-size:12px;line-height:2.1;margin:23px 0 26px;max-width:420px}
+    .feature-meta{display:flex;gap:22px;color:#c6bdaf;font-size:10px;border-top:1px solid rgba(255,255,255,.14);padding-top:18px;flex-wrap:wrap}
+    .filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+    .filter-btn{background:transparent;border:1px solid rgba(52,44,37,.22);padding:8px 17px;color:#756d63;font-size:10px;transition:.2s}
+    .filter-btn.active,.filter-btn:hover{background:#282321;color:#f2e9da;border-color:#282321}
+    .show-list{border-top:1px solid rgba(50,42,35,.25)}
+    .show-item{display:grid;grid-template-columns:112px 1.2fr 1.4fr 120px;gap:24px;align-items:center;padding:27px 12px;border-bottom:1px solid rgba(50,42,35,.2);transition:background .2s}
+    .show-item:hover{background:rgba(255,255,255,.27)}
+    .show-date{font-family:var(--serif);font-size:23px;line-height:1.1;color:#8b3039}
+    .show-date small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.1em;color:#8b8176;margin-top:6px}
+    .show-name{font-size:15px;font-weight:500}
+    .show-name small{display:block;color:#8e857a;font-size:10px;font-weight:400;margin-top:4px}
+    .show-copy{font-size:11px;color:#797167}
+    .show-tag{justify-self:end;border:1px solid rgba(139,48,57,.35);background:transparent;font-family:var(--sans);padding:6px 10px;color:#84333b;font-size:9px;letter-spacing:.08em;white-space:nowrap;transition:.2s}.show-tag:hover{background:#8b3039;color:#f2e9da}
+    .text-link{display:inline-flex;align-items:center;gap:17px;font-size:10px;letter-spacing:.12em;color:#8b3039;white-space:nowrap}
+    .text-link:after{content:"↗";font-size:16px;transition:transform .2s}.text-link:hover:after{transform:translate(3px,-3px)}
+    .world{background:#211d1b;color:#eee7dc;position:relative;overflow:hidden}
+    .world:before{content:"";position:absolute;right:-130px;top:-160px;width:500px;height:500px;border-radius:50%;border:1px solid rgba(185,151,105,.14);box-shadow:0 0 0 40px rgba(185,151,105,.025),0 0 0 100px rgba(185,151,105,.02)}
+    .world .section-title{color:#eee7dc}
+    .world .section-desc{color:#aaa096}
+    .world-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:10%;align-items:center;position:relative;z-index:1}
+    .world-copy{font-size:13px;color:#bdb4a8;line-height:2.15;max-width:570px}
+    .world-copy strong{color:#c7a879;font-weight:500}
+    .world-note{border-left:1px solid #8e6e49;padding:8px 0 8px 27px;margin-top:37px;font-family:var(--serif);font-size:21px;line-height:1.55;color:#d8c7ac}
+    .world-card{border:1px solid rgba(190,160,118,.3);padding:34px 37px;background:rgba(255,255,255,.025)}
+    .world-card .number{font-family:var(--serif);font-size:12px;color:#b79664;letter-spacing:.18em}
+    .world-card h3{font-family:var(--serif);font-size:32px;font-weight:400;margin:12px 0 22px}
+    .world-list{list-style:none;padding:0;margin:0}
+    .world-list li{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-top:1px solid rgba(255,255,255,.12);font-size:11px;color:#d7cec0}
+    .world-list span{color:#a89d90;font-size:10px}
+    .people{background:var(--paper)}
+    .people-tabs{display:flex;gap:25px;border-bottom:1px solid var(--line);margin-bottom:30px}
+    .people-tab{border:0;background:none;padding:0 0 13px;color:#8a8176;font-size:12px;position:relative}
+    .people-tab.active{color:#7d2d35}.people-tab.active:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:#8c343b}
+    .people-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .person-card{min-width:0}
+    .person-art{height:265px;position:relative;overflow:hidden;background:#d8d0c2;display:flex;justify-content:center;align-items:end}
+    .person-art:before{content:"";position:absolute;width:160px;height:210px;bottom:-35px;border-radius:80px 80px 10px 10px;background:linear-gradient(135deg,#a69a88,#5c5149);opacity:.82}
+    .person-art:after{content:"";position:absolute;width:95px;height:120px;bottom:140px;border-radius:50% 50% 46% 46%;background:linear-gradient(90deg,#3a302b,#827264 60%,#39302a);box-shadow:0 -18px 0 -7px #2d2623}
+    .person-card:nth-child(2) .person-art{background:#d9c8bc}.person-card:nth-child(2) .person-art:before{background:linear-gradient(130deg,#7d4b4a,#3a2828)}.person-card:nth-child(2) .person-art:after{background:linear-gradient(90deg,#1e1919,#4e3532)}
+    .person-card:nth-child(3) .person-art{background:#c9cbc2}.person-card:nth-child(3) .person-art:before{background:linear-gradient(130deg,#5e6964,#293a36)}.person-card:nth-child(3) .person-art:after{background:linear-gradient(90deg,#51453a,#aa9275)}
+    .person-card:nth-child(4) .person-art{background:#d9d1c3}.person-card:nth-child(4) .person-art:before{background:linear-gradient(130deg,#95866e,#514536)}.person-card:nth-child(4) .person-art:after{background:linear-gradient(90deg,#40372d,#897761)}
+    .person-art .portrait-mark{position:absolute;top:16px;left:17px;font-family:var(--serif);font-size:12px;color:rgba(38,33,29,.65);letter-spacing:.15em}
+    .person-info{padding:17px 2px 0}
+    .person-role{font-size:9px;color:#96774e;letter-spacing:.15em}
+    .person-name{font-size:16px;font-weight:500;margin-top:5px}
+    .person-detail{font-size:10px;color:#8a8176;margin-top:4px}
+    .team-strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:65px}
+    .team-cell{padding:23px 20px;border-right:1px solid var(--line)}
+    .team-cell:last-child{border-right:0}
+    .team-cell small{display:block;font-family:var(--serif);color:#9b7c56;font-size:12px;letter-spacing:.12em}
+    .team-cell strong{display:block;font-size:13px;font-weight:500;margin:5px 0}
+    .team-cell span{font-size:10px;color:#867c70}
+    .contact{background:#e3ded4}
+    .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:10%}
+    .contact-lead{font-family:var(--serif);font-size:clamp(30px,3.4vw,46px);line-height:1.18}
+    .contact-lead em{color:#8c343b;font-style:normal}
+    .contact-small{color:#81786e;font-size:11px;margin-top:20px;line-height:2}
+    .contact-form{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .field{display:flex;flex-direction:column;gap:7px}
+    .field.full{grid-column:1/-1}
+    .field label{font-size:10px;color:#6f665c;letter-spacing:.09em}
+    .field input,.field select,.field textarea{border:0;border-bottom:1px solid rgba(50,42,35,.3);background:transparent;padding:11px 2px;color:#29231f;outline:none;border-radius:0;font-size:12px}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:#8b3039}
+    .field textarea{min-height:88px;resize:vertical}
+    .form-note{grid-column:1/-1;font-size:10px;color:#887d71}
+    .form-submit{grid-column:1/-1;justify-self:start;background:#26211f;color:#eee5d6;border:1px solid #26211f;padding:13px 23px;font-size:10px;letter-spacing:.1em;transition:.2s}
+    .form-submit:hover{background:#8b3039;border-color:#8b3039}
+    .footer{background:#171514;color:#c9c1b5;padding:63px 7.5% 28px}
+    .footer-inner{max-width:1260px;margin:auto}
+    .footer-top{display:flex;justify-content:space-between;gap:30px;padding-bottom:45px;border-bottom:1px solid rgba(255,255,255,.13)}
+    .footer-logo{font-family:var(--serif);font-size:42px;letter-spacing:.13em;color:#eee7dc;line-height:1}
+    .footer-tag{font-size:9px;color:#9c9183;letter-spacing:.17em;margin-top:10px}
+    .footer-nav{display:flex;gap:23px;align-items:center;flex-wrap:wrap;font-size:10px;color:#b5aa9b}
+    .footer-bottom{display:flex;justify-content:space-between;gap:20px;align-items:center;padding-top:23px;color:#82796f;font-size:9px;letter-spacing:.04em}
+    .footer-bottom a{color:#c7a879}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(13,11,10,.76);z-index:100;display:none;align-items:center;justify-content:center;padding:22px}
+    .modal-backdrop.open{display:flex}
+    .modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:var(--paper);padding:35px;position:relative}
+    .modal-close{position:absolute;right:18px;top:14px;border:0;background:none;font-size:23px;color:#5f554b}
+    .modal h3{font-family:var(--serif);font-size:36px;font-weight:500;margin:8px 0}
+    .modal p{font-size:11px;color:#7d7469;line-height:1.9}
+    .modal .contact-form{margin-top:25px}
+    .status-message{display:none;padding:12px 15px;background:#e5dbca;color:#57442f;font-size:11px;line-height:1.7;margin-top:14px}
+    .status-message.show{display:block}
+    .to-top{position:fixed;right:24px;bottom:24px;z-index:30;width:42px;height:42px;border:1px solid rgba(193,167,123,.5);background:#211d1b;color:#e1d0b1;font-family:var(--serif);font-size:15px;display:grid;place-items:center;opacity:0;pointer-events:none;transition:.2s}
+    .to-top.visible{opacity:1;pointer-events:auto}
+    .demo-label{display:inline-block;font-size:8px;letter-spacing:.12em;color:#8e343d;border:1px solid rgba(142,52,61,.35);padding:3px 7px;margin-left:7px;vertical-align:2px}
+    @media(max-width:1050px){.main-nav{gap:14px}.main-nav a{font-size:11px}.brand{min-width:auto}.header-inner{padding:0 4%}.people-grid{grid-template-columns:repeat(2,1fr)}.person-art{height:300px}}
+    @media(max-width:790px){.site-header{height:72px}.menu-toggle{display:block}.header-actions{margin-left:auto}.header-ticket{padding:9px 12px}.main-nav{display:none;position:absolute;top:72px;left:0;right:0;background:#1c1917;padding:20px 7% 25px;flex-direction:column;align-items:flex-start;gap:18px;border-top:1px solid rgba(193,167,123,.2)}.main-nav.open{display:flex}.main-nav a{font-size:13px}.hero{min-height:650px}.hero-inner{padding:100px 8% 120px}.hero-curtain{width:74%;right:-24%;opacity:.65}.stage-glow{right:15%}.hero-side-note{right:4%}.section{padding:85px 7%}.section-head{display:block;margin-bottom:38px}.section-desc{margin-top:20px}.about-grid,.world-grid,.contact-grid{grid-template-columns:1fr;gap:38px}.about-visual{min-height:340px}.performance-feature{grid-template-columns:1fr}.feature-art{min-height:300px}.feature-info{padding:35px}.show-item{grid-template-columns:85px 1fr auto;gap:14px}.show-copy{display:none}.team-strip{grid-template-columns:repeat(2,1fr)}.team-cell:nth-child(2){border-right:0}.team-cell:nth-child(-n+2){border-bottom:1px solid var(--line)}.contact-grid{gap:35px}.footer-top{display:block}.footer-nav{margin-top:30px}.footer-bottom{display:block;line-height:2.1}.footer-bottom span{display:block}.bulbs{right:8%;gap:20px}}
+    @media(max-width:520px){.brand-name{font-size:24px}.brand-mark{width:30px;height:30px}.brand-sub{font-size:7px}.header-ticket{font-size:9px}.hero{min-height:620px}.hero h1{font-size:56px}.hero-copy{font-size:12px}.hero-buttons{align-items:flex-start;flex-direction:column}.hero-side-note{display:none}.section{padding:72px 6%}.about-stats{gap:10px}.stat strong{font-size:30px}.stat span{font-size:8px}.show-item{grid-template-columns:74px 1fr auto;padding:20px 4px;gap:10px}.show-date{font-size:19px}.show-name{font-size:13px}.show-tag{font-size:8px;padding:5px 7px}.people-grid{gap:12px}.person-art{height:210px}.person-art:before{width:125px;height:170px}.person-art:after{width:78px;height:96px;bottom:118px}.person-name{font-size:14px}.team-cell{padding:17px 11px}.contact-form{grid-template-columns:1fr}.field.full,.form-note,.form-submit{grid-column:1}.modal{padding:27px 22px}.footer{padding:50px 6% 25px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+   
+    /* Season 3012 theatre homepage */
+    .theatre-hero{min-height:710px;background:radial-gradient(ellipse at 72% 44%,rgba(171,128,79,.18),transparent 32%),linear-gradient(110deg,#171312 0%,#211817 55%,#32171b 100%)}
+    .theatre-hero .hero-inner{padding-top:115px;padding-bottom:130px}
+    .hero-stamp{position:absolute;z-index:3;right:9%;bottom:72px;width:132px;height:132px;border:1px solid rgba(198,166,117,.55);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#d8c29f;text-align:center;transform:rotate(9deg)}
+    .hero-stamp span{font-size:8px;letter-spacing:.3em}.hero-stamp strong{font:40px var(--serif);line-height:1.1}.hero-stamp small{font-size:7px;letter-spacing:.2em;line-height:1.4}
+    .company-card{min-height:390px;background:linear-gradient(145deg,#4a2226,#1d1716 62%,#100e0d);color:#e9deca;padding:28px 34px;position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between}
+    .company-card:before{content:"";position:absolute;width:340px;height:340px;border:1px solid rgba(201,171,125,.28);border-radius:50%;right:-80px;top:25px;box-shadow:0 0 0 24px rgba(201,171,125,.035),0 0 0 55px rgba(201,171,125,.025)}
+    .company-card-top,.company-card-bottom{position:relative;z-index:1;display:flex;justify-content:space-between;gap:15px;font-size:9px;letter-spacing:.18em;color:#c6ab83}
+    .company-card-top span:last-child{font-size:8px;color:#a99b89}
+    .company-monogram{position:relative;z-index:1;font:clamp(170px,24vw,280px)/.8 var(--serif);text-align:center;color:rgba(226,204,170,.18);font-style:italic}
+    .company-card-bottom{display:block;line-height:2}.company-card-bottom strong,.company-card-bottom small{display:block}.company-card-bottom strong{font:20px var(--serif);letter-spacing:.18em;color:#e9deca}.company-card-bottom small{font-size:8px;color:#b7a894;letter-spacing:.16em}
+    .season-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:32px 0 64px}
+    .season-card{background:#f0ece4;display:grid;grid-template-columns:.9fr 1.1fr;min-height:330px}
+    .season-poster{position:relative;overflow:hidden;min-height:330px;padding:23px 20px;display:flex;flex-direction:column;justify-content:space-between;color:#f4eadb;text-align:center}
+    .season-poster:before{content:"";position:absolute;inset:0;background:linear-gradient(145deg,rgba(255,255,255,.12),transparent 35%,rgba(0,0,0,.5)),repeating-linear-gradient(155deg,transparent 0 22%,rgba(255,255,255,.08) 23% 36%,transparent 37% 58%)}
+    .poster-sense{background:radial-gradient(ellipse at 50% 40%,#c9c1b5,#5d5049 65%,#282321)}
+    .poster-neverland{background:radial-gradient(ellipse at 50% 38%,#c59a48,#14504e 45%,#09282b 78%)}
+    .poster-overline,.poster-english,.poster-date,.season-poster strong{position:relative;z-index:1}
+    .poster-overline{font-size:7px;letter-spacing:.22em}
+    .season-poster strong{font:clamp(24px,2.7vw,36px)/1.25 var(--serif);letter-spacing:.02em;text-shadow:0 2px 12px #0007}
+    .poster-english{font:10px var(--serif);letter-spacing:.2em}.poster-date{font-size:8px;letter-spacing:.12em}
+    .season-card-info{padding:25px 22px;display:flex;flex-direction:column;align-items:flex-start}
+    .season-type{font-size:8px;letter-spacing:.14em;color:#98774e}.season-card-info h3{font-size:16px;line-height:1.5;margin:9px 0}.season-card-info p{font-size:10px;line-height:1.9;color:#777067;margin:5px 0 12px}.season-meta{font-size:9px;color:#8c8174;margin-top:auto;padding-bottom:12px}
+    .schedule-heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:20px}.schedule-heading h3{font:30px var(--serif);margin:5px 0 0}.schedule-note{font-size:9px;color:#8b8176}
+    .poster-main{display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:38px 25px;background:radial-gradient(ellipse at 50% 32%,rgba(214,177,119,.42),transparent 35%),linear-gradient(145deg,#6d4a3b,#231719 72%);color:#f3e7d5;text-align:center;position:relative;overflow:hidden}
+    .poster-main:before{content:"";position:absolute;inset:8% 13%;border:1px solid rgba(225,198,154,.35);transform:rotate(4deg)}
+    .poster-main:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(165deg,transparent 0 18%,rgba(255,255,255,.055) 19% 33%,transparent 34% 48%)}
+    .poster-main>*{position:relative;z-index:1}.poster-main strong{font:clamp(58px,7vw,90px)/1.1 var(--serif);font-weight:400;letter-spacing:.05em;text-shadow:0 3px 18px #0008}.poster-main .poster-overline{font-size:9px;letter-spacing:.28em}.poster-main .poster-english{font-size:13px}.poster-main .poster-date{font-size:10px}
+    .poster-orbit{position:absolute!important;width:230px;height:230px;border:1px solid rgba(235,209,170,.25);border-radius:50%;right:-30px;top:30%;z-index:0!important}
+    .venue{background:#211d1b;color:#eee7dc}.venue .section-title{color:#eee7dc}.venue .section-desc{color:#aaa096}
+    .venue-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+    .venue-card{min-height:360px;padding:27px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(197,165,117,.3);position:relative;overflow:hidden;background:#2b2220}
+    .venue-card:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.8)),repeating-linear-gradient(90deg,transparent 0 12%,rgba(199,166,117,.08) 13%,transparent 15%)}
+    .venue-grand{background:radial-gradient(ellipse at 50% 18%,#8b5c42,#2b1719 70%)}.venue-black{background:radial-gradient(ellipse at 50% 18%,#66706a,#1a211f 70%)}.venue-archive{background:radial-gradient(ellipse at 50% 18%,#8c795e,#29231b 70%)}
+    .venue-card>*{position:relative;z-index:1}.venue-number{font-size:8px;letter-spacing:.2em;color:#d1b88e}.venue-name{font:42px var(--serif);margin-top:auto}.venue-en{font:11px var(--serif);letter-spacing:.2em;color:#d1b88e;margin-bottom:24px}
+    .venue-spec{display:grid;grid-template-columns:1fr 1.4fr;gap:7px 12px;border-top:1px solid #ffffff38;padding-top:17px}.venue-spec span{font-size:9px;color:#c1b6a7}.venue-spec strong{font-size:10px;font-weight:500}
+    .venue-address{display:flex;flex-wrap:wrap;gap:10px 28px;padding-top:23px;margin-top:25px;border-top:1px solid #ffffff25;font-size:9px;color:#b9afa3}.venue-address strong{color:#d6c29e;letter-spacing:.12em}
+    .cast-feature{display:grid;grid-template-columns:220px 1fr;gap:34px;align-items:center;padding:35px;background:#e4ddd1;margin-bottom:24px;position:relative}
+    .cast-feature:before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:#8b3039}
+    .cast-feature-mark{height:240px;background:linear-gradient(155deg,#b9a58b,#4a3831);display:flex;align-items:flex-end;padding:17px;color:#f0e6d8;font:12px var(--serif);letter-spacing:.18em;line-height:1.8}
+    .cast-feature>div:last-child>span{font-size:8px;letter-spacing:.2em;color:#96774e}.cast-feature h3{font:48px var(--serif);margin:6px 0 0}.cast-feature strong{font-size:10px;color:#8b3039;letter-spacing:.08em}.cast-feature p{max-width:700px;font-size:11px;line-height:2;color:#71685f}.cast-works{font-size:9px;color:#8a7b6a;border-top:1px solid #cfc5b7;padding-top:13px}
+    .cast-yoon:after{background:linear-gradient(90deg,#2b2929,#887a70 60%,#302c2a)}.cast-cha:after{background:linear-gradient(90deg,#332a26,#a18a73 60%,#3a302b)}.cast-baek:after{background:linear-gradient(90deg,#332c31,#8e7b82 60%,#2e252b)}
+    .rules{background:#e3ded4}.rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;border-top:1px solid #c9c0b4}.rule-card{display:grid;grid-template-columns:42px 1fr;gap:16px;padding:25px 0;border-bottom:1px solid #c9c0b4}.rule-card>span{font:22px var(--serif);color:#9b7c56}.rule-card h3{font-size:13px;margin:0 0 8px}.rule-card p{font-size:10px;line-height:2;color:#766e64;margin:0}
+    .notice-panel{display:flex;gap:25px;align-items:center;background:#292321;color:#e8dfd1;padding:22px 27px;margin-top:32px}.notice-panel span{font:11px var(--serif);letter-spacing:.2em;color:#c4a77d;white-space:nowrap}.notice-panel p{font-size:10px;line-height:1.9;color:#c5bbae;margin:0}
+    .notice-line{display:inline-block;font:9px var(--serif);letter-spacing:.14em;color:#9a7b52;margin-top:12px}
+    @media(max-width:850px){.season-grid{grid-template-columns:1fr}.venue-grid{grid-template-columns:1fr 1fr}.venue-card:last-child{grid-column:1/-1}.cast-feature{grid-template-columns:160px 1fr}.cast-feature-mark{height:200px}}
+    @media(max-width:620px){.hero-stamp{right:7%;bottom:25px;width:90px;height:90px}.hero-stamp strong{font-size:29px}.theatre-hero .hero-inner{padding-bottom:145px}.season-card{grid-template-columns:.85fr 1.15fr}.season-poster{min-height:290px;padding:16px 12px}.season-card-info{padding:18px 14px}.schedule-heading{display:block}.schedule-note{display:block;margin-top:10px}.venue-grid,.rules-grid{grid-template-columns:1fr}.venue-card:last-child{grid-column:auto}.cast-feature{grid-template-columns:1fr;padding:22px}.cast-feature-mark{height:150px}.notice-panel{display:block}.notice-panel p{margin-top:10px}.show-item{grid-template-columns:74px 1fr auto}.show-copy{display:none}}
+
+      .archive-records{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid rgba(255,255,255,.22);border-bottom:1px solid rgba(255,255,255,.22)}
+    .archive-records article{padding:27px 25px 30px;border-right:1px solid rgba(255,255,255,.16)}
+    .archive-records article:last-child{border-right:0}
+    .archive-records article>span{font:9px var(--serif);letter-spacing:.2em;color:#c7a879}
+    .archive-records h3{font:32px var(--serif);font-weight:400;margin:22px 0 12px;color:#eee7dc}
+    .archive-records p{font-size:11px;line-height:2;color:#bdb4a8;min-height:66px}
+    .archive-records small{font-size:9px;color:#9f9385}
+    .archive-footnote{display:flex;gap:22px;align-items:center;margin-top:25px;font-size:9px;color:#bdb4a8}
+    .archive-footnote span{font:10px var(--serif);letter-spacing:.18em;color:#c7a879;white-space:nowrap}
+    @media(max-width:700px){.archive-records{grid-template-columns:1fr}.archive-records article{border-right:0;border-bottom:1px solid rgba(255,255,255,.16);padding:22px 12px}.archive-records article:last-child{border-bottom:0}.archive-records p{min-height:0}.archive-footnote{display:block;line-height:2}.archive-footnote span{display:block;margin-bottom:7px}}
+
+  
+    .social-links{display:flex;align-items:center;gap:7px;margin-right:5px}
+    .social-links a{width:27px;height:27px;display:grid;place-items:center;color:#cbb58f;border:1px solid rgba(193,167,123,.38);border-radius:50%;transition:.2s}
+    .social-links a:hover{background:#cbb58f;color:#211b18}
+    .social-links svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7}
+    .social-links .social-dot{fill:currentColor;stroke:none}
+    .social-links .kakao-bubble{fill:currentColor;stroke:none}
+    .social-links svg text{font:7px Arial,sans-serif;font-weight:bold;fill:#211b18;stroke:none}
+    .exhibition-intro{display:grid;grid-template-columns:1fr .8fr;gap:50px;align-items:end;padding:30px 0 38px;border-top:1px solid #d6cec2;margin-top:15px}
+    .exhibition-overline{font:9px var(--serif);letter-spacing:.22em;color:#96784f}
+    .exhibition-intro h3{font:clamp(34px,5vw,58px)/1.22 var(--serif);font-weight:400;margin:15px 0 0;color:#28211e}
+    .exhibition-intro h3 em{color:#98764e}
+    .exhibition-intro p{font-size:11px;line-height:2.1;color:#777067;margin:0 0 4px}
+    .exhibition-feature .feature-label{display:flex;align-items:center;gap:8px}
+    .status-dot,.upcoming-dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:#788b68}
+    .upcoming-dot{background:#b28b53;margin-right:5px}
+    .exhibition-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;padding-top:18px;border-top:1px solid #d9d0c3}
+    .exhibition-facts span{font-size:9px;color:#918578;display:flex;flex-direction:column;gap:4px}
+    .exhibition-facts b{font-size:10px;color:#342c27;font-weight:600}
+    .exhibition-mini-meta{display:flex;flex-direction:column;gap:5px;padding:10px 0 15px;margin-top:auto;color:#887b6e;font-size:9px}
+    .exhibition-list .show-date{font-size:24px}
+    .exhibition-list .show-copy{font-size:9px}
+    .visit-notice{display:grid;grid-template-columns:180px 1fr;gap:25px;background:#28211f;color:#eee7dc;padding:22px 26px;margin-top:35px;align-items:center}
+    .visit-notice div{display:flex;flex-direction:column;gap:6px}
+    .visit-notice div span{font:8px var(--serif);letter-spacing:.18em;color:#c5a77b}
+    .visit-notice div strong{font:23px var(--serif);font-weight:400}
+    .visit-notice p{font-size:10px;line-height:2;color:#c6bbae;margin:0}
+    @media(max-width:700px){.social-links{gap:4px;margin-right:0}.social-links a{width:25px;height:25px}.header-actions{gap:7px}.header-ticket{padding:9px 10px;font-size:9px}.exhibition-intro{grid-template-columns:1fr;gap:18px}.exhibition-facts{grid-template-columns:1fr 1fr}.visit-notice{grid-template-columns:1fr;gap:12px}}
+
+
+    /* Exhibition programme: editorial horizontal gallery */
+    .exhibition-showcase{display:grid;grid-template-columns:minmax(260px,28%) minmax(0,1fr);min-height:650px;background:#f8f7f4;margin:0 calc(-7.5%);padding:0 0 0 7.5%;overflow:hidden}
+    .exhibition-side{border-right:1px solid #bdb8b0;display:flex;flex-direction:column;justify-content:space-between;padding:42px 34px 24px 0;min-height:650px}
+    .exhibition-side h2{font-size:clamp(38px,3.3vw,56px);font-weight:700;letter-spacing:-.07em;margin:22px 0 30px;color:#211e1d}
+    .exhibition-side-copy p{font-size:14px;line-height:1.9;color:#403b37;max-width:250px}
+    .exhibition-more{display:inline-flex;align-items:center;gap:12px;margin-top:48px;background:#252120;color:#fff;text-decoration:none;padding:9px 12px;font-size:12px}
+    .exhibition-more b{font-size:17px;font-weight:400}
+    .exhibition-controls{display:flex;align-items:center;gap:13px;color:#292523}
+    .exhibition-count{font-size:15px;letter-spacing:.08em;margin-right:5px}.exhibition-count b{font-weight:600}.exhibition-count i{font-style:normal;color:#aaa;margin:0 4px}
+    .exhibition-control{border:0;background:transparent;color:#282321;font-size:22px;line-height:1;padding:4px;cursor:pointer}
+    .exhibition-control:hover{color:#a34a35}
+    .exhibition-rail-wrap{min-width:0;overflow:hidden;padding:0 0 12px 0}
+    .exhibition-rail{height:100%;display:flex;gap:26px;overflow-x:auto;overflow-y:hidden;padding:0 34px 20px 38px;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+    .exhibition-rail::-webkit-scrollbar{display:none}
+    .exhibition-slide{flex:0 0 clamp(270px,26vw,380px);min-width:0;scroll-snap-align:start;display:flex;flex-direction:column}
+    .exhibition-poster{height:clamp(390px,37vw,540px);min-height:390px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:23px 22px;color:#211d1b;text-align:center;background:#d8d0c4}
+    .exhibition-poster:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.7}
+    .exhibition-poster>*{position:relative;z-index:1}
+    .poster-index{align-self:flex-start;font-size:8px;letter-spacing:.16em}
+    .exhibition-poster strong{font:clamp(31px,3.4vw,48px)/1.12 var(--serif);font-weight:600;letter-spacing:-.04em;margin:auto 0}
+    .poster-sub{font:10px var(--serif);letter-spacing:.16em}
+    .poster-poster-date{font-size:10px;letter-spacing:.08em}
+    .poster-mark{position:absolute;right:18px;bottom:20px;font:72px var(--serif);opacity:.16}
+    .poster-memory{background:linear-gradient(155deg,#9a7964 0 28%,#d4c8b9 28% 48%,#655a54 48% 68%,#c6b9aa 68%);color:#f8f2e9}
+    .poster-memory:before{background:repeating-linear-gradient(0deg,transparent 0 42px,#fff2 43px 44px),linear-gradient(90deg,#17141255,transparent 40%,#17141233)}
+    .poster-sense{background:linear-gradient(145deg,#b9a998,#eee8df 42%,#82736b 43%,#d6c9bb 70%,#4b403a);color:#24201e}
+    .poster-sense:before{background:linear-gradient(168deg,transparent 0 22%,#fff9 22% 36%,transparent 36% 52%,#211b1b33 52% 68%,transparent 68%),radial-gradient(ellipse at 50% 48%,#fff8,transparent 60%)}
+    .poster-neverland{background:radial-gradient(ellipse at 50% 38%,#d5b85d,#1d6560 45%,#102d36 80%);color:#fff2c9}
+    .poster-neverland:before{background:radial-gradient(circle at 20% 20%,#fff8 1px,transparent 2px),radial-gradient(circle at 75% 60%,#fff8 1px,transparent 2px),linear-gradient(145deg,transparent,#081b2580)}
+    .poster-glass{background:linear-gradient(135deg,#eee9df,#b4c2b7 45%,#647b76 46%,#e4d8c9 70%,#a18b7c);color:#2b302d}
+    .poster-glass:before{background:repeating-linear-gradient(120deg,transparent 0 34px,#ffffff77 35px 37px,transparent 38px 70px),radial-gradient(ellipse at 50% 40%,#fff9,transparent 55%)}
+    .exhibition-slide-meta{padding:12px 0 8px;border-bottom:1px solid #77716a}
+    .exhibition-slide-meta>div{display:flex;align-items:center;gap:12px;white-space:nowrap}
+    .exhibition-status{display:inline-block;padding:4px 9px;background:#e33c28;color:#fff;font-size:11px;font-weight:600}
+    .exhibition-status.upcoming{background:#b18a55}
+    .exhibition-dates{font-size:13px;color:#49433e}
+    .exhibition-slide-meta h3{font-size:18px;line-height:1.4;margin:14px 0 8px;color:#211e1d}
+    .exhibition-slide-meta .text-link{font-size:11px;margin-top:2px}
+    @media(max-width:900px){.exhibition-showcase{grid-template-columns:220px minmax(0,1fr)}.exhibition-side{padding-right:20px}.exhibition-rail{padding-left:24px;gap:18px}.exhibition-slide{flex-basis:280px}}
+    @media(max-width:700px){.exhibition-showcase{grid-template-columns:1fr;margin:0 -7.5%;padding:0 0 0 7.5%;min-height:0}.exhibition-side{min-height:0;border-right:0;border-bottom:1px solid #bdb8b0;padding:30px 7.5% 18px 0;display:grid;grid-template-columns:1fr auto;gap:15px;align-items:end}.exhibition-side h2{margin:8px 0 10px}.exhibition-side-copy p{font-size:12px;margin:0}.exhibition-more{margin-top:15px}.exhibition-controls{gap:8px;align-self:end}.exhibition-rail{padding:22px 7.5% 18px 0;gap:14px}.exhibition-slide{flex-basis:min(76vw,310px)}.exhibition-poster{height:420px;min-height:420px}.exhibition-slide-meta h3{font-size:16px}}
+
+
+/* Cleaner site rhythm and information hierarchy */
+.section{padding-top:clamp(68px,8vw,112px);padding-bottom:clamp(68px,8vw,112px)}
+.section-inner{width:min(1240px,89%);margin-inline:auto}
+.section-head{margin-bottom:38px;gap:28px}
+.section-title{letter-spacing:-.055em}
+.section-desc{max-width:390px;line-height:1.9}
+.site-header .header-inner{gap:clamp(12px,2vw,28px)}
+.main-nav{gap:clamp(12px,1.6vw,24px)}
+.nav-category{letter-spacing:.035em}
+.hero-inner{max-width:1240px}
+.about-grid,.venue-grid,.contact-grid{gap:clamp(22px,3vw,42px)}
+.exhibition-showcase{margin-inline:-5.5vw;padding-left:5.5vw}
+.exhibition-side{padding-top:48px;padding-bottom:28px}
+.exhibition-rail{padding-top:40px}
+.exhibition-rail{cursor:grab;touch-action:pan-x;user-select:none;-webkit-user-select:none}
+.exhibition-rail.is-dragging{cursor:grabbing;scroll-behavior:auto;scroll-snap-type:none}
+.exhibition-rail.is-dragging *{pointer-events:none}
+.exhibition-poster{box-shadow:0 5px 20px rgba(35,28,22,.07)}
+.exhibition-slide-meta{padding-top:15px}
+.information-section{background:#e5e0d7}
+.information-layout{display:grid;grid-template-columns:1.08fr .92fr;gap:22px;align-items:stretch}
+.notice-board,.guide-board,.faq-board{background:#f5f2ec;border:1px solid rgba(48,41,34,.14);padding:clamp(22px,3vw,36px)}
+.info-panel-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding-bottom:20px;border-bottom:1px solid rgba(48,41,34,.2)}
+.info-kicker{font:10px var(--serif);letter-spacing:.2em;color:var(--gold)}
+.info-panel-head h3{font-size:25px;letter-spacing:-.05em;margin:5px 0 0}
+.info-count{font:10px var(--serif);letter-spacing:.14em;color:#8d8377}
+.notice-item{display:grid;grid-template-columns:92px minmax(0,1fr) 18px;gap:12px;align-items:center;padding:19px 0;border-bottom:1px solid rgba(48,41,34,.11);font-size:12px}
+.notice-date{font:11px var(--serif);color:#8a7659;white-space:nowrap}
+.notice-item strong{font-weight:500;line-height:1.6}
+.notice-pin{font-style:normal;font-size:9px;color:#fff;background:#752f37;padding:3px 5px;margin-right:7px}
+.notice-arrow{color:#9a805b}
+.notice-footnote{font-size:10px;color:#8a8176;margin:18px 0 0}
+.guide-symbol{font:28px var(--serif);color:#b49a70}
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.guide-grid>div{padding:18px 0;border-bottom:1px solid rgba(48,41,34,.11)}
+.guide-grid span{display:block;font:9px var(--serif);letter-spacing:.16em;color:#a18a68}
+.guide-grid strong{display:block;font-size:13px;margin:6px 0}
+.guide-grid p{font-size:11px;line-height:1.8;color:#72695f;margin:0}
+.faq-board{margin-top:22px}
+.faq-item{border-bottom:1px solid rgba(48,41,34,.13)}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:17px 0;font-size:12px;font-weight:500}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary span{font-size:18px;color:#9c835f;transition:transform .2s}
+.faq-item[open] summary span{transform:rotate(45deg)}
+.faq-item p{font-size:11px;color:#746b61;line-height:1.9;margin:0;padding:0 25px 18px 0}
+.contact-section,.contact{background:#201c1a}
+.contact .section-title,.contact .section-desc{color:#f0e9df}
+.contact .contact-small{line-height:2.1}
+.contact-form{gap:16px}
+.footer{margin-top:0}
+@media(max-width:850px){.information-layout{grid-template-columns:1fr}.section-inner{width:90%}.exhibition-showcase{margin-inline:-5.5%;padding-left:5.5%}}
+@media(max-width:600px){.section{padding-top:58px;padding-bottom:58px}.section-head{display:block;margin-bottom:25px}.section-desc{margin-top:12px}.information-layout{gap:14px}.notice-board,.guide-board,.faq-board{padding:20px}.notice-item{grid-template-columns:78px minmax(0,1fr) 14px;gap:8px;font-size:11px}.guide-grid{gap:0 14px}.exhibition-rail{padding-top:22px}.exhibition-side{padding-top:28px}}
+
+
+.information-breadcrumb{display:flex;gap:12px;align-items:center;font:10px var(--serif);letter-spacing:.16em;color:#8e795d;margin:0 0 34px}
+.information-breadcrumb a{color:inherit;text-decoration:none}
+.information-section{min-height:72vh;background:#e5e0d7;padding-top:clamp(60px,8vw,100px)}
+.information-section .section-inner{max-width:1120px}
+.information-section .section-title{font-size:clamp(34px,5vw,58px)}
+.information-layout{display:grid;grid-template-columns:1.08fr .92fr;gap:22px;align-items:stretch}
+.notice-board,.guide-board,.faq-board{background:#f5f2ec;border:1px solid rgba(48,41,34,.14);padding:clamp(22px,3vw,36px)}
+.info-panel-head{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;padding-bottom:20px;border-bottom:1px solid rgba(48,41,34,.2)}
+.info-kicker{font:10px var(--serif);letter-spacing:.2em;color:var(--gold)}
+.info-panel-head h2{font-size:25px;letter-spacing:-.05em;margin:5px 0 0}
+.info-count{font:10px var(--serif);letter-spacing:.14em;color:#8d8377}
+.notice-item{display:grid;grid-template-columns:92px minmax(0,1fr) 18px;gap:12px;align-items:center;padding:19px 0;border-bottom:1px solid rgba(48,41,34,.11);font-size:12px;color:inherit;text-decoration:none}
+.notice-date{font:11px var(--serif);color:#8a7659;white-space:nowrap}
+.notice-item strong{font-weight:500;line-height:1.6}
+.notice-pin{font-style:normal;font-size:9px;color:#fff;background:#752f37;padding:3px 5px;margin-right:7px}
+.notice-arrow{color:#9a805b}
+.notice-footnote{font-size:10px;color:#8a8176;margin:18px 0 0}
+.guide-symbol{font:28px var(--serif);color:#b49a70}
+.guide-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 22px}
+.guide-grid>div{padding:18px 0;border-bottom:1px solid rgba(48,41,34,.11)}
+.guide-grid span{display:block;font:9px var(--serif);letter-spacing:.16em;color:#a18a68}
+.guide-grid strong{display:block;font-size:13px;margin:6px 0}
+.guide-grid p{font-size:11px;line-height:1.8;color:#72695f;margin:0}
+.faq-board{margin-top:22px}
+.faq-item{border-bottom:1px solid rgba(48,41,34,.13)}
+.faq-item summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:17px 0;font-size:12px;font-weight:500}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary span{font-size:18px;color:#9c835f;transition:transform .2s}
+.faq-item[open] summary span{transform:rotate(45deg)}
+.faq-item p{font-size:11px;color:#746b61;line-height:1.9;margin:0;padding:0 25px 18px 0}
+@media(max-width:850px){.information-layout{grid-template-columns:1fr}}
+@media(max-width:600px){.information-layout{gap:14px}.notice-board,.guide-board,.faq-board{padding:20px}.notice-item{grid-template-columns:78px minmax(0,1fr) 14px;gap:8px;font-size:11px}.guide-grid{gap:0 14px}}
+
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="index.html" aria-label="MEMENTO 홈">
+        <span class="brand-mark">M</span>
+        <span><span class="brand-name">MEMENTO</span><span class="brand-sub">THEATRE & EXHIBITION</span></span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <div class="nav-group"><button class="nav-category" type="button" aria-expanded="false">ORGANIZATION</button><div class="nav-dropdown"><a href="index.html#about">회사 소개</a><a href="index.html#about">조직 구조</a><a href="index.html#about">부서 안내</a></div></div>
+        <div class="nav-group"><button class="nav-category" type="button" aria-expanded="false">ARCHIVE</button><div class="nav-dropdown"><a href="archive.html" target="_blank" rel="noopener">세계관 소개 ↗</a><a href="archive.html#cases" target="_blank" rel="noopener">사건 기록 ↗</a><a href="archive.html#classification" target="_blank" rel="noopener">이상현상 분류 ↗</a></div></div>
+        <div class="nav-group"><button class="nav-category" type="button" aria-expanded="false">FACILITY</button><div class="nav-dropdown"><a href="index.html#performances">전시공간 안내</a><a href="index.html#contact">사무실</a><a href="index.html#contact">출입 제한 구역</a></div></div>
+        <div class="nav-group"><button class="nav-category" type="button" aria-expanded="false">INFORMATION</button><div class="nav-dropdown"><a href="information.html#information">공지사항</a><a href="information.html#visitor-guide">이용 안내</a><a href="information.html#faq">자주 묻는 질문</a></div></div>
+      </nav>
+      <div class="header-actions">
+        <div class="social-links" aria-label="MEMENTO 소셜 채널">
+          <a href="instagram.html" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="18" cy="6" r="1" class="social-dot"></circle></svg></a>
+          <a href="kakao.html" target="_blank" rel="noopener noreferrer" aria-label="KakaoTalk Channel" title="KakaoTalk"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="kakao-bubble" d="M12 3C6.9 3 3 6.2 3 10.2c0 2.4 1.5 4.5 3.8 5.8l-.9 4 4.1-2.2c.7.1 1.3.2 2 .2 5.1 0 9-3.2 9-7.8S17.1 3 12 3Z"></path><text x="12" y="12.6" text-anchor="middle">T</text></svg></a>
+        </div>
+        <a class="header-ticket" href="index.html#performances">전시 관람 신청 <span>↗</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+  <main id="top">
+    <section class="section information-section" id="information">
+      <div class="section-inner">
+        <div class="information-breadcrumb"><a href="index.html">MEMENTO HOME</a><span>/</span><span>INFORMATION</span></div>
+        <div class="section-head">
+          <div><div class="section-kicker">INFORMATION / 01</div><h1 class="section-title">극장 소식과 관람 안내.</h1></div>
+          <p class="section-desc">MEMENTO의 새로운 소식과 방문 전 확인해야 할 정보를 안내합니다.</p>
+        </div>
+        <div class="information-layout">
+          <section class="notice-board" aria-labelledby="noticeTitle">
+            <div class="info-panel-head"><div><span class="info-kicker">LATEST UPDATES</span><h2 id="noticeTitle">공지사항</h2></div><span class="info-count">NOTICE / 03</span></div>
+            <a class="notice-item" href="#notice-1"><span class="notice-date">3012.03.02</span><strong><i class="notice-pin">공지</i> 3012년 상반기 전시 프로그램 안내</strong><span class="notice-arrow">↗</span></a>
+            <a class="notice-item" href="#notice-2"><span class="notice-date">3012.02.21</span><strong>전시 관람 및 사전 신청 방법 안내</strong><span class="notice-arrow">↗</span></a>
+            <a class="notice-item" href="#notice-3"><span class="notice-date">3012.02.01</span><strong>객원 창작자 및 협업 문의 접수 안내</strong><span class="notice-arrow">↗</span></a>
+            <p class="notice-footnote">※ 본 공지사항은 MEMENTO 가상 홈페이지의 창작 콘텐츠입니다.</p>
+          </section>
+          <section class="guide-board" id="visitor-guide" aria-labelledby="guideTitle">
+            <div class="info-panel-head"><div><span class="info-kicker">VISITOR GUIDE</span><h2 id="guideTitle">이용 안내</h2></div><span class="guide-symbol">M.</span></div>
+            <div class="guide-grid">
+              <div><span>01 / HOURS</span><strong>운영 시간</strong><p>10:00 – 18:00<br>입장 마감 17:30</p></div>
+              <div><span>02 / CLOSED</span><strong>휴관일</strong><p>매주 월요일<br>공휴일 및 별도 지정일</p></div>
+              <div><span>03 / TICKET</span><strong>관람 신청</strong><p>온라인 사전 신청 또는<br>현장 안내 데스크</p></div>
+              <div><span>04 / ACCESS</span><strong>관람 편의</strong><p>단체 관람 및 접근성 지원은<br>방문 전 문의 바랍니다.</p></div>
+            </div>
+          </section>
+        </div>
+        <section class="faq-board" id="faq">
+          <div class="info-panel-head"><div><span class="info-kicker">HELP / FAQ</span><h2>자주 묻는 질문</h2></div><span class="info-count">Q & A</span></div>
+          <details class="faq-item"><summary>전시 관람은 사전 예약이 필요한가요?<span>＋</span></summary><p>전시별 운영 방식에 따라 다릅니다. 각 전시의 상세 안내와 관람 신청 페이지를 확인해 주세요.</p></details>
+          <details class="faq-item"><summary>관람 신청 후 일정을 변경할 수 있나요?<span>＋</span></summary><p>변경 및 취소 관련 문의는 홈페이지 하단 문의하기를 이용해 주세요.</p></details>
+          <details class="faq-item"><summary>단체 관람이나 접근성 지원을 신청할 수 있나요?<span>＋</span></summary><p>가능합니다. 방문 희망일과 인원을 문의 내용에 남겨 주세요.</p></details>
+        </section>
+      </div>
+    </section>
+  </main>
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top"><div><div class="footer-logo">MEMENTO</div><div class="footer-tag">THEATRE & EXHIBITION COMPANY · A WORLD BETWEEN THE CURTAINS</div></div><nav class="footer-nav"><a href="index.html#about">회사소개</a><a href="index.html#performances">전시정보</a><a href="index.html#world">세계관</a><a href="index.html#people">구성원</a><a href="index.html#contact">문의하기</a><a href="staff.html">직원 전용</a></nav></div>
+      <div class="footer-bottom"><span>© 2026 MEMENTO. ALL RIGHTS RESERVED. · FICTIONAL COMPANY / WORLD-BUILDING PROJECT</span><span>본 사이트는 창작 세계관을 위한 시안입니다. <a href="staff.html">STAFF ACCESS ↗</a></span></div>
+    </div>
+  </footer>
+  <div class="modal-backdrop" id="reserveModal" role="dialog" aria-modal="true" aria-labelledby="reserveTitle">
+    <div class="modal"><button class="modal-close" id="modalClose" aria-label="닫기">×</button><div class="section-kicker">MEMENTO / EXHIBITION VISIT</div><h3 id="reserveTitle">전시 관람 신청</h3><p id="reserveDescription">관람 희망 정보를 입력해 주세요. 이 화면은 세계관 체험용 신청 시안이며 실제 방문 예약이나 결제는 진행되지 않습니다.</p>
+      <form class="contact-form" id="reserveForm">
+        <div class="field full"><label for="reserveShow">전시 선택</label><select id="reserveShow"><option>기억의 객석</option><option>손의 감각, 영혼의 물성</option><option>굿바이, 네버랜드</option></select></div>
+        <div class="field"><label for="reserveDate">희망 방문일 · YEAR 3012</label><input id="reserveDate" type="date" min="3012-01-01" max="3012-12-31" required></div>
+        <div class="field"><label for="reserveCount">인원</label><select id="reserveCount"><option value="1">1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option></select></div>
+        <div class="field"><label for="reserveName">예약자</label><input id="reserveName" placeholder="이름" required></div>
+        <div class="field"><label for="reserveEmail">이메일</label><input id="reserveEmail" type="text" placeholder="이메일" autocomplete="off" required></div>
+        <div class="form-note">MEMENTO · EXHIBITION 3012 / 신청 내용은 화면 미리보기용이며 실제 예약·결제는 진행되지 않습니다.</div>
+        <button class="form-submit" type="submit">관람 신청 계속하기 ↗</button>
+      </form>
+      <section id="seatStep" class="mx-booking-step" hidden>
+        <div class="mx-booking-stephead"><span>02 / SEAT SELECTION</span><strong>좌석을 선택해 주세요</strong><small id="seatCountNote">선택 인원만큼 좌석을 선택해야 합니다.</small></div>
+        <div class="mx-stage-label">S T A G E</div><div class="mx-seat-map" id="seatMap" aria-label="좌석 배치도"></div>
+        <div class="mx-seat-legend"><span><i class="available"></i> 선택 가능</span><span><i class="chosen"></i> 선택 좌석</span><span><i class="occupied"></i> 선택 불가</span></div>
+        <p class="mx-seat-picked" id="seatPicked">선택한 좌석 없음</p>
+        <button class="form-submit" id="seatContinue" type="button" disabled>예약 확인으로 이동 ↗</button>
+      </section>
+      <section id="receiptStep" class="mx-booking-step" hidden>
+        <div class="mx-booking-stephead"><span>03 / BOOKING REVIEW</span><strong>예약 내용을 확인해 주세요</strong><small>아래 내용이 맞다면 예약 확인을 눌러주세요.</small></div>
+        <div class="mx-receipt" id="bookingReceipt"></div>
+        <button class="form-submit" id="confirmBooking" type="button">예약 확인하기 ✓</button>
+      </section>
+      <section id="confirmedStep" class="mx-booking-step" hidden>
+        <div class="mx-booking-stephead"><span>04 / RESERVATION RECEIPT</span><strong>예약 확인증</strong><small>당신의 관람 기록이 발급되었습니다.</small></div>
+        <div class="mx-receipt mx-receipt-final" id="finalReceipt"></div>
+        <button class="form-submit" id="bookingDone" type="button">확인</button>
+      </section>
+    </div>
+  </div>
+  <button class="to-top" id="toTop" aria-label="맨 위로">↑</button>
+  <script>
+    const menuToggle=document.getElementById('menuToggle');
+    const mainNav=document.getElementById('mainNav');
+    menuToggle.addEventListener('click',()=>{const open=mainNav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));menuToggle.textContent=open?'×':'☰';});
+    mainNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mainNav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰';}));
+    document.querySelectorAll('.filter-btn').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.show-item').forEach(item=>{item.hidden=btn.dataset.filter!=='all'&&item.dataset.category!==btn.dataset.filter;});}));
+    const actorData=[
+      [{role:'LEAD ACTOR',name:'서이안',detail:'주연 · 기억의 객석'},{role:'LEAD ACTOR',name:'윤해원',detail:'주연 · 손의 감각, 영혼의 물성'},{role:'MUSICAL ACTOR',name:'차도윤',detail:'주연 · 굿바이, 네버랜드'},{role:'GUEST ACTOR',name:'백시온',detail:'객원 배우 · 시즌 프로젝트'}],
+      [{role:'ARTISTIC DIRECTOR',name:'문해원',detail:'예술감독 · 작품 선정 및 연출 총괄'},{role:'PRODUCER / PD',name:'이도겸',detail:'제작 PD · 예산 및 일정 관리'},{role:'STAGE MANAGER',name:'한유리',detail:'무대감독 · 공연 진행 및 안전'},{role:'ARCHIVE DIRECTOR',name:'서주원',detail:'기록팀장 · 공연 자료 보존'}]
+    ];
+    document.querySelectorAll('.people-tab').forEach((tab,index)=>tab.addEventListener('click',()=>{document.querySelectorAll('.people-tab').forEach(t=>{t.classList.toggle('active',t===tab);t.setAttribute('aria-selected',String(t===tab));});const grid=document.getElementById('peopleGrid');grid.innerHTML=actorData[index].map((p,i)=>'<article class="person-card"><div class="person-art"><span class="portrait-mark">'+(index?'CREW ':'CAST ')+String(i+1).padStart(3,'0')+'</span></div><div class="person-info"><div class="person-role">'+p.role+'</div><div class="person-name">'+p.name+'</div><div class="person-detail">'+p.detail+'</div></div></article>').join('');}));
+    const modal=document.getElementById('reserveModal');
+    const reserveForm=document.getElementById('reserveForm');
+    const seatStep=document.getElementById('seatStep'),receiptStep=document.getElementById('receiptStep'),confirmedStep=document.getElementById('confirmedStep');
+    const seatMap=document.getElementById('seatMap'),seatPicked=document.getElementById('seatPicked'),seatContinue=document.getElementById('seatContinue');
+    let chosenSeats=[];
+    const unavailableSeats=new Set(['A4','A5','B3','C7','D2','D8','E5','F4']);
+    function showBookingStep(step){reserveForm.hidden=step!=='form';seatStep.hidden=step!=='seats';receiptStep.hidden=step!=='review';confirmedStep.hidden=step!=='confirmed';}
+    document.querySelectorAll('.reserve-trigger').forEach(btn=>btn.addEventListener('click',()=>{document.getElementById('reserveShow').value=btn.dataset.show||'기억의 객석';showBookingStep('form');modal.classList.add('open');document.getElementById('reserveName').focus();}));
+    function closeModal(){modal.classList.remove('open');}
+    document.getElementById('modalClose').addEventListener('click',closeModal);
+    modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+    function renderSeats(){
+      const count=Number(document.getElementById('reserveCount').value);chosenSeats=[];seatMap.innerHTML='';
+      document.getElementById('seatCountNote').textContent='총 '+count+'석 선택 · 선택한 좌석 '+chosenSeats.length+'/'+count;
+      ['A','B','C','D','E','F'].forEach(row=>{for(let n=1;n<=8;n++){const id=row+n,b=document.createElement('button');b.type='button';b.className='mx-seat'+(unavailableSeats.has(id)?' is-occupied':'');b.textContent=id;b.disabled=unavailableSeats.has(id);b.setAttribute('aria-label',id+(b.disabled?' 선택 불가':' 좌석'));b.addEventListener('click',()=>{if(chosenSeats.includes(id))chosenSeats=chosenSeats.filter(x=>x!==id);else if(chosenSeats.length<count)chosenSeats.push(id);renderSeatState(count);});seatMap.append(b);}});
+      renderSeatState(count);
+    }
+    function renderSeatState(count){seatMap.querySelectorAll('.mx-seat').forEach(b=>b.classList.toggle('is-chosen',chosenSeats.includes(b.textContent)));seatPicked.textContent=chosenSeats.length?'선택 좌석 · '+chosenSeats.slice().sort().join(' / '):'선택한 좌석 없음';document.getElementById('seatCountNote').textContent='총 '+count+'석 선택 · 선택한 좌석 '+chosenSeats.length+'/'+count;seatContinue.disabled=chosenSeats.length!==count;}
+    reserveForm.addEventListener('submit',e=>{e.preventDefault();const date=document.getElementById('reserveDate').value;const nameField=document.getElementById('reserveName');const emailField=document.getElementById('reserveEmail');if(!nameField.value.trim()){nameField.setCustomValidity('예약자를 입력해 주세요.');nameField.reportValidity();nameField.setCustomValidity('');return;}if(!emailField.value.trim()){emailField.setCustomValidity('이메일을 입력해 주세요.');emailField.reportValidity();emailField.setCustomValidity('');return;}if(!reserveForm.reportValidity())return;if(!date.startsWith('3012-')){document.getElementById('reserveDate').setCustomValidity('관람일은 3012년으로 선택해 주세요.');document.getElementById('reserveDate').reportValidity();document.getElementById('reserveDate').setCustomValidity('');return;}renderSeats();showBookingStep('seats');});
+    document.getElementById('reserveCount').addEventListener('change',()=>{if(!seatStep.hidden)renderSeats();});
+    seatContinue.addEventListener('click',()=>{if(seatContinue.disabled)return;const data=bookingData();document.getElementById('bookingReceipt').innerHTML=receiptMarkup(data,false);showBookingStep('review');});
+    function bookingData(){return {show:document.getElementById('reserveShow').value,date:document.getElementById('reserveDate').value,count:Number(document.getElementById('reserveCount').value),name:document.getElementById('reserveName').value.trim(),email:document.getElementById('reserveEmail').value.trim(),seats:chosenSeats.slice().sort(),code:'MEM-3012-'+Math.random().toString(36).slice(2,8).toUpperCase()};}
+    function barcodeMarkup(){let bars='';for(let i=0;i<76;i++){const w=(i%7===0||i%11===0)?3:1;bars+='<i style="width:'+w+'px"></i>';}return '<div class="mx-barcode" aria-label="바코드">'+bars+'</div>';}
+    function receiptMarkup(d,final){return '<div class="mx-receipt-top"><span>MEMENTO</span><small>THEATRE & EXHIBITION · '+(final?'ADMISSION RECEIPT':'BOOKING REVIEW')+'</small></div><div class="mx-receipt-title">'+(final?'관람 예약 확인증':'RESERVATION')+'</div><div class="mx-receipt-no">'+d.code+'</div><div class="mx-receipt-rule"></div><div class="mx-receipt-row"><span>전시명</span><strong>'+d.show+'</strong></div><div class="mx-receipt-row"><span>관람일</span><strong>'+d.date.replaceAll('-','.')+'</strong></div><div class="mx-receipt-row"><span>예약자</span><strong>'+d.name+'</strong></div><div class="mx-receipt-row"><span>인원</span><strong>'+d.count+'명</strong></div><div class="mx-receipt-row"><span>좌석</span><strong>'+d.seats.join(', ')+'</strong></div><div class="mx-receipt-row"><span>이메일</span><strong>'+d.email+'</strong></div><div class="mx-receipt-rule"></div><div class="mx-receipt-total"><span>ADMISSION</span><strong>'+d.count+' SEAT'+(d.count>1?'S':'')+'</strong></div>'+barcodeMarkup()+'<div class="mx-barcode-number">'+d.code.replaceAll('-',' ')+'</div><div class="mx-receipt-foot">본 확인증은 MEMENTO 세계관 홈페이지의 예약 UI 시안입니다.<br>실제 방문 예약·입장 보장·결제 효력은 없습니다.</div>';}
+    document.getElementById('confirmBooking').addEventListener('click',()=>{const d=bookingData();document.getElementById('finalReceipt').innerHTML=receiptMarkup(d,true);showBookingStep('confirmed');});
+    document.getElementById('bookingDone').addEventListener('click',closeModal);
+    document.querySelectorAll('.demo-form').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();const status=form.querySelector('.status-message');status.textContent='입력 화면을 확인했습니다. 이 시안은 실제 접수 내용을 전송하거나 저장하지 않습니다.';status.classList.add('show');}));
+    document.querySelectorAll('.nav-group').forEach(group=>{
+      const trigger=group.querySelector('.nav-category');
+      const closeOthers=()=>document.querySelectorAll('.nav-group').forEach(other=>{if(other!==group){other.classList.remove('open');other.querySelector('.nav-category').setAttribute('aria-expanded','false');}});
+      trigger.addEventListener('mouseenter',()=>{closeOthers();group.classList.add('open');trigger.setAttribute('aria-expanded','true');});
+      trigger.addEventListener('focus',()=>{closeOthers();group.classList.add('open');trigger.setAttribute('aria-expanded','true');});
+      trigger.addEventListener('click',()=>{const willOpen=!group.classList.contains('open');closeOthers();group.classList.toggle('open',willOpen);trigger.setAttribute('aria-expanded',String(willOpen));});
+      group.addEventListener('mouseleave',()=>{group.classList.remove('open');trigger.setAttribute('aria-expanded','false');});
+      group.querySelectorAll('.nav-dropdown a').forEach(link=>link.addEventListener('click',()=>{group.classList.remove('open');trigger.setAttribute('aria-expanded','false');}));
+    });
+    document.addEventListener('click',e=>{if(!e.target.closest('.nav-group'))document.querySelectorAll('.nav-group').forEach(group=>{group.classList.remove('open');group.querySelector('.nav-category').setAttribute('aria-expanded','false');});});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.nav-group').forEach(group=>{group.classList.remove('open');group.querySelector('.nav-category').setAttribute('aria-expanded','false');});});
+    const toTop=document.getElementById('toTop');
+    window.addEventListener('scroll',()=>toTop.classList.toggle('visible',window.scrollY>500),{passive:true});
+    toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  </script>
+  
+<script>
+(()=> {
+ const rail=document.getElementById('exhibitionRail');
+ if(!rail) return;
+ const slides=[...rail.querySelectorAll('.exhibition-slide')];
+ const current=document.getElementById('exhibitionCurrent');
+ const total=document.getElementById('exhibitionTotal');
+ const step=()=>slides[0]?.getBoundingClientRect().width+(parseFloat(getComputedStyle(rail).gap)||0);
+ let timer=null,playing=true;
+ total.textContent=String(slides.length).padStart(2,'0');
+ function update(){const n=Math.round(rail.scrollLeft/step());current.textContent=String(Math.min(slides.length,n+1)).padStart(2,'0')}
+ function move(dir){rail.scrollBy({left:step()*dir,behavior:'smooth'})}
+ document.getElementById('exhibitionPrev')?.addEventListener('click',()=>move(-1));
+ document.getElementById('exhibitionNext')?.addEventListener('click',()=>move(1));
+ rail.addEventListener('scroll',()=>{requestAnimationFrame(update)});
+ function stop(){if(timer)clearInterval(timer);timer=null;playing=false}
+ function play(){if(timer)clearInterval(timer);playing=true;timer=setInterval(()=>{if(rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-8)rail.scrollTo({left:0,behavior:'smooth'});else move(1)},5000)}
+ document.getElementById('exhibitionPause')?.addEventListener('click',stop);
+ document.getElementById('exhibitionPlay')?.addEventListener('click',play);
+ rail.addEventListener('pointerdown',stop,{passive:true});
+ rail.addEventListener('mouseenter',()=>{if(timer)clearInterval(timer);timer=null});
+ rail.addEventListener('mouseleave',()=>{if(playing)play()});
+ update();play();
+})();
+</script>
+
+
+<script>
+(()=> {
+ const rail=document.getElementById('exhibitionRail');
+ if(!rail)return;
+ let down=false,startX=0,startScroll=0,moved=false;
+ rail.addEventListener('pointerdown',e=>{
+   if(e.pointerType!=='mouse'||e.button!==0)return;
+   if(e.target.closest('button,a'))return;
+   down=true;moved=false;startX=e.clientX;startScroll=rail.scrollLeft;
+   rail.classList.add('is-dragging');rail.setPointerCapture(e.pointerId);
+ });
+ rail.addEventListener('pointermove',e=>{
+   if(!down)return;
+   const dx=e.clientX-startX;
+   if(Math.abs(dx)>4)moved=true;
+   rail.scrollLeft=startScroll-dx;
+ });
+ function finish(){if(!down)return;down=false;rail.classList.remove('is-dragging');if(moved){rail.dataset.justDragged='1';setTimeout(()=>delete rail.dataset.justDragged,180)}}
+ rail.addEventListener('pointerup',finish);
+ rail.addEventListener('pointercancel',finish);
+ rail.addEventListener('click',e=>{if(rail.dataset.justDragged==='1'){e.preventDefault();e.stopPropagation()}},true);
+})();
+</script>
+
+<script src="memento-enhancements.js?v=4" defer></script>
+</body>
+</html>

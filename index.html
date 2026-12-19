@@ -395,9 +395,7 @@
 .contact .field input,.contact .field select,.contact .field textarea{color:#29231f}
 .contact .field input::placeholder,.contact .field textarea::placeholder{color:#898075}
 
-.org-public-block{padding-top:76px;scroll-margin-top:100px}.org-public-block .section-head{margin-bottom:28px}.org-department-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.org-department-card{display:block;padding:18px;border:1px solid #b79a7040;background:#f4eee4;color:#28231f;text-decoration:none;transition:transform .2s,border-color .2s}.org-department-card:hover{transform:translateY(-4px);border-color:#9d8059}.org-dept-code{font:10px 'Cormorant Garamond',serif;letter-spacing:.16em;color:#907653}.org-portrait{height:135px;margin:14px 0;background:linear-gradient(145deg,#ded3c3,#b9a58d);display:grid;place-items:center;color:#76634d;font:54px 'Cormorant Garamond',serif}.org-department-card h3{font-size:17px;font-weight:500;margin:8px 0 3px}.org-department-card p{font-size:11px;color:#71685e;min-height:42px}.org-card-link{display:block;margin-top:13px;padding-top:10px;border-top:1px solid #c9bba8;color:#8a6b45;font-size:10px}.org-chart{display:flex;flex-direction:column;align-items:center;padding:10px 0 20px}.org-chart-node{min-width:240px;text-align:center;padding:16px 22px;background:#28231f;color:#eee4d6;border:1px solid #b79a70}.org-chart-node small{display:block;color:#c5a779;font:10px 'Cormorant Garamond';letter-spacing:.16em}.org-chart-node strong{display:block;font-size:13px;font-weight:400;margin-top:5px}.org-chart-line{height:28px;width:1px;background:#9d8059}.org-chart-grid{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;position:relative;padding-top:18px}.org-chart-grid:before{content:"";position:absolute;top:0;left:16.66%;right:16.66%;height:1px;background:#9d8059}.org-chart-grid>div{position:relative;text-align:center;padding:18px 10px;border:1px solid #b79a7066;background:#f4eee4;color:#28231f}.org-chart-grid>div:before{content:"";position:absolute;top:-19px;left:50%;height:18px;width:1px;background:#9d8059}.org-chart-grid b,.org-chart-grid small{display:block;color:#8a6b45;font:10px 'Cormorant Garamond';letter-spacing:.1em}.org-chart-grid strong{display:block;font-size:14px;font-weight:500;margin:5px}.org-chart-grid small{color:#766d63;font:10px 'Noto Sans KR'}.org-footnote{font-size:9px;color:#8b8176;text-align:center;letter-spacing:.1em;margin-top:12px}
-@media(max-width:760px){.org-department-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.org-chart-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.org-chart-grid:before{display:none}.org-chart-grid>div:before{display:none}}
-@media(max-width:480px){.org-department-grid{grid-template-columns:1fr}.org-chart-grid{grid-template-columns:1fr}.org-chart-node{min-width:0;width:100%}}
+
 
 @media(max-width:760px){.show-item{grid-template-columns:1fr;gap:9px;padding:20px 8px}.show-tag,.show-tag-ended{justify-self:start}}
 
@@ -412,7 +410,7 @@
         <span><span class="brand-name">MEMENTO</span><span class="brand-sub">THEATRE & EXHIBITION</span></span>
       </a>
       <nav class="main-nav" id="mainNav" aria-label="Main navigation">
-        <div class="nav-group"><button class="nav-category" type="button" aria-expanded="false">ORGANIZATION</button><div class="nav-dropdown"><a href="#about">회사 소개</a><a href="#org-structure">조직 구조도</a><a href="#org-departments">부서 안내</a></div></div>
+        <div class="nav-group"><button class="nav-category" type="button" aria-expanded="false">ORGANIZATION</button><div class="nav-dropdown"><a href="#about">회사 소개</a><a href="organization.html#org-structure">조직 구조도 ↗</a><a href="organization.html#org-departments">부서 안내 ↗</a></div></div>
         <div class="nav-group"><button class="nav-category" type="button" aria-expanded="false">ARCHIVE</button><div class="nav-dropdown"><a href="archive.html" target="_blank" rel="noopener">세계관 소개 ↗</a><a href="archive.html#cases" target="_blank" rel="noopener">사건 기록 ↗</a><a href="archive.html#classification" target="_blank" rel="noopener">이상현상 분류 ↗</a></div></div>
         <div class="nav-group"><button class="nav-category" type="button" aria-expanded="false">FACILITY</button><div class="nav-dropdown"><a href="#performances">전시공간 안내</a><a href="#contact">사무실</a><a href="#contact">출입 제한 구역</a></div></div>
         <div class="nav-group"><button class="nav-category" type="button" aria-expanded="false">INFORMATION</button><div class="nav-dropdown"><a href="information.html#information">공지사항</a><a href="information.html#visitor-guide">이용 안내</a><a href="information.html#faq">자주 묻는 질문</a></div></div>
@@ -453,29 +451,7 @@
           <div class="company-card"><div class="company-card-top"><span>MEMENTO</span><span>COMPANY PROFILE / 3012</span></div><div class="company-monogram">M</div><div class="company-card-bottom"><strong>THEATRE COMPANY</strong><small>EST. 2986 · SEOUL, KOREA</small><small>공연 기획 · 제작 · 운영 · 기록</small></div></div>
         </div>
         <div class="about-stats"><div class="stat"><strong>26</strong><span>YEARS OF STAGE HISTORY</span></div><div class="stat"><strong>06</strong><span>CORE DEPARTMENTS</span></div><div class="stat"><strong>18</strong><span>SEASON 3012 PERFORMANCES</span></div></div>
-        <div class="org-public-block" id="org-departments">
-          <div class="section-head"><div><div class="section-kicker">02 / DEPARTMENT DIRECTORY</div><h2 class="section-title">무대를 완성하는<br>여섯 개의 부서.</h2></div><p class="section-desc">각 부서는 서로 다른 역할을 맡아 하나의 공연을 완성합니다. 부서를 선택해 대표 직원과 담당 업무를 확인할 수 있습니다.</p></div>
-          <div class="org-department-grid">
-            <a class="org-department-card" href="archive-department-actors.html"><span class="org-dept-code">01 / CAST</span><div class="org-portrait">C</div><h3>배우부</h3><p>배역 배정, 대본 리딩, 연습 및 공연 출연</p><span class="org-card-link">대표 직원 보기 ↗</span></a>
-            <article class="org-department-card"><span class="org-dept-code">02 / PRODUCTION</span><div class="org-portrait">P</div><h3>PD부</h3><p>공연 제작 일정, 예산, 인력 및 진행 관리</p><span class="org-card-link">직원 기록 준비 중</span></article>
-            <article class="org-department-card"><span class="org-dept-code">03 / SCENIC</span><div class="org-portrait">S</div><h3>조형부</h3><p>무대 세트, 소품, 공간과 시각 요소 제작</p><span class="org-card-link">직원 기록 준비 중</span></article>
-            <article class="org-department-card"><span class="org-dept-code">04 / PUBLICITY</span><div class="org-portrait">M</div><h3>홍보부</h3><p>공연 홍보, 관객 안내 및 대외 소통</p><span class="org-card-link">직원 기록 준비 중</span></article>
-            <article class="org-department-card"><span class="org-dept-code">05 / DIRECTION</span><div class="org-portrait">D</div><h3>연출부</h3><p>작품 해석, 장면 구성 및 창작 방향 설정</p><span class="org-card-link">직원 기록 준비 중</span></article>
-            <article class="org-department-card"><span class="org-dept-code">06 / STAGE SUPERVISION</span><div class="org-portrait">T</div><h3>감독파트</h3><p>공연 진행, 현장 운영, 무대 전환 관리</p><span class="org-card-link">직원 기록 준비 중</span></article>
-          </div>
-        </div>
-        <div class="org-public-block" id="org-structure">
-          <div class="section-head"><div><div class="section-kicker">03 / ORGANIZATION CHART</div><h2 class="section-title">MEMENTO<br>조직 구조도.</h2></div><p class="section-desc">극장 운영과 공연 제작을 담당하는 기본 조직 체계입니다. 세부 직책과 보고 체계는 설정이 확정되는 대로 보완합니다.</p></div>
-          <div class="org-chart">
-            <div class="org-chart-node"><small>EXECUTIVE OFFICE</small><strong>대표 / 경영 총괄</strong></div><div class="org-chart-line"></div>
-            <div class="org-chart-node"><small>ARTISTIC & PRODUCTION</small><strong>공연 제작 본부</strong></div><div class="org-chart-line"></div>
-            <div class="org-chart-grid">
-              <div><b>01 · CAST</b><strong>배우부</strong><small>배우 및 출연진 운영</small></div><div><b>02 · PRODUCTION</b><strong>PD부</strong><small>제작 및 일정 관리</small></div><div><b>03 · SCENIC</b><strong>조형부</strong><small>무대와 소품 제작</small></div><div><b>04 · PUBLICITY</b><strong>홍보부</strong><small>홍보 및 관객 소통</small></div><div><b>05 · DIRECTION</b><strong>연출부</strong><small>작품 해석과 장면 연출</small></div><div><b>06 · STAGE</b><strong>감독파트</strong><small>공연 현장 운영</small></div>
-            </div>
-          </div>
-          <p class="org-footnote">ORGANIZATION RECORD · 기본 조직 구조 초안</p>
-        </div>
-      </div>
+        
     </section>
 
     <section class="section performances exhibitions" id="performances">

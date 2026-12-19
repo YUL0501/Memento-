@@ -30,7 +30,7 @@ const catalog=[
 const staffItems=[
  ['DASHBOARD','내부 메인 대시보드'],['INCIDENTS','이상현상 사건 관리'],['REPORTS','사건 처리 보고서'],['ARCHIVE','사건 아카이브'],['COMMUNITY','직원 커뮤니티'],['ANONYMOUS','익명 게시판'],['NOTICES','공지사항'],['DIRECTORY','직원 명부'],['LIBRARY','내부 자료실'],['PROFILE','개인 프로필']
 ];
-function addStyleLink(){let l=$('link[data-memento-enhancements]')||$('link[href*="memento-enhancements.css"]');if(!l){l=document.createElement('link');l.rel='stylesheet';document.head.append(l)}l.dataset.mementoEnhancements='1';l.href='memento-enhancements.css?v=12';}
+function addStyleLink(){let l=$('link[data-memento-enhancements]')||$('link[href*="memento-enhancements.css"]');if(!l){l=document.createElement('link');l.rel='stylesheet';document.head.append(l)}l.dataset.mementoEnhancements='1';l.href='memento-enhancements.css?v=13';}
 function create(tag,cls,html){const n=document.createElement(tag);if(cls)n.className=cls;if(html!==undefined)n.innerHTML=html;return n}
 function mountEntry(){
  if(document.getElementById('mementoEntry'))return;

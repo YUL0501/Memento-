@@ -304,7 +304,7 @@
         <div class="field"><label for="reserveDate">희망 관람일 · YEAR 3012</label><input id="reserveDate" type="date" min="3012-01-01" max="3012-12-31" required></div>
         <div class="field"><label for="reserveCount">인원</label><select id="reserveCount"><option value="1">1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option></select></div>
         <div class="field"><label for="reserveName">예약자</label><input id="reserveName" placeholder="이름" required></div>
-        <div class="field"><label for="reserveEmail">이메일</label><input id="reserveEmail" type="email" placeholder="이메일" required></div>
+        <div class="field"><label for="reserveEmail">이메일</label><input id="reserveEmail" type="text" placeholder="이메일" autocomplete="off" required></div>
         <div class="form-note">MEMENTO · 3012 SEASON / 선택한 관람 정보는 화면 미리보기용이며 실제 예약·결제는 진행되지 않습니다.</div>
         <button class="form-submit" type="submit">예약 화면 확인하기 ↗</button>
       </form>
@@ -358,7 +358,7 @@
       renderSeatState(count);
     }
     function renderSeatState(count){seatMap.querySelectorAll('.mx-seat').forEach(b=>b.classList.toggle('is-chosen',chosenSeats.includes(b.textContent)));seatPicked.textContent=chosenSeats.length?'선택 좌석 · '+chosenSeats.slice().sort().join(' / '):'선택한 좌석 없음';document.getElementById('seatCountNote').textContent='총 '+count+'석 선택 · 선택한 좌석 '+chosenSeats.length+'/'+count;seatContinue.disabled=chosenSeats.length!==count;}
-    reserveForm.addEventListener('submit',e=>{e.preventDefault();const date=document.getElementById('reserveDate').value;if(!reserveForm.reportValidity())return;if(!date.startsWith('3012-')){document.getElementById('reserveDate').setCustomValidity('관람일은 3012년으로 선택해 주세요.');document.getElementById('reserveDate').reportValidity();document.getElementById('reserveDate').setCustomValidity('');return;}renderSeats();showBookingStep('seats');});
+    reserveForm.addEventListener('submit',e=>{e.preventDefault();const date=document.getElementById('reserveDate').value;const nameField=document.getElementById('reserveName');const emailField=document.getElementById('reserveEmail');if(!nameField.value.trim()){nameField.setCustomValidity('예약자를 입력해 주세요.');nameField.reportValidity();nameField.setCustomValidity('');return;}if(!emailField.value.trim()){emailField.setCustomValidity('이메일을 입력해 주세요.');emailField.reportValidity();emailField.setCustomValidity('');return;}if(!reserveForm.reportValidity())return;if(!date.startsWith('3012-')){document.getElementById('reserveDate').setCustomValidity('관람일은 3012년으로 선택해 주세요.');document.getElementById('reserveDate').reportValidity();document.getElementById('reserveDate').setCustomValidity('');return;}renderSeats();showBookingStep('seats');});
     document.getElementById('reserveCount').addEventListener('change',()=>{if(!seatStep.hidden)renderSeats();});
     seatContinue.addEventListener('click',()=>{if(seatContinue.disabled)return;const data=bookingData();document.getElementById('bookingReceipt').innerHTML=receiptMarkup(data,false);showBookingStep('review');});
     function bookingData(){return {show:document.getElementById('reserveShow').value,date:document.getElementById('reserveDate').value,count:Number(document.getElementById('reserveCount').value),name:document.getElementById('reserveName').value.trim(),email:document.getElementById('reserveEmail').value.trim(),seats:chosenSeats.slice().sort(),code:'MEM-3012-'+Math.random().toString(36).slice(2,8).toUpperCase()};}

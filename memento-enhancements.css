@@ -105,3 +105,22 @@ body.mx-internal-mode>header,body.mx-internal-mode>main,body.mx-internal-mode>fo
 
 /* Ensure demo login fields remain editable above decorative layers */
 .mx-login-card form{position:relative;z-index:2}.mx-login-card input{position:relative;z-index:3;pointer-events:auto;user-select:text;-webkit-user-select:text;opacity:1;cursor:text}.mx-login-card input:disabled{opacity:1;cursor:text}
+
+/* MEMENTO 3012 reservation flow */
+.mx-booking-step{grid-column:1/-1;margin-top:12px}.mx-booking-step[hidden],#reserveForm[hidden]{display:none!important}
+.mx-booking-stephead{margin:10px 0 22px}.mx-booking-stephead span{display:block;font:10px var(--mx-serif);letter-spacing:.2em;color:#98794e}.mx-booking-stephead strong{display:block;font:500 29px var(--mx-serif);margin:5px 0}.mx-booking-stephead small{font-size:10px;color:#80766a}
+.mx-stage-label{width:80%;margin:0 auto 24px;padding:10px;text-align:center;background:linear-gradient(90deg,transparent,#302622,transparent);border-bottom:2px solid #a88a5d;color:#ead9b9;font:10px var(--mx-serif);letter-spacing:.45em}
+.mx-seat-map{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:9px;max-width:530px;margin:0 auto}
+.mx-seat{min-width:0;padding:10px 2px;border:1px solid #b7a68d;background:#e8e0d2;color:#625344;font-size:10px;transition:.15s}
+.mx-seat:hover:not(:disabled){border-color:#8b3039;color:#8b3039}.mx-seat.is-chosen{background:#762630;border-color:#762630;color:#fff1df}.mx-seat:disabled{background:#c9c2b8;color:#948c80;border-color:#c9c2b8;text-decoration:line-through;cursor:not-allowed}
+.mx-seat-legend{display:flex;justify-content:center;gap:18px;flex-wrap:wrap;margin:22px 0 12px;font-size:10px;color:#766d62}.mx-seat-legend span{display:flex;align-items:center;gap:6px}.mx-seat-legend i{width:10px;height:10px;display:inline-block;border:1px solid #b7a68d;background:#e8e0d2}.mx-seat-legend i.chosen{background:#762630;border-color:#762630}.mx-seat-legend i.occupied{background:#c9c2b8;border-color:#c9c2b8}
+.mx-seat-picked{text-align:center;font-size:11px;color:#8b3039;margin:14px 0 22px}.mx-booking-step .form-submit{margin-top:14px}.mx-booking-step .form-submit:disabled{opacity:.42;cursor:not-allowed}
+.mx-receipt{max-width:470px;margin:0 auto 22px;padding:27px 30px 22px;background:#f8f5ef;border:1px solid #d2c6b3;box-shadow:0 8px 24px rgba(48,37,26,.08);color:#29231f;position:relative}
+.mx-receipt:before,.mx-receipt:after{content:"";position:absolute;left:0;right:0;height:8px;background:radial-gradient(circle at 8px 4px,transparent 4px,#f8f5ef 4.5px) 0 0/16px 8px repeat-x}.mx-receipt:before{top:-1px}.mx-receipt:after{bottom:-1px;transform:rotate(180deg)}
+.mx-receipt-top{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #d9cdbb;padding-bottom:12px}.mx-receipt-top span{font:500 25px var(--mx-serif);letter-spacing:.16em;color:#6c202a}.mx-receipt-top small{font-size:7px;letter-spacing:.1em;color:#8d806f;text-align:right}
+.mx-receipt-title{text-align:center;font:500 25px var(--mx-serif);margin:20px 0 4px}.mx-receipt-no{text-align:center;font:10px monospace;letter-spacing:.14em;color:#8b3039}.mx-receipt-rule{border-top:1px dashed #c6b8a3;margin:17px 0}
+.mx-receipt-row{display:flex;justify-content:space-between;gap:15px;padding:6px 0;font-size:10px}.mx-receipt-row span{color:#82786c}.mx-receipt-row strong{text-align:right;font-weight:500;overflow-wrap:anywhere}
+.mx-receipt-total{display:flex;justify-content:space-between;font:10px var(--mx-serif);letter-spacing:.13em;color:#7a6650}.mx-receipt-total strong{font-size:14px;color:#6c202a}
+.mx-barcode{height:64px;display:flex;align-items:stretch;justify-content:center;gap:2px;margin:22px auto 7px;overflow:hidden}.mx-barcode i{display:block;background:#211d1a;flex:0 0 auto}.mx-barcode-number{text-align:center;font:9px monospace;letter-spacing:.2em;color:#5f554b}
+.mx-receipt-foot{text-align:center;border-top:1px solid #d9cdbb;margin-top:16px;padding-top:12px;font-size:8px;line-height:1.8;color:#8b8174}
+@media(max-width:520px){.mx-seat-map{gap:5px}.mx-seat{padding:9px 0;font-size:9px}.mx-receipt{padding:24px 19px 20px}.mx-receipt-row{font-size:9px}.mx-booking-stephead strong{font-size:25px}}

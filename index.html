@@ -301,13 +301,30 @@
     <div class="modal"><button class="modal-close" id="modalClose" aria-label="닫기">×</button><div class="section-kicker">MEMENTO / RESERVATION</div><h3 id="reserveTitle">공연 예약</h3><p id="reserveDescription">관람 정보를 입력해 주세요. 현재 예약 화면은 동작 예시이며 실제 좌석을 예약하거나 결제를 진행하지 않습니다.</p>
       <form class="contact-form" id="reserveForm">
         <div class="field full"><label for="reserveShow">공연 선택</label><select id="reserveShow"><option>기억의 객석</option><option>유리 온실의 밤</option><option>남겨진 장면들</option></select></div>
-        <div class="field"><label for="reserveDate">희망 관람일</label><input id="reserveDate" type="date" min="2027-01-01" required></div>
-        <div class="field"><label for="reserveCount">인원</label><select id="reserveCount"><option>1명</option><option>2명</option><option>3명</option><option>4명</option></select></div>
+        <div class="field"><label for="reserveDate">희망 관람일 · YEAR 3012</label><input id="reserveDate" type="date" min="3012-01-01" max="3012-12-31" required></div>
+        <div class="field"><label for="reserveCount">인원</label><select id="reserveCount"><option value="1">1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option></select></div>
         <div class="field"><label for="reserveName">예약자</label><input id="reserveName" placeholder="이름" required></div>
         <div class="field"><label for="reserveEmail">이메일</label><input id="reserveEmail" type="email" placeholder="이메일" required></div>
-        <div class="form-note">시안 확인용 입력입니다. 개인정보를 실제로 수집하거나 저장하지 마세요.</div>
-        <button class="form-submit" type="submit">예약 화면 확인하기 ↗</button><div class="status-message" role="status"></div>
+        <div class="form-note">MEMENTO · 3012 SEASON / 선택한 관람 정보는 화면 미리보기용이며 실제 예약·결제는 진행되지 않습니다.</div>
+        <button class="form-submit" type="submit">예약 화면 확인하기 ↗</button>
       </form>
+      <section id="seatStep" class="mx-booking-step" hidden>
+        <div class="mx-booking-stephead"><span>02 / SEAT SELECTION</span><strong>좌석을 선택해 주세요</strong><small id="seatCountNote">선택 인원만큼 좌석을 선택해야 합니다.</small></div>
+        <div class="mx-stage-label">S T A G E</div><div class="mx-seat-map" id="seatMap" aria-label="좌석 배치도"></div>
+        <div class="mx-seat-legend"><span><i class="available"></i> 선택 가능</span><span><i class="chosen"></i> 선택 좌석</span><span><i class="occupied"></i> 선택 불가</span></div>
+        <p class="mx-seat-picked" id="seatPicked">선택한 좌석 없음</p>
+        <button class="form-submit" id="seatContinue" type="button" disabled>예약 확인으로 이동 ↗</button>
+      </section>
+      <section id="receiptStep" class="mx-booking-step" hidden>
+        <div class="mx-booking-stephead"><span>03 / BOOKING REVIEW</span><strong>예약 내용을 확인해 주세요</strong><small>아래 내용이 맞다면 예약 확인을 눌러주세요.</small></div>
+        <div class="mx-receipt" id="bookingReceipt"></div>
+        <button class="form-submit" id="confirmBooking" type="button">예약 확인하기 ✓</button>
+      </section>
+      <section id="confirmedStep" class="mx-booking-step" hidden>
+        <div class="mx-booking-stephead"><span>04 / RESERVATION RECEIPT</span><strong>예약 확인증</strong><small>당신의 관람 기록이 발급되었습니다.</small></div>
+        <div class="mx-receipt mx-receipt-final" id="finalReceipt"></div>
+        <button class="form-submit" id="bookingDone" type="button">확인</button>
+      </section>
     </div>
   </div>
   <button class="to-top" id="toTop" aria-label="맨 위로">↑</button>
@@ -323,16 +340,37 @@
     ];
     document.querySelectorAll('.people-tab').forEach((tab,index)=>tab.addEventListener('click',()=>{document.querySelectorAll('.people-tab').forEach(t=>{t.classList.toggle('active',t===tab);t.setAttribute('aria-selected',String(t===tab));});const grid=document.getElementById('peopleGrid');grid.innerHTML=actorData[index].map((p,i)=>'<article class="person-card"><div class="person-art"><span class="portrait-mark">'+(index?'CREW ':'CAST ')+String(i+1).padStart(3,'0')+'</span></div><div class="person-info"><div class="person-role">'+p.role+'</div><div class="person-name">'+p.name+'</div><div class="person-detail">'+p.detail+'</div></div></article>').join('');}));
     const modal=document.getElementById('reserveModal');
-    document.querySelectorAll('.reserve-trigger').forEach(btn=>btn.addEventListener('click',()=>{document.getElementById('reserveShow').value=btn.dataset.show||'기억의 객석';modal.classList.add('open');document.getElementById('reserveName').focus();}));
+    const reserveForm=document.getElementById('reserveForm');
+    const seatStep=document.getElementById('seatStep'),receiptStep=document.getElementById('receiptStep'),confirmedStep=document.getElementById('confirmedStep');
+    const seatMap=document.getElementById('seatMap'),seatPicked=document.getElementById('seatPicked'),seatContinue=document.getElementById('seatContinue');
+    let chosenSeats=[];
+    const unavailableSeats=new Set(['A4','A5','B3','C7','D2','D8','E5','F4']);
+    function showBookingStep(step){reserveForm.hidden=step!=='form';seatStep.hidden=step!=='seats';receiptStep.hidden=step!=='review';confirmedStep.hidden=step!=='confirmed';}
+    document.querySelectorAll('.reserve-trigger').forEach(btn=>btn.addEventListener('click',()=>{document.getElementById('reserveShow').value=btn.dataset.show||'기억의 객석';showBookingStep('form');modal.classList.add('open');document.getElementById('reserveName').focus();}));
     function closeModal(){modal.classList.remove('open');}
     document.getElementById('modalClose').addEventListener('click',closeModal);
     modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
     document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
-    document.querySelectorAll('.demo-form,#reserveForm').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();const status=form.querySelector('.status-message');status.textContent='입력 화면을 확인했습니다. 이 시안은 실제 접수·예약을 전송하거나 저장하지 않습니다. 실제 운영 시 예약 시스템 또는 문의 서버 연결이 필요합니다.';status.classList.add('show');}));
+    function renderSeats(){
+      const count=Number(document.getElementById('reserveCount').value);chosenSeats=[];seatMap.innerHTML='';
+      document.getElementById('seatCountNote').textContent='총 '+count+'석 선택 · 선택한 좌석 '+chosenSeats.length+'/'+count;
+      ['A','B','C','D','E','F'].forEach(row=>{for(let n=1;n<=8;n++){const id=row+n,b=document.createElement('button');b.type='button';b.className='mx-seat'+(unavailableSeats.has(id)?' is-occupied':'');b.textContent=id;b.disabled=unavailableSeats.has(id);b.setAttribute('aria-label',id+(b.disabled?' 선택 불가':' 좌석'));b.addEventListener('click',()=>{if(chosenSeats.includes(id))chosenSeats=chosenSeats.filter(x=>x!==id);else if(chosenSeats.length<count)chosenSeats.push(id);renderSeatState(count);});seatMap.append(b);}});
+      renderSeatState(count);
+    }
+    function renderSeatState(count){seatMap.querySelectorAll('.mx-seat').forEach(b=>b.classList.toggle('is-chosen',chosenSeats.includes(b.textContent)));seatPicked.textContent=chosenSeats.length?'선택 좌석 · '+chosenSeats.slice().sort().join(' / '):'선택한 좌석 없음';document.getElementById('seatCountNote').textContent='총 '+count+'석 선택 · 선택한 좌석 '+chosenSeats.length+'/'+count;seatContinue.disabled=chosenSeats.length!==count;}
+    reserveForm.addEventListener('submit',e=>{e.preventDefault();const date=document.getElementById('reserveDate').value;if(!reserveForm.reportValidity())return;if(!date.startsWith('3012-')){document.getElementById('reserveDate').setCustomValidity('관람일은 3012년으로 선택해 주세요.');document.getElementById('reserveDate').reportValidity();document.getElementById('reserveDate').setCustomValidity('');return;}renderSeats();showBookingStep('seats');});
+    document.getElementById('reserveCount').addEventListener('change',()=>{if(!seatStep.hidden)renderSeats();});
+    seatContinue.addEventListener('click',()=>{if(seatContinue.disabled)return;const data=bookingData();document.getElementById('bookingReceipt').innerHTML=receiptMarkup(data,false);showBookingStep('review');});
+    function bookingData(){return {show:document.getElementById('reserveShow').value,date:document.getElementById('reserveDate').value,count:Number(document.getElementById('reserveCount').value),name:document.getElementById('reserveName').value.trim(),email:document.getElementById('reserveEmail').value.trim(),seats:chosenSeats.slice().sort(),code:'MEM-3012-'+Math.random().toString(36).slice(2,8).toUpperCase()};}
+    function barcodeMarkup(){let bars='';for(let i=0;i<76;i++){const w=(i%7===0||i%11===0)?3:1;bars+='<i style="width:'+w+'px"></i>';}return '<div class="mx-barcode" aria-label="바코드">'+bars+'</div>';}
+    function receiptMarkup(d,final){return '<div class="mx-receipt-top"><span>MEMENTO</span><small>THEATRE COMPANY · '+(final?'ADMISSION RECEIPT':'BOOKING REVIEW')+'</small></div><div class="mx-receipt-title">'+(final?'관람 예약 확인증':'RESERVATION')+'</div><div class="mx-receipt-no">'+d.code+'</div><div class="mx-receipt-rule"></div><div class="mx-receipt-row"><span>공연명</span><strong>'+d.show+'</strong></div><div class="mx-receipt-row"><span>관람일</span><strong>'+d.date.replaceAll('-','.')+'</strong></div><div class="mx-receipt-row"><span>예약자</span><strong>'+d.name+'</strong></div><div class="mx-receipt-row"><span>인원</span><strong>'+d.count+'명</strong></div><div class="mx-receipt-row"><span>좌석</span><strong>'+d.seats.join(', ')+'</strong></div><div class="mx-receipt-row"><span>이메일</span><strong>'+d.email+'</strong></div><div class="mx-receipt-rule"></div><div class="mx-receipt-total"><span>ADMISSION</span><strong>'+d.count+' SEAT'+(d.count>1?'S':'')+'</strong></div>'+barcodeMarkup()+'<div class="mx-barcode-number">'+d.code.replaceAll('-',' ')+'</div><div class="mx-receipt-foot">본 확인증은 MEMENTO 세계관 홈페이지의 예약 UI 시안입니다.<br>실제 공연 예약·좌석 확보·결제 효력은 없습니다.</div>';}
+    document.getElementById('confirmBooking').addEventListener('click',()=>{const d=bookingData();document.getElementById('finalReceipt').innerHTML=receiptMarkup(d,true);showBookingStep('confirmed');});
+    document.getElementById('bookingDone').addEventListener('click',closeModal);
+    document.querySelectorAll('.demo-form').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();const status=form.querySelector('.status-message');status.textContent='입력 화면을 확인했습니다. 이 시안은 실제 접수 내용을 전송하거나 저장하지 않습니다.';status.classList.add('show');}));
     const toTop=document.getElementById('toTop');
     window.addEventListener('scroll',()=>toTop.classList.toggle('visible',window.scrollY>500),{passive:true});
     toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
   </script>
-  <script src="memento-enhancements.js?v=3" defer></script>
+  <script src="memento-enhancements.js?v=4" defer></script>
 </body>
 </html>

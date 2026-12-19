@@ -159,7 +159,7 @@
               <div class="composer-top"><span class="anon-avatar">?</span><div><strong>익명으로 이야기하기</strong><small>작성자 정보는 게시글에 표시되지 않습니다.</small></div></div>
               <input id="postTitle" maxlength="70" placeholder="제목을 입력해 주세요" aria-label="게시글 제목" required>
               <textarea id="postBody" maxlength="600" rows="3" placeholder="직원들에게 하고 싶은 이야기를 남겨보세요." aria-label="게시글 내용" required></textarea>
-              <div class="composer-bottom"><span>※ 현재는 브라우저 미리보기용 게시판입니다.</span><button class="action-btn" type="submit">익명으로 게시하기 ↗</button></div>
+              <div class="composer-bottom"><span>※ 게시글과 댓글은 현재 화면 미리보기용 예시 데이터입니다.</span><button class="action-btn" type="submit">익명으로 게시하기 ↗</button></div>
             </form>
             <div class="feed-toolbar"><div class="feed-tabs" role="group" aria-label="게시글 정렬"><button class="feed-tab active" type="button" data-feed="latest">최신순</button><button class="feed-tab" type="button" data-feed="popular">공감순</button></div><span id="postCount">POSTS · 04</span></div>
             <div class="post-feed" id="postFeed" aria-live="polite"></div>
@@ -187,21 +187,32 @@
     const postFeed=document.getElementById('postFeed');
     const postCount=document.getElementById('postCount');
     const seedPosts=[
-      {id:1,author:'익명 027',time:'방금 전',category:'연습실',title:'오늘 연습실 조명 왜 혼자 켜져 있었나요',body:'분명 퇴근할 때 전부 껐는데 다시 들어오니까 무대 쪽만 켜져 있더라고요. 혹시 마지막으로 확인한 분 계신가요?',likes:12,liked:false,comments:[['익명 014','저도 어제 봤어요. 무대감독님께 말씀드렸습니다.'],['익명 031','센서 오작동이라고 전달받았는데 오늘도 그런가요?']]},
-      {id:2,author:'익명 014',time:'18분 전',category:'잡담',title:'구내 휴게실에 새로 들어온 차 맛있네요',body:'이름표가 떨어져 있어서 무슨 차인지는 모르겠는데 향이 좋아요. 드셔본 분?',likes:8,liked:false,comments:[['익명 006','복도 끝 서랍에 있던 홍차 아닌가요?'],['익명 021','그거 제 겁니다... 맛있게 드셨다면 다행입니다.']]},
-      {id:3,author:'익명 031',time:'42분 전',category:'업무',title:'이번 주 일정표 업데이트했습니다',body:'금요일 리허설 시간이 30분 늦춰졌습니다. 기존 공지 확인하셨던 분들도 새 일정표 한 번씩 확인 부탁드려요.',likes:5,liked:false,comments:[['익명 002','확인했습니다. 알려주셔서 감사해요!']]},
-      {id:4,author:'익명 006',time:'1시간 전',category:'질문',title:'기록 연구 구역에서 발견한 오래된 티켓',body:'날짜가 인쇄되지 않은 티켓이 자료 상자에 들어 있던데, 이거 어느 부서로 전달하면 될까요?',likes:17,liked:false,comments:[['익명 019','기록·운영팀 접수함에 넣어두시면 됩니다.'],['익명 027','티켓 사진은 찍지 않는 편이 좋겠어요. 일단 담당자에게 전달해 주세요.']]}
+      {id:12,author:'익명 052',time:'방금 전',category:'잡담',title:'오늘 대기실에 누가 귤 두고 갔나요',body:'잘 먹었습니다. 그런데 저희 층에 귤 나무는 없지 않나요? 출처를 아시는 분은 댓글 부탁드립니다.',likes:4,liked:false,comments:[['익명 018','휴게실 테이블에도 두 개 있던데요.'],['익명 033','맛있으면 된 거 아닐까요. 일단 하나 남겨뒀습니다.']]},
+      {id:11,author:'익명 041',time:'12분 전',category:'불만',title:'공연 종료 후 퇴근 시간 좀 지켜주세요',body:'공연은 끝났는데 왜 매번 추가 점검이 생기는 건지 모르겠습니다. 점검 항목을 미리 공유해 주셨으면 합니다.',likes:9,liked:false,comments:[['익명 009','이번 주는 장치 점검 기간이라 그렇다고 들었습니다.'],['익명 026','공지라도 먼저 올려주세요. 다들 기다리고 있어요.']]},
+      {id:10,author:'익명 067',time:'26분 전',category:'질문',title:'지하 2층 복도 조명 원래 저랬나요?',body:'분명 어제까지는 끝에 비상등 하나만 있었던 것 같은데 오늘은 세 개네요. 시설팀에서 교체한 건가요?',likes:13,liked:false,comments:[['익명 014','시설팀에 문의 넣었습니다. 아직 답변은 없어요.'],['익명 039','저는 두 개였던 걸로 기억하는데요.']]},
+      {id:9,author:'익명 023',time:'41분 전',category:'잡담',title:'분장실 냉장고에 푸딩 넣어뒀습니다',body:'이름 적어놨으니 제발 드시지 마세요. 지난번에도 없어졌습니다. 이번에는 딸기맛입니다.',likes:6,liked:false,comments:[['익명 005','이름표 확인했습니다. 무사히 보관 중입니다.'],['익명 023','감사합니다. 퇴근 전에 찾으러 갈게요.']]},
+      {id:8,author:'익명 034',time:'1시간 전',category:'정보',title:'이번 주 무대 장치 점검 일정 공유',body:'목요일 오전 장치 점검 예정입니다. 관련 부서 직원분들은 작업 동선과 개인 일정을 미리 확인해 주세요.',likes:5,liked:false,comments:[['익명 011','확인했습니다. 일정 공유 감사합니다.']]},
+      {id:7,author:'익명 058',time:'2시간 전',category:'질문',title:'퇴근할 때 인사하신 분 누구세요?',body:'어제 제가 마지막으로 나간 줄 알았는데 복도 끝에서 수고하셨습니다라고 하셨습니다. 당직자분인가요?',likes:18,liked:false,comments:[['익명 020','어제 당직표에는 야간 근무자가 없었습니다.'],['익명 044','저도 비슷한 인사를 들은 적 있어요.'],['익명 058','아... 다음부터는 당직표부터 확인하겠습니다.']]},
+      {id:6,author:'익명 016',time:'3시간 전',category:'불만',title:'자료실 서류 분류 기준이 너무 복잡합니다',body:'연도별로 정리하라는 건지 공연별로 정리하라는 건지 기준을 통일해 주세요. 같은 서류를 두 번 정리하고 있습니다.',likes:7,liked:false,comments:[['익명 003','이번 달 말에 분류 기준 개정한다고 들었습니다.'],['익명 016','제발 이번에는 확정된 기준이었으면 좋겠네요.']]},
+      {id:5,author:'익명 072',time:'어제',category:'제보',title:'관객석 3열 12번 좌석 문의',body:'예약 기록에는 비어 있는데 좌석 점검표에는 계속 사용 중이라고 표시됩니다. 확인 부탁드립니다. 어제도 같은 상태였습니다.',likes:21,liked:false,comments:[['익명 028','좌석 관리 담당자에게 전달하겠습니다.'],['익명 052','확인 전까지 해당 좌석은 배정하지 않는 게 좋겠습니다.']]},
+      {id:4,author:'익명 006',time:'어제',category:'질문',title:'기록 연구 구역에서 발견한 오래된 티켓',body:'날짜가 인쇄되지 않은 티켓이 자료 상자에 들어 있던데, 이거 어느 부서로 전달하면 될까요?',likes:17,liked:false,comments:[['익명 019','기록·운영팀 접수함에 넣어두시면 됩니다.'],['익명 027','티켓 사진은 찍지 않는 편이 좋겠어요. 일단 담당자에게 전달해 주세요.']]},
+      {id:3,author:'익명 031',time:'어제',category:'업무',title:'이번 주 일정표 업데이트했습니다',body:'금요일 리허설 시간이 30분 늦춰졌습니다. 기존 공지 확인하셨던 분들도 새 일정표 한 번씩 확인 부탁드려요.',likes:5,liked:false,comments:[['익명 002','확인했습니다. 알려주셔서 감사해요!']]},
+      {id:2,author:'익명 014',time:'어제',category:'잡담',title:'구내 휴게실에 새로 들어온 차 맛있네요',body:'이름표가 떨어져 있어서 무슨 차인지는 모르겠는데 향이 좋아요. 드셔본 분?',likes:8,liked:false,comments:[['익명 006','복도 끝 서랍에 있던 홍차 아닌가요?'],['익명 021','그거 제 겁니다... 맛있게 드셨다면 다행입니다.']]},
+      {id:1,author:'익명 027',time:'어제',category:'연습실',title:'오늘 연습실 조명 왜 혼자 켜져 있었나요',body:'분명 퇴근할 때 전부 껐는데 다시 들어오니까 무대 쪽만 켜져 있더라고요. 혹시 마지막으로 확인한 분 계신가요?',likes:12,liked:false,comments:[['익명 014','저도 어제 봤어요. 무대감독님께 말씀드렸습니다.'],['익명 031','센서 오작동이라고 전달받았는데 오늘도 그런가요?']]}
     ];
-    let posts=seedPosts.map(p=>({...p,comments:p.comments.map(c=>[...c])}));
+    let posts=seedPosts.map(post=>({...post,comments:post.comments.map(comment=>[...comment])}));
     let feedMode='latest';
-    function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+    function escapeHTML(value){
+      return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    }
     function renderFeed(){
       const list=posts.slice().sort((a,b)=>feedMode==='popular'?b.likes-a.likes:b.id-a.id);
       postCount.textContent='POSTS · '+String(posts.length).padStart(2,'0');
       postFeed.innerHTML='';
       if(!list.length){postFeed.innerHTML='<div class="feed-empty">아직 게시글이 없습니다. 첫 이야기를 남겨보세요.</div>';return;}
       list.forEach(post=>{
-        const article=document.createElement('article');article.className='post-card';
+        const article=document.createElement('article');
+        article.className='post-card';
         const comments=post.comments.map(comment=>'<div class="comment-item"><b>'+escapeHTML(comment[0])+'</b><span>'+escapeHTML(comment[1])+'</span></div>').join('');
         article.innerHTML='<div class="post-meta"><span class="anon-dot">M</span><strong>'+escapeHTML(post.author)+'</strong><span class="post-category">'+escapeHTML(post.category)+'</span><time>'+escapeHTML(post.time)+'</time></div><h3>'+escapeHTML(post.title)+'</h3><div class="post-content">'+escapeHTML(post.body)+'</div><div class="post-actions"><button class="post-action '+(post.liked?'liked':'')+'" type="button" data-like="'+post.id+'">♡ 공감 '+post.likes+'</button><span class="post-action">댓글 '+post.comments.length+'</span></div><div class="comment-list">'+comments+'</div><form class="comment-form" data-comment="'+post.id+'"><input maxlength="180" aria-label="익명 댓글" placeholder="익명으로 댓글 남기기" required><button type="submit">등록</button></form>';
         postFeed.append(article);
@@ -209,11 +220,40 @@
     }
     document.getElementById('postComposer').addEventListener('submit',event=>{
       event.preventDefault();
-      const title=document.getElementById('postTitle'),body=document.getElementById('postBody');
+      const title=document.getElementById('postTitle');
+      const body=document.getElementById('postBody');
       if(!title.value.trim()||!body.value.trim())return;
       posts.unshift({id:Date.now(),author:'익명 '+String(Math.floor(Math.random()*89)+10).padStart(3,'0'),time:'방금 전',category:'자유',title:title.value.trim(),body:body.value.trim(),likes:0,liked:false,comments:[]});
       title.value='';body.value='';feedMode='latest';
       document.querySelectorAll('.feed-tab').forEach(tab=>tab.classList.toggle('active',tab.dataset.feed==='latest'));
       renderFeed();
-</script>
+    });
+    document.querySelectorAll('.feed-tab').forEach(tab=>tab.addEventListener('click',()=>{
+      feedMode=tab.dataset.feed;
+      document.querySelectorAll('.feed-tab').forEach(item=>item.classList.toggle('active',item===tab));
+      renderFeed();
+    }));
+    postFeed.addEventListener('click',event=>{
+      const button=event.target.closest('[data-like]');
+      if(!button)return;
+      const post=posts.find(item=>item.id===Number(button.dataset.like));
+      if(!post)return;
+      post.liked=!post.liked;
+      post.likes+=post.liked?1:-1;
+      renderFeed();
+    });
+    postFeed.addEventListener('submit',event=>{
+      const form=event.target.closest('[data-comment]');
+      if(!form)return;
+      event.preventDefault();
+      const input=form.querySelector('input');
+      const value=input.value.trim();
+      if(!value)return;
+      const post=posts.find(item=>item.id===Number(form.dataset.comment));
+      if(!post)return;
+      post.comments.push(['익명 '+String(Math.floor(Math.random()*89)+10).padStart(3,'0'),value]);
+      renderFeed();
+    });
+    renderFeed();
+  </script>
 </body></html>

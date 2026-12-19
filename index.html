@@ -30,6 +30,22 @@
     .main-nav a{position:relative;white-space:nowrap;transition:color .2s}
     .main-nav a:after{content:"";position:absolute;left:0;bottom:-8px;width:0;height:1px;background:var(--gold2);transition:width .25s}
     .main-nav a:hover{color:var(--gold2)}.main-nav a:hover:after{width:100%}
+    .directory-overlay{position:fixed;inset:0;z-index:100;display:grid;grid-template-columns:minmax(300px,27%) 1fr;background:#eeeae2;color:#29231f;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .28s,visibility .28s}
+    .directory-overlay.open{opacity:1;visibility:visible;pointer-events:auto}
+    .directory-intro{background:linear-gradient(145deg,#211b19,#151211);color:#eee7dc;padding:clamp(38px,5vw,86px) clamp(28px,3.6vw,66px);display:flex;flex-direction:column;min-height:100vh}
+    .directory-kicker,.directory-column>span{font-family:var(--serif);font-size:11px;letter-spacing:.24em;color:#b99a6b}
+    .directory-intro h2{font-family:var(--serif);font-weight:400;font-size:clamp(42px,4vw,72px);line-height:1.02;margin:34px 0}
+    .directory-intro p{font-size:14px;line-height:2.2;color:#c9c0b4;max-width:330px}
+    .directory-intro blockquote{margin:auto 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(18px,1.8vw,28px);line-height:1.7;color:#d7c19e}
+    .directory-content{position:relative;padding:clamp(55px,5vw,92px) clamp(30px,4vw,72px);display:flex;align-items:flex-start}
+    .directory-close{position:absolute;right:24px;top:18px;border:0;background:none;color:#9d8b72;font-size:27px;cursor:pointer}
+    .directory-columns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;min-height:78vh}
+    .directory-column{padding:0 clamp(15px,1.7vw,32px);border-left:1px solid #d7d0c5;display:flex;flex-direction:column}
+    .directory-column h3{font-family:var(--serif);font-weight:400;font-size:clamp(18px,1.6vw,28px);letter-spacing:.04em;margin:18px 0 28px;color:#29231f;white-space:nowrap}
+    .directory-column a{border-top:1px solid #d8d1c7;padding:17px 0;color:#746c62;font-size:14px;transition:color .2s,padding-left .2s}
+    .directory-column a:hover{color:#9c7948;padding-left:7px}
+    @media(max-width:790px){.directory-overlay{grid-template-columns:1fr;overflow:auto}.directory-intro{min-height:auto;padding:35px 7%}.directory-intro h2{font-size:42px;margin:18px 0}.directory-intro blockquote{margin-top:25px}.directory-content{padding:35px 5%}.directory-columns{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;min-height:0}.directory-column{padding:0 12px}.directory-column h3{white-space:normal;font-size:19px}.directory-column a{font-size:12px;padding:12px 0}}
+    @media(max-width:430px){.directory-columns{grid-template-columns:1fr}.directory-column{padding:0 8px}}
     .header-actions{display:flex;align-items:center;gap:12px}
     .header-ticket{border:1px solid rgba(193,167,123,.7);padding:10px 17px;color:#eadcc2;font-size:11px;letter-spacing:.08em;transition:.25s}
     .header-ticket:hover{background:var(--gold2);color:var(--black)}
@@ -193,7 +209,7 @@
         <span><span class="brand-name">MEMENTO</span><span class="brand-sub">THEATRE COMPANY</span></span>
       </a>
       <nav class="main-nav" id="mainNav" aria-label="주요 메뉴">
-        <a href="#about">회사소개</a><a href="#performances">공연·일정</a><a href="#world">세계관</a><a href="#people">사람들</a><a href="#contact">문의하기</a><a href="staff.html">직원 전용</a>
+        <a href="#about" id="directoryTrigger" aria-haspopup="true" aria-expanded="false">DIRECTORY</a><a href="#performances">공연·일정</a><a href="#world">세계관</a><a href="#people">사람들</a><a href="#contact">문의하기</a><a href="staff.html">직원 전용</a>
       </nav>
       <div class="header-actions">
         <a class="header-ticket" href="#performances">공연 예약 <span>↗</span></a>
@@ -201,6 +217,15 @@
       </div>
     </div>
   </header>
+  <div class="directory-overlay" id="directoryOverlay" aria-hidden="true">
+    <aside class="directory-intro"><div class="directory-kicker">MEMENTO / DIRECTORY</div><h2>Behind<br>the<br>Curtain.</h2><p>회사와 사람, 사건과 공간에 관한 기록을 열람합니다. 각 항목을 선택하면 관련 페이지로 이동합니다.</p><blockquote>“기억은 무대가 끝난 뒤에도 남습니다.”</blockquote></aside>
+    <div class="directory-content"><button class="directory-close" id="directoryClose" aria-label="디렉터리 닫기">×</button><div class="directory-columns">
+      <section class="directory-column"><span>COLUMN 01</span><h3>ORGANIZATION</h3><a href="#about">회사 소개</a><a href="#about">조직 구조</a><a href="#about">부서 안내</a><a href="#people">직원 및 배우 소개</a></section>
+      <section class="directory-column"><span>COLUMN 02</span><h3>ARCHIVE</h3><a href="#world">세계관 소개</a><a href="#world">사건 기록</a><a href="#world">이상현상 분류</a><a href="#world">과거 기록 및 연표</a></section>
+      <section class="directory-column"><span>COLUMN 03</span><h3>FACILITY</h3><a href="#contact">공연장 안내</a><a href="#world">기록 연구 구역</a><a href="#contact">사무실</a><a href="#contact">출입 제한 구역</a></section>
+      <section class="directory-column"><span>COLUMN 04</span><h3>INFORMATION</h3><a href="#contact">공지사항</a><a href="#contact">이용 안내</a><a href="#contact">자주 묻는 질문</a></section>
+    </div></div>
+  </div>
 
   <main id="top">
     <section class="hero">
@@ -367,6 +392,17 @@
     document.getElementById('confirmBooking').addEventListener('click',()=>{const d=bookingData();document.getElementById('finalReceipt').innerHTML=receiptMarkup(d,true);showBookingStep('confirmed');});
     document.getElementById('bookingDone').addEventListener('click',closeModal);
     document.querySelectorAll('.demo-form').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();const status=form.querySelector('.status-message');status.textContent='입력 화면을 확인했습니다. 이 시안은 실제 접수 내용을 전송하거나 저장하지 않습니다.';status.classList.add('show');}));
+    const directoryTrigger=document.getElementById('directoryTrigger');
+    const directoryOverlay=document.getElementById('directoryOverlay');
+    const directoryClose=document.getElementById('directoryClose');
+    function openDirectory(){directoryOverlay.classList.add('open');directoryOverlay.setAttribute('aria-hidden','false');directoryTrigger.setAttribute('aria-expanded','true');}
+    function closeDirectory(){directoryOverlay.classList.remove('open');directoryOverlay.setAttribute('aria-hidden','true');directoryTrigger.setAttribute('aria-expanded','false');}
+    directoryTrigger.addEventListener('mouseenter',openDirectory);
+    directoryTrigger.addEventListener('focus',openDirectory);
+    directoryOverlay.addEventListener('mouseleave',closeDirectory);
+    directoryClose.addEventListener('click',closeDirectory);
+    directoryTrigger.addEventListener('click',e=>{e.preventDefault();directoryOverlay.classList.contains('open')?closeDirectory():openDirectory();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDirectory();});
     const toTop=document.getElementById('toTop');
     window.addEventListener('scroll',()=>toTop.classList.toggle('visible',window.scrollY>500),{passive:true});
     toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));

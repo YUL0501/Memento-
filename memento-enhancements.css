@@ -203,3 +203,8 @@ body.mx-internal-mode>header,body.mx-internal-mode>main,body.mx-internal-mode>fo
 .exhibition-empty[hidden]{display:none!important}
 
 html,body{max-width:100%;overflow-x:hidden}
+
+@media(max-width:790px){
+  .nav-category:after{display:block;width:auto;height:auto;margin:0;background:none;transition:none}
+  .nav-group:hover .nav-category:after,.nav-group.open .nav-category:after{width:auto}
+}

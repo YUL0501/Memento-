@@ -37,10 +37,8 @@ function mountEntry(){
  document.body.prepend(root);document.body.classList.add('mx-entry-locked');
  const tie=$('.mx-tie',root),left=$('.mx-curtain.left',root),right=$('.mx-curtain.right',root),status=$('.mx-entry-status',root);
  let ready=false,drag=false,startY=0,progress=0,done=false;
- const already=sessionStorage.getItem('memento-entered')==='yes';
- if(already){root.remove();document.body.classList.remove('mx-entry-locked');return}
  function setProgress(p){progress=Math.max(0,Math.min(1,p));const x=progress*49;left.style.transform='translateX(-'+x+'%)';right.style.transform='translateX('+x+'%)';$('.mx-stage-light',root).style.opacity=String(progress*.95)}
- function enter(){if(!ready||done)return;done=true;drag=false;tie.classList.remove('is-dragging');root.classList.add('is-opening');setProgress(1);root.classList.add('is-open');sessionStorage.setItem('memento-entered','yes');setTimeout(()=>{root.remove();document.body.classList.remove('mx-entry-locked')},2250)}
+ function enter(){if(!ready||done)return;done=true;drag=false;tie.classList.remove('is-dragging');root.classList.add('is-opening');setProgress(1);root.classList.add('is-open');setTimeout(()=>{root.remove();document.body.classList.remove('mx-entry-locked')},2250)}
  function down(e){if(!ready||done)return;e.preventDefault();drag=true;startY=e.clientY;tie.classList.add('is-dragging');tie.setPointerCapture?.(e.pointerId)}
  function move(e){if(!drag)return;e.preventDefault();const delta=e.clientY-startY;setProgress(delta/165);tie.style.transform='translateY('+Math.max(0,Math.min(36,delta*.12))+'px)'}
  function up(e){if(!drag)return;drag=false;tie.classList.remove('is-dragging');tie.style.transform='';if(progress>=.72)enter();else{setProgress(0)}}
@@ -88,6 +86,11 @@ function mountInternal(){
  return openLogin;
 }
 function init(){
+ if('scrollRestoration' in history) history.scrollRestoration='manual';
+ if(!location.hash||location.hash==='#top'){
+  window.scrollTo(0,0);
+  window.addEventListener('pageshow',()=>window.scrollTo(0,0),{once:true});
+ }
  addStyleLink();
  const nav=$('#mainNav');
  if(nav){$('.employee-only-trigger',nav).forEach(button=>button.addEventListener('click',()=>{window.location.href='staff.html'}))}

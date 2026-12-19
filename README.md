@@ -29,3 +29,14 @@ The staff pages are visual prototypes, not a secure private portal. The sign-in 
 ## Editing
 
 The public site's styles and interactions are contained in `index.html`. The staff sign-in and staff dashboard each have their own HTML file and embedded styles/scripts. This keeps the prototype easy to edit without a frontend build tool.
+
+## Added MEMENTO experience components
+
+- `memento-enhancements.css` and `memento-enhancements.js` are separate enhancement components loaded by `index.html`.
+- The entry curtain waits for the page's fonts and images (with a timeout fallback), then supports pointer/touch dragging on the gold cord and keyboard entry. It remembers entry for the current browser tab session.
+- The ARCHIVE mega menu is driven by the editable `catalog` data array near the top of `memento-enhancements.js`. Add or edit category groups and their `items` there; each item supports a title, lead, body, cards, and timeline.
+- The staff login overlay and internal portal are UI previews only.
+
+## Important authentication limitation
+
+GitHub Pages serves static files. It cannot securely verify employee passwords, issue protected server sessions, or enforce server-side authorization by itself. The staff password field is intentionally disabled and the login form does not send or store credentials. The portal can be opened only in clearly labelled UI-preview mode. Before real employee use, connect a trusted backend or identity provider and protect every internal API and data route server-side. Do not put passwords, API keys, or private employee data in this repository.

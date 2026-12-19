@@ -492,6 +492,8 @@
           <article class="show-item" data-category="upcoming" data-start="3012-05-22" data-end="3012-06-14"><div class="show-date">05.22 — 06.14<small>3012 / UPCOMING</small></div><div class="show-name">굿바이, 네버랜드 <small>GOODBYE, NEVERLAND · 미디어아트</small></div><div class="show-copy">프로젝트룸 · 10:00–18:00 · 무료</div><button class="show-tag reserve-trigger" data-show="굿바이, 네버랜드">관람 신청 ↗</button></article>
           <article class="show-item" data-category="upcoming" data-start="3012-06-26" data-end="3012-07-19"><div class="show-date">06.26 — 07.19<small>3012 / UPCOMING</small></div><div class="show-name">유리 정원의 잔향 <small>ECHOES IN A GLASS GARDEN · 아카이브 프로젝트</small></div><div class="show-copy">제3전시실 · 10:00–18:00 · 무료</div><button class="show-tag reserve-trigger" data-show="유리 정원의 잔향">관람 신청 ↗</button></article>
           <article class="show-item" data-category="past" data-start="3012-03-12" data-end="3012-04-05"><div class="show-date">03.12 — 04.05<small>3012 / ARCHIVED</small></div><div class="show-name">기억의 객석 <small>THE SEAT OF MEMORY · 기획전</small></div><div class="show-copy">제1전시실 · 전시 종료</div><span class="show-tag show-tag-ended">종료</span></article>
+          <article class="show-item" data-category="past" data-start="3012-01-10" data-end="3012-02-02"><div class="show-date">01.10 — 02.02<small>3012 / ARCHIVED</small></div><div class="show-name">비어 있는 이름표 <small>THE NAME LEFT BLANK · 사진 및 기록전</small></div><div class="show-copy">제2전시실 · 전시 종료</div><span class="show-tag show-tag-ended">종료</span></article>
+          <article class="show-item" data-category="past" data-start="3012-02-14" data-end="3012-03-02"><div class="show-date">02.14 — 03.02<small>3012 / ARCHIVED</small></div><div class="show-name">겨울의 뒷면 <small>THE OTHER SIDE OF WINTER · 아카이브 전시</small></div><div class="show-copy">프로젝트룸 · 전시 종료</div><span class="show-tag show-tag-ended">종료</span></article>
         </div>  </div>
         <div class="visit-notice"><div><span>VISITOR INFORMATION</span><strong>관람 안내</strong></div><p>운영 시간 10:00–18:00 · 입장 마감 17:30<br>매주 월요일 및 공휴일 휴관 · 전시별 운영 일정은 공지사항을 확인해 주세요.<br>단체 관람 및 접근성 지원은 방문 전 안내 데스크로 문의 바랍니다.</p></div>
       </div>
@@ -601,7 +603,8 @@
     const exhibitionEmpty=document.createElement('p');exhibitionEmpty.className='exhibition-empty';exhibitionEmpty.textContent='등록된 전시가 없습니다.';exhibitionEmpty.hidden=true;document.getElementById('showList').append(exhibitionEmpty);
     function exhibitionDate(value){const [y,m,d]=value.split('-').map(Number);return new Date(y,m-1,d,0,0,0,0);}
     function refreshExhibitionCategories(){
-      const today=new Date();today.setHours(0,0,0,0);
+      // MEMENTO 세계관의 기준일: 3012년 4월 20일
+      const today=new Date(3012,3,20);
       exhibitionItems.forEach(item=>{
         const start=exhibitionDate(item.dataset.start),end=exhibitionDate(item.dataset.end);
         item.dataset.category=today<start?'upcoming':today>end?'past':'current';

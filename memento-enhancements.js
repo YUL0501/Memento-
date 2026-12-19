@@ -68,11 +68,17 @@ function mountInternal(){
  const login=create('div','mx-login-backdrop');login.id='mementoLogin';login.innerHTML='<section class="mx-login-card" role="dialog" aria-modal="true" aria-label="직원 로그인"><button class="mx-archive-close" aria-label="닫기">×</button><div class="mx-archive-kicker">MEMENTO / INTERNAL ACCESS</div><h2>Staff Login</h2><p>직원 전용 포털 접속 화면입니다. 실제 계정 인증은 보안 서버 연결 후 활성화됩니다.</p><form id="mxLoginForm"><label for="mxStaffId">EMPLOYEE ID</label><input id="mxStaffId" autocomplete="username" placeholder="사원 번호 또는 ID" required><label for="mxStaffPassword">PASSWORD</label><input id="mxStaffPassword" type="password" autocomplete="current-password" placeholder="비밀번호" aria-describedby="mxAuthNote" required><button class="mx-login-submit" type="submit">SIGN IN</button></form><div class="mx-auth-note" id="mxAuthNote">DEMO ACCESS · 테스트용 화면입니다. 임의의 ID와 비밀번호를 입력하면 직원 포털 미리보기가 열립니다. 실제 계정 인증이나 보안 기능은 제공하지 않습니다.</div></section>';
  document.body.append(login);
   const staffPassword=$('#mxStaffPassword',login);if(staffPassword){staffPassword.disabled=false;staffPassword.readOnly=false;staffPassword.removeAttribute('disabled');staffPassword.style.pointerEvents='auto';staffPassword.style.position='relative';staffPassword.style.zIndex='3'}
- const portal=create('section','mx-internal');portal.id='mementoInternal';portal.innerHTML='<header class="mx-internal-top"><div class="mx-internal-brand">MEMENTO <small>INTERNAL · STAFF PORTAL / PREVIEW</small></div><button class="mx-internal-logout" type="button">공식 홈페이지로 돌아가기 ↗</button></header><div class="mx-internal-layout"><aside class="mx-internal-side"><div class="mx-side-label">INTERNAL MENU</div><div class="mx-internal-menu"></div></aside><main class="mx-internal-main"><div class="mx-internal-kicker">MEMENTO / INTERNAL OFFICE</div><div class="mx-internal-view"></div><div class="mx-internal-notice">미리보기 모드입니다. 표시되는 사건과 직원 데이터는 예시이며 서버에 저장되지 않습니다. 실제 사내 포털로 사용하려면 서버 인증과 권한 검사가 필요합니다.</div></main></div>';
+ const portal=create('section','mx-internal');portal.id='mementoInternal';portal.innerHTML='<header class="mx-internal-top"><button class="mx-internal-menu-toggle" type="button" aria-label="내부 메뉴 열기" aria-expanded="false">☰</button><div class="mx-internal-brand">MEMENTO <small>INTERNAL · STAFF PORTAL / PREVIEW</small></div><button class="mx-internal-logout" type="button">공식 홈페이지로 돌아가기 ↗</button></header><div class="mx-internal-overlay" aria-hidden="true"></div><div class="mx-internal-layout"><aside class="mx-internal-side" aria-label="직원 내부 메뉴"><div class="mx-side-label">INTERNAL MENU</div><div class="mx-internal-menu"></div></aside><main class="mx-internal-main"><div class="mx-internal-kicker">MEMENTO / INTERNAL OFFICE</div><div class="mx-internal-view"></div><div class="mx-internal-notice">미리보기 모드입니다. 표시되는 사건과 직원 데이터는 예시이며 서버에 저장되지 않습니다. 실제 사내 포털로 사용하려면 서버 인증과 권한 검사가 필요합니다.</div></main></div>';
  document.body.append(portal);
  const menu=$('.mx-internal-menu',portal),view=$('.mx-internal-view',portal);
+ const drawerToggle=$('.mx-internal-menu-toggle',portal),drawerOverlay=$('.mx-internal-overlay',portal);
+ function closeInternalMenu(){portal.classList.remove('menu-open');drawerToggle.setAttribute('aria-expanded','false');drawerToggle.setAttribute('aria-label','내부 메뉴 열기');drawerToggle.textContent='☰'}
+ function openInternalMenu(){portal.classList.add('menu-open');drawerToggle.setAttribute('aria-expanded','true');drawerToggle.setAttribute('aria-label','내부 메뉴 닫기');drawerToggle.textContent='×'}
+ drawerToggle.addEventListener('click',()=>portal.classList.contains('menu-open')?closeInternalMenu():openInternalMenu());
+ drawerOverlay.addEventListener('click',closeInternalMenu);
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')closeInternalMenu()});
  function show(item,index){$$('.mx-internal-nav',portal).forEach((b,i)=>b.classList.toggle('active',i===index));if(index===0){view.innerHTML='<h1>좋은 하루입니다.</h1><p class="mx-internal-muted">오늘의 내부 업무 현황을 확인합니다.</p><div class="mx-internal-stats"><div class="mx-internal-stat"><strong>03</strong><span>진행 중인 사건</span></div><div class="mx-internal-stat"><strong>12</strong><span>최근 등록 기록</span></div><div class="mx-internal-stat"><strong>04</strong><span>공지 및 전달 사항</span></div></div><h2>최근 업무 기록</h2><table class="mx-internal-table"><thead><tr><th>REFERENCE</th><th>항목</th><th>상태</th></tr></thead><tbody><tr><td>CASE-027</td><td>빈 객석 관련 추가 진술</td><td>검토 중</td></tr><tr><td>ARCH-114</td><td>유리 온실 기록 정리</td><td>보관 완료</td></tr><tr><td>PROD-008</td><td>시즌 공연 제작 회의</td><td>예정</td></tr></tbody></table>'}else{view.innerHTML='<h1>'+item[1]+'</h1><p class="mx-internal-muted">'+item[0]+' / INTERNAL WORKSPACE</p><div class="mx-internal-notice">이 메뉴는 내부 포털 화면 구성 예시입니다. 실제 자료 등록, 검색, 수정 및 공유 기능은 데이터베이스와 권한별 API를 연결한 뒤 활성화할 수 있습니다.</div><table class="mx-internal-table"><thead><tr><th>REFERENCE</th><th>항목</th><th>상태</th></tr></thead><tbody><tr><td>MEM-001</td><td>'+item[1]+' 샘플 항목</td><td>미리보기</td></tr><tr><td>MEM-002</td><td>자료 구조 및 분류 체계</td><td>준비 중</td></tr></tbody></table>'}}
- staffItems.forEach((item,i)=>{const b=create('button','mx-internal-nav',item[1]);b.type='button';b.addEventListener('click',()=>show(item,i));menu.append(b)});
+ staffItems.forEach((item,i)=>{const b=create('button','mx-internal-nav',item[1]);b.type='button';b.addEventListener('click',()=>{show(item,i);closeInternalMenu()});menu.append(b)});
  function closeLogin(){login.classList.remove('is-open')}
  function openLogin(){login.classList.add('is-open');$('#mxStaffId').focus()}
  $('.mx-archive-close',login).addEventListener('click',closeLogin);
@@ -83,15 +89,12 @@ function mountInternal(){
 }
 function init(){
  addStyleLink();
- const archiveOpen=mountArchive();
  const loginOpen=mountInternal();
  const nav=$('#mainNav');
- if(nav){const a=create('button','mx-archive-trigger','ARCHIVE');a.type='button';a.addEventListener('click',archiveOpen);nav.insertBefore(a,nav.firstChild);$$('a[href="staff.html"]',nav).forEach(link=>{link.href='#staff-login';link.addEventListener('click',e=>{e.preventDefault();loginOpen()})})}
+ if(nav){$('a[href="staff.html"]',nav).forEach(link=>{link.href='#staff-login';link.addEventListener('click',e=>{e.preventDefault();loginOpen()})})}
  const actions=$('.header-actions');
- if(actions){const b=create('button','header-ticket','직원 로그인 ↗');b.type='button';b.addEventListener('click',loginOpen);actions.insertBefore(b,actions.firstChild)}
+ if(actions){const b=create('button','header-ticket mx-header-staff','직원 로그인 ↗');b.type='button';b.addEventListener('click',loginOpen);actions.insertBefore(b,actions.firstChild)}
  $$('.footer-nav a[href="staff.html"],.footer-bottom a[href="staff.html"]').forEach(a=>{a.href='#staff-login';a.addEventListener('click',e=>{e.preventDefault();loginOpen()})});
- const archiveLink=$$('a[href="#world"],a[href="#people"]').find(a=>a.textContent.includes('기록실')||a.textContent.includes('구성원'));
- if(archiveLink){archiveLink.addEventListener('contextmenu',e=>{e.preventDefault();archiveOpen()})}
  mountEntry();
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();

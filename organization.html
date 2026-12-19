@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#171514">
+<meta name="description" content="MEMENTO의 조직 구조와 부서별 업무 안내">
+<title>조직 안내 — MEMENTO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#28231f;--dark:#171514;--paper:#eeeae2;--soft:#f6f2eb;--gold:#aa8d63;--wine:#792c36;--muted:#81776d;--line:rgba(48,40,33,.16);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Noto Sans KR',sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:100px}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:13px;line-height:1.8}a{color:inherit;text-decoration:none}
+.topline{height:3px;background:linear-gradient(90deg,#4d171d,#a37b50,#4d171d)}header{height:76px;background:var(--dark);color:#eee7dc;display:flex;align-items:center;justify-content:space-between;padding:0 max(5%,calc((100% - 1240px)/2));position:sticky;top:0;z-index:10;border-bottom:1px solid #aa8d6344}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:33px;height:33px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font:20px var(--serif)}.brand strong{font:27px var(--serif);letter-spacing:.14em}.brand small{display:block;color:#9f9486;font-size:8px;letter-spacing:.2em;margin-top:-3px}
+.head-links{display:flex;gap:20px;font-size:10px;color:#d3c8b8}.head-links a:hover{color:#d4b98e}
+.hero{background:#211b19;color:#eee7dc;padding:76px max(7%,calc((100% - 1120px)/2)) 68px;position:relative;overflow:hidden}.hero:after{content:"M";position:absolute;right:10%;top:-80px;color:#ffffff09;font:280px var(--serif);pointer-events:none}
+.eyebrow,.code{font:11px var(--serif);letter-spacing:.2em;color:#b39468}.hero h1{font:500 clamp(42px,6vw,68px)/1.05 var(--serif);margin:15px 0}.hero p{max-width:560px;color:#bdb3a7;font-size:12px}
+main{max-width:1120px;margin:auto;padding:66px 24px 90px}.section{scroll-margin-top:100px;margin-bottom:82px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:28px}.section-head h2{font:500 clamp(32px,4vw,48px)/1.1 var(--serif);margin:8px 0 0}.section-head p{max-width:380px;color:var(--muted);font-size:11px}
+.dept-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.dept-card{padding:19px;background:var(--soft);border:1px solid #b79a7040;min-height:230px}.dept-code{font:10px var(--serif);letter-spacing:.16em;color:#907653}.portrait{height:90px;margin:14px 0;background:linear-gradient(145deg,#ded3c3,#b9a58d);display:grid;place-items:center;color:#76634d;font:44px var(--serif)}.dept-card h3{font-size:17px;font-weight:500;margin:7px 0 3px}.dept-card p{font-size:11px;color:#71685e;margin:0}.dept-card small{display:block;margin-top:13px;padding-top:9px;border-top:1px solid #c9bba8;color:#8a6b45;font-size:9px}
+.chart-wrap{background:#e7e0d5;border:1px solid var(--line);padding:35px 28px}.chart{display:flex;flex-direction:column;align-items:center}.node{min-width:240px;text-align:center;padding:16px 22px;background:#28231f;color:#eee4d6;border:1px solid #b79a70}.node small{display:block;color:#c5a779;font:10px var(--serif);letter-spacing:.16em}.node strong{display:block;font-size:13px;font-weight:400;margin-top:5px}.line{height:28px;width:1px;background:#9d8059}.branch{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;position:relative;padding-top:18px}.branch:before{content:"";position:absolute;top:0;left:16.66%;right:16.66%;height:1px;background:#9d8059}.branch>div{position:relative;text-align:center;padding:18px 10px;border:1px solid #b79a7066;background:var(--soft)}.branch>div:before{content:"";position:absolute;top:-19px;left:50%;height:18px;width:1px;background:#9d8059}.branch b,.branch small{display:block;color:#8a6b45;font:10px var(--serif);letter-spacing:.1em}.branch strong{display:block;font-size:14px;font-weight:500;margin:5px}.branch small{color:#766d63;font:10px var(--sans)}
+.note{text-align:center;color:#8b8176;font:10px var(--serif);letter-spacing:.12em;margin-top:18px}
+footer{background:var(--dark);color:#9e9488;text-align:center;padding:28px 15px;font:10px var(--serif);letter-spacing:.15em}
+@media(max-width:760px){header{padding:0 18px}.head-links{gap:10px;font-size:9px}.hero{padding:58px 7%}.section-head{display:block}.section-head p{margin-top:12px}.dept-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.branch{grid-template-columns:repeat(2,minmax(0,1fr))}.branch:before,.branch>div:before{display:none}}
+@media(max-width:480px){.brand strong{font-size:22px}.head-links a:first-child{display:none}.dept-grid,.branch{grid-template-columns:1fr}.chart-wrap{padding:24px 13px}.node{min-width:0;width:100%}}
+</style>
+</head>
+<body><div class="topline"></div>
+<header><a class="brand" href="index.html"><span class="mark">M</span><span><strong>MEMENTO</strong><small>THEATRE & EXHIBITION</small></span></a><nav class="head-links"><a href="index.html">메인 홈페이지 ↗</a><a href="information.html#information">공지사항 ↗</a></nav></header>
+<section class="hero"><div class="eyebrow">MEMENTO / ORGANIZATION</div><h1>조직 안내.</h1><p>무대 뒤에서 하나의 공연을 완성하는 사람들과 각 부서의 역할을 소개합니다. 이 페이지는 MEMENTO의 공식 조직 안내를 위한 별도 기록입니다.</p></section>
+<main>
+<section class="section" id="org-departments"><div class="section-head"><div><div class="code">01 / DEPARTMENT DIRECTORY</div><h2>무대를 완성하는<br>여섯 개의 부서.</h2></div><p>각 부서는 서로 다른 역할을 맡아 하나의 공연을 완성합니다. 구성원 정보는 부서별 설정이 확정되는 대로 추가됩니다.</p></div>
+<div class="dept-grid">
+<article class="dept-card"><span class="dept-code">01 / CAST</span><div class="portrait">C</div><h3>배우부</h3><p>배역 배정, 대본 리딩, 연습 및 공연 출연</p><small>구성원 등록 예정</small></article>
+<article class="dept-card"><span class="dept-code">02 / PRODUCTION</span><div class="portrait">P</div><h3>PD부</h3><p>공연 제작 일정, 예산, 인력 및 진행 관리</p><small>구성원 등록 예정</small></article>
+<article class="dept-card"><span class="dept-code">03 / SCENIC</span><div class="portrait">S</div><h3>조형부</h3><p>무대 세트, 소품, 공간과 시각 요소 제작</p><small>구성원 등록 예정</small></article>
+<article class="dept-card"><span class="dept-code">04 / PUBLICITY</span><div class="portrait">M</div><h3>홍보부</h3><p>공연 홍보, 관객 안내 및 대외 소통</p><small>구성원 등록 예정</small></article>
+<article class="dept-card"><span class="dept-code">05 / DIRECTION</span><div class="portrait">D</div><h3>연출부</h3><p>작품 해석, 장면 구성 및 창작 방향 설정</p><small>구성원 등록 예정</small></article>
+<article class="dept-card"><span class="dept-code">06 / STAGE SUPERVISION</span><div class="portrait">T</div><h3>감독파트</h3><p>공연 진행, 현장 운영, 무대 전환 관리</p><small>구성원 등록 예정</small></article>
+</div></section>
+<section class="section" id="org-structure"><div class="section-head"><div><div class="code">02 / ORGANIZATION CHART</div><h2>MEMENTO<br>조직 구조도.</h2></div><p>극장 운영과 공연 제작을 담당하는 기본 조직 체계입니다. 세부 직책과 보고 체계는 설정이 확정되는 대로 보완합니다.</p></div>
+<div class="chart-wrap"><div class="chart"><div class="node"><small>EXECUTIVE OFFICE</small><strong>대표 / 경영 총괄</strong></div><div class="line"></div><div class="node"><small>ARTISTIC & PRODUCTION</small><strong>공연 제작 본부</strong></div><div class="line"></div><div class="branch">
+<div><b>01 · CAST</b><strong>배우부</strong><small>배우 및 출연진 운영</small></div><div><b>02 · PRODUCTION</b><strong>PD부</strong><small>제작 및 일정 관리</small></div><div><b>03 · SCENIC</b><strong>조형부</strong><small>무대와 소품 제작</small></div><div><b>04 · PUBLICITY</b><strong>홍보부</strong><small>홍보 및 관객 소통</small></div><div><b>05 · DIRECTION</b><strong>연출부</strong><small>작품 해석과 장면 연출</small></div><div><b>06 · STAGE</b><strong>감독파트</strong><small>공연 현장 운영</small></div>
+</div></div><p class="note">ORGANIZATION RECORD · 기본 조직 구조 초안</p></div></section>
+</main><footer>MEMENTO THEATRE COMPANY · ORGANIZATION RECORD · SEASON 3012</footer></body></html>

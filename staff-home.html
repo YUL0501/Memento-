@@ -81,6 +81,61 @@
 }
 
   html,body{max-width:100%;overflow-x:hidden}
+   
+    .nav-group-label{font-size:8px;letter-spacing:.18em;color:#8f7960;padding:17px 14px 5px}
+    .nav-group-label:first-child{padding-top:0}
+    .nav-new{margin-left:auto;font-style:normal;font-size:7px;letter-spacing:.1em;color:#d6b98e;border:1px solid rgba(214,185,142,.35);padding:3px 5px}
+    .community-heading{display:flex;align-items:center;justify-content:space-between;gap:15px}
+    .community-live{display:inline-flex;align-items:center;gap:7px;border:1px solid #d3c6b2;padding:8px 10px;color:#8a7658;font-size:8px;letter-spacing:.12em;white-space:nowrap}
+    .community-live i{width:6px;height:6px;border-radius:50%;background:#8c9b75;box-shadow:0 0 0 3px rgba(140,155,117,.14)}
+    .community-layout{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:18px;align-items:start}
+    .community-main{min-width:0}
+    .post-composer,.post-card,.community-info{background:#f7f4ed;border:1px solid var(--line)}
+    .post-composer{padding:21px;margin-bottom:17px}
+    .composer-top{display:flex;align-items:center;gap:11px;margin-bottom:17px}
+    .anon-avatar{width:37px;height:37px;display:grid;place-items:center;border-radius:50%;background:#302724;color:#d7bd96;font-family:var(--serif);font-size:22px}
+    .composer-top strong,.composer-top small{display:block}.composer-top strong{font-size:11px;font-weight:500}.composer-top small{font-size:9px;color:#958a7e;margin-top:4px}
+    .post-composer input,.post-composer textarea,.comment-form input{width:100%;border:1px solid #ded6ca;background:#fbf9f4;padding:12px 13px;color:var(--ink);font:inherit;font-size:11px;outline:none}
+    .post-composer input:focus,.post-composer textarea:focus,.comment-form input:focus{border-color:#aa8d63}
+    .post-composer textarea{resize:vertical;min-height:88px;margin-top:9px;line-height:1.7}
+    .composer-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px}
+    .composer-bottom>span{font-size:8px;color:#9a9084;line-height:1.6}
+    .composer-bottom .action-btn{white-space:nowrap}
+    .feed-toolbar{display:flex;justify-content:space-between;align-items:center;margin:0 2px 10px}
+    .feed-tabs{display:flex;gap:5px}.feed-tab{border:1px solid #d8cfc1;background:transparent;padding:8px 13px;color:#887d70;font-size:9px}.feed-tab.active{background:#302724;color:#eee7dc;border-color:#302724}
+    .feed-toolbar>span{font-size:8px;letter-spacing:.12em;color:#9b8c78}
+    .post-feed{display:flex;flex-direction:column;gap:11px}
+    .post-card{padding:19px 20px}
+    .post-meta{display:flex;align-items:center;gap:8px;color:#948879;font-size:8px}
+    .post-meta .anon-dot{width:25px;height:25px;border-radius:50%;display:grid;place-items:center;background:#e6ded1;color:#795f45;font-family:var(--serif);font-size:15px}
+    .post-meta strong{color:#6b5c4d;font-size:9px;font-weight:500}
+    .post-meta time{margin-left:auto}
+    .post-category{display:inline-block;color:#8c6d49;border:1px solid #d8c9b3;padding:3px 6px;font-size:7px;letter-spacing:.08em}
+    .post-card h3{font-size:13px;font-weight:600;margin:14px 0 7px}
+    .post-content{font-size:10px;line-height:1.9;color:#675e55;white-space:pre-wrap;overflow-wrap:anywhere}
+    .post-actions{display:flex;align-items:center;gap:15px;border-top:1px solid var(--line);margin-top:15px;padding-top:11px}
+    .post-action{border:0;background:none;color:#8c8175;font-size:9px;padding:3px 0}
+    .post-action:hover,.post-action.liked{color:#8b3039}
+    .comment-list{border-top:1px solid var(--line);margin-top:12px;padding-top:10px;display:flex;flex-direction:column;gap:9px}
+    .comment-item{display:flex;gap:8px;font-size:9px;line-height:1.7;color:#6f665d}
+    .comment-item b{color:#8a7457;font-weight:500;white-space:nowrap}
+    .comment-form{display:flex;gap:7px;margin-top:10px}
+    .comment-form input{min-width:0;padding:9px 10px;font-size:9px}
+    .comment-form button{flex:0 0 auto;border:1px solid #cbbba3;background:#eee7dc;color:#6e5941;padding:0 11px;font-size:8px}
+    .community-aside{display:flex;flex-direction:column;gap:12px}
+    .community-info{padding:19px}
+    .aside-kicker{font-size:8px;letter-spacing:.16em;color:#96784e}
+    .community-info h3{font-family:var(--serif);font-size:22px;font-weight:500;margin:11px 0 8px}
+    .community-info p{font-size:9px;line-height:1.9;color:#81776d;margin:0}
+    .community-prompt{background:#302724;color:#eee7dc;border-color:#302724}
+    .community-prompt .aside-kicker{color:#c6a77b}.community-prompt p{color:#c4b9ab}
+    .community-counter{padding:18px;border-top:1px solid #cfc3b2;border-bottom:1px solid #cfc3b2}
+    .community-counter strong,.community-counter span{display:block}.community-counter strong{font-family:var(--serif);font-size:19px;font-weight:500;color:#8a6d4b}.community-counter span{font-size:8px;color:#94897c;margin-top:4px}
+    .feed-empty{padding:35px 15px;text-align:center;color:#928779;font-size:10px;background:#f7f4ed;border:1px dashed #d4c9b9}
+    @media(max-width:950px){.community-layout{grid-template-columns:1fr}.community-aside{display:grid;grid-template-columns:1fr 1fr}.community-counter{grid-column:1/-1}}
+    @media(max-width:760px){.community-heading{align-items:flex-start;flex-direction:column}.community-aside{grid-template-columns:1fr 1fr}.post-composer{padding:16px}.post-card{padding:16px}}
+    @media(max-width:520px){.community-aside{grid-template-columns:1fr}.community-counter{grid-column:auto}.composer-bottom{align-items:flex-start;flex-direction:column}.composer-bottom .action-btn{width:100%}.feed-toolbar{margin-top:4px}}
+
   </style>
 </head>
 <body>
@@ -90,12 +145,17 @@
     <aside class="sidebar">
       <div class="side-heading">WORKSPACE MENU</div>
       <nav class="side-nav" id="sideNav">
+        <div class="nav-group-label">WORKSPACE</div>
         <a class="active" href="#overview"><span>01</span>대시보드</a>
+        <div class="nav-group-label">PRODUCTION</div>
         <a href="#productions"><span>02</span>공연 관리</a>
         <a href="#calendar"><span>03</span>일정 관리</a>
+        <div class="nav-group-label">PEOPLE & RECORDS</div>
         <a href="#members"><span>04</span>인력 관리</a>
         <a href="#archive"><span>05</span>자료 아카이브</a>
         <a href="#notices"><span>06</span>공지 사항</a>
+        <div class="nav-group-label">COMMUNITY</div>
+        <a href="#anonymous"><span>07</span>익명 게시판 <i class="nav-new">LIVE</i></a>
       </nav>
       <div class="side-bottom"><strong>MEMENTO / 2027</strong>공연 제작과 기록을 위한 내부 업무 공간의 화면 시안입니다.</div>
     </aside>
@@ -125,6 +185,28 @@
       <section class="section-block" id="archive"><div class="eyebrow">05 / ARCHIVE</div><h2 class="section-title">자료 아카이브</h2><p class="section-intro">대본, 공연 사진, 제작 노트, 세계관 문서 등을 분류해 보관합니다.</p><table class="simple-table"><thead><tr><th>분류</th><th>자료 예시</th><th>관리 부서</th><th>상태</th></tr></thead><tbody><tr><td>PRODUCTION</td><td>시즌 2027 제작 계획서</td><td>기획·연출팀</td><td>등록 예정</td></tr><tr><td>SCRIPT</td><td>기억의 객석 대본</td><td>연출팀</td><td>검토 중</td></tr><tr><td>ARCHIVE</td><td>현상 기록 및 공연 자료</td><td>기록·운영팀</td><td>분류 예정</td></tr></tbody></table></section>
 
       <section class="section-block" id="notices"><div class="eyebrow">06 / NOTICE BOARD</div><h2 class="section-title">공지 사항</h2><p class="section-intro">내부 공지와 부서별 전달 사항을 모아두는 게시판입니다.</p><table class="simple-table"><thead><tr><th>분류</th><th>제목</th><th>게시 부서</th><th>날짜</th></tr></thead><tbody><tr><td>전체 공지</td><td>2027 시즌 제작 일정 초안 공유</td><td>기획·연출팀</td><td>2026.12.18</td></tr><tr><td>운영 안내</td><td>구성원 프로필 업데이트 안내</td><td>운영팀</td><td>2026.12.15</td></tr></tbody></table></section>
+
+      <section class="section-block anonymous-section" id="anonymous">
+        <div class="eyebrow">07 / STAFF COMMUNITY · ANONYMOUS</div>
+        <div class="community-heading"><div><h2 class="section-title">익명 게시판</h2><p class="section-intro">이름 대신 오늘의 익명으로. 직원들의 가벼운 이야기와 업무 뒷담화(?)가 오가는 공간입니다.</p></div><span class="community-live"><i></i> STAFF LOUNGE</span></div>
+        <div class="community-layout">
+          <div class="community-main">
+            <form class="post-composer" id="postComposer">
+              <div class="composer-top"><span class="anon-avatar">?</span><div><strong>익명으로 이야기하기</strong><small>작성자 정보는 게시글에 표시되지 않습니다.</small></div></div>
+              <input id="postTitle" maxlength="70" placeholder="제목을 입력해 주세요" aria-label="게시글 제목" required>
+              <textarea id="postBody" maxlength="600" rows="3" placeholder="직원들에게 하고 싶은 이야기를 남겨보세요." aria-label="게시글 내용" required></textarea>
+              <div class="composer-bottom"><span>※ 현재는 브라우저 미리보기용 게시판입니다.</span><button class="action-btn" type="submit">익명으로 게시하기 ↗</button></div>
+            </form>
+            <div class="feed-toolbar"><div class="feed-tabs" role="group" aria-label="게시글 정렬"><button class="feed-tab active" type="button" data-feed="latest">최신순</button><button class="feed-tab" type="button" data-feed="popular">공감순</button></div><span id="postCount">POSTS · 04</span></div>
+            <div class="post-feed" id="postFeed" aria-live="polite"></div>
+          </div>
+          <aside class="community-aside">
+            <div class="community-info"><span class="aside-kicker">NOTICE</span><h3>익명 라운지 이용 안내</h3><p>서로의 신원을 추측하거나 개인 정보를 공개하지 말아 주세요. 특정 직원을 향한 괴롭힘과 모욕적인 표현은 삼가 주세요.</p></div>
+            <div class="community-info community-prompt"><span class="aside-kicker">TODAY'S TOPIC</span><h3>오늘의 무대 뒤편은?</h3><p>오늘 있었던 소소한 일, 연습실에서 생긴 일, 아무에게나 말하기 어려웠던 작은 고민까지.</p></div>
+            <div class="community-counter"><strong>ANONYMOUS</strong><span>이름 없이 남기는 사내 이야기</span></div>
+          </aside>
+        </div>
+      </section>
       <div class="bottom-note">MEMENTO STAFF OFFICE · SCREEN DESIGN PREVIEW · SAMPLE CONTENT ONLY</div>
     </main>
   </div>
@@ -140,6 +222,52 @@
     document.addEventListener('keydown',event=>{if(event.key==='Escape')closeSidebar();});
     const sections=navLinks.map(link=>document.querySelector(link.getAttribute('href')));
     if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));}});},{rootMargin:'-18% 0px -68% 0px'});sections.forEach(section=>section&&observer.observe(section));}
+
+    const postFeed=document.getElementById('postFeed');
+    const postCount=document.getElementById('postCount');
+    const seedPosts=[
+      {id:1,author:'익명 027',time:'방금 전',category:'연습실',title:'오늘 연습실 조명 왜 혼자 켜져 있었나요',body:'분명 퇴근할 때 전부 껐는데 다시 들어오니까 무대 쪽만 켜져 있더라고요. 혹시 마지막으로 확인한 분 계신가요?',likes:12,liked:false,comments:[['익명 014','저도 어제 봤어요. 무대감독님께 말씀드렸습니다.'],['익명 031','센서 오작동이라고 전달받았는데 오늘도 그런가요?']]},
+      {id:2,author:'익명 014',time:'18분 전',category:'잡담',title:'구내 휴게실에 새로 들어온 차 맛있네요',body:'이름표가 떨어져 있어서 무슨 차인지는 모르겠는데 향이 좋아요. 드셔본 분?',likes:8,liked:false,comments:[['익명 006','복도 끝 서랍에 있던 홍차 아닌가요?'],['익명 021','그거 제 겁니다... 맛있게 드셨다면 다행입니다.']]},
+      {id:3,author:'익명 031',time:'42분 전',category:'업무',title:'이번 주 일정표 업데이트했습니다',body:'금요일 리허설 시간이 30분 늦춰졌습니다. 기존 공지 확인하셨던 분들도 새 일정표 한 번씩 확인 부탁드려요.',likes:5,liked:false,comments:[['익명 002','확인했습니다. 알려주셔서 감사해요!']]},
+      {id:4,author:'익명 006',time:'1시간 전',category:'질문',title:'기록 연구 구역에서 발견한 오래된 티켓',body:'날짜가 인쇄되지 않은 티켓이 자료 상자에 들어 있던데, 이거 어느 부서로 전달하면 될까요?',likes:17,liked:false,comments:[['익명 019','기록·운영팀 접수함에 넣어두시면 됩니다.'],['익명 027','티켓 사진은 찍지 않는 편이 좋겠어요. 일단 담당자에게 전달해 주세요.']]}
+    ];
+    let posts=seedPosts.map(p=>({...p,comments:p.comments.map(c=>[...c])}));
+    let feedMode='latest';
+    function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
+    function renderFeed(){
+      const list=posts.slice().sort((a,b)=>feedMode==='popular'?b.likes-a.likes:b.id-a.id);
+      postCount.textContent='POSTS · '+String(posts.length).padStart(2,'0');
+      postFeed.innerHTML='';
+      if(!list.length){postFeed.innerHTML='<div class="feed-empty">아직 게시글이 없습니다. 첫 이야기를 남겨보세요.</div>';return;}
+      list.forEach(post=>{
+        const article=document.createElement('article');article.className='post-card';
+        const comments=post.comments.map(comment=>'<div class="comment-item"><b>'+escapeHTML(comment[0])+'</b><span>'+escapeHTML(comment[1])+'</span></div>').join('');
+        article.innerHTML='<div class="post-meta"><span class="anon-dot">M</span><strong>'+escapeHTML(post.author)+'</strong><span class="post-category">'+escapeHTML(post.category)+'</span><time>'+escapeHTML(post.time)+'</time></div><h3>'+escapeHTML(post.title)+'</h3><div class="post-content">'+escapeHTML(post.body)+'</div><div class="post-actions"><button class="post-action '+(post.liked?'liked':'')+'" type="button" data-like="'+post.id+'">♡ 공감 '+post.likes+'</button><span class="post-action">댓글 '+post.comments.length+'</span></div><div class="comment-list">'+comments+'</div><form class="comment-form" data-comment="'+post.id+'"><input maxlength="180" aria-label="익명 댓글" placeholder="익명으로 댓글 남기기" required><button type="submit">등록</button></form>';
+        postFeed.append(article);
+      });
+    }
+    document.getElementById('postComposer').addEventListener('submit',event=>{
+      event.preventDefault();
+      const title=document.getElementById('postTitle'),body=document.getElementById('postBody');
+      if(!title.value.trim()||!body.value.trim())return;
+      posts.unshift({id:Date.now(),author:'익명 '+String(Math.floor(Math.random()*89)+10).padStart(3,'0'),time:'방금 전',category:'자유',title:title.value.trim(),body:body.value.trim(),likes:0,liked:false,comments:[]});
+      title.value='';body.value='';feedMode='latest';
+      document.querySelectorAll('.feed-tab').forEach(tab=>tab.classList.toggle('active',tab.dataset.feed==='latest'));
+      renderFeed();
+    });
+    postFeed.addEventListener('click',event=>{
+      const button=event.target.closest('[data-like]');if(!button)return;
+      const post=posts.find(item=>item.id===Number(button.dataset.like));if(!post)return;
+      post.liked=!post.liked;post.likes=Math.max(0,post.likes+(post.liked?1:-1));renderFeed();
+    });
+    postFeed.addEventListener('submit',event=>{
+      const form=event.target.closest('[data-comment]');if(!form)return;
+      event.preventDefault();const input=form.querySelector('input');if(!input.value.trim())return;
+      const post=posts.find(item=>item.id===Number(form.dataset.comment));if(!post)return;
+      post.comments.push(['익명 '+String(Math.floor(Math.random()*89)+10).padStart(3,'0'),input.value.trim()]);renderFeed();
+    });
+    document.querySelectorAll('.feed-tab').forEach(tab=>tab.addEventListener('click',()=>{feedMode=tab.dataset.feed;document.querySelectorAll('.feed-tab').forEach(item=>item.classList.toggle('active',item===tab));renderFeed();}));
+    renderFeed();
   </script>
 </body>
 </html>

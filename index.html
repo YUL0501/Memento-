@@ -254,6 +254,35 @@
     .archive-footnote span{font:10px var(--serif);letter-spacing:.18em;color:#c7a879;white-space:nowrap}
     @media(max-width:700px){.archive-records{grid-template-columns:1fr}.archive-records article{border-right:0;border-bottom:1px solid rgba(255,255,255,.16);padding:22px 12px}.archive-records article:last-child{border-bottom:0}.archive-records p{min-height:0}.archive-footnote{display:block;line-height:2}.archive-footnote span{display:block;margin-bottom:7px}}
 
+  
+    .social-links{display:flex;align-items:center;gap:7px;margin-right:5px}
+    .social-links a{width:27px;height:27px;display:grid;place-items:center;color:#cbb58f;border:1px solid rgba(193,167,123,.38);border-radius:50%;transition:.2s}
+    .social-links a:hover{background:#cbb58f;color:#211b18}
+    .social-links svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.7}
+    .social-links .social-dot{fill:currentColor;stroke:none}
+    .social-links .kakao-bubble{fill:currentColor;stroke:none}
+    .social-links svg text{font:7px Arial,sans-serif;font-weight:bold;fill:#211b18;stroke:none}
+    .exhibition-intro{display:grid;grid-template-columns:1fr .8fr;gap:50px;align-items:end;padding:30px 0 38px;border-top:1px solid #d6cec2;margin-top:15px}
+    .exhibition-overline{font:9px var(--serif);letter-spacing:.22em;color:#96784f}
+    .exhibition-intro h3{font:clamp(34px,5vw,58px)/1.22 var(--serif);font-weight:400;margin:15px 0 0;color:#28211e}
+    .exhibition-intro h3 em{color:#98764e}
+    .exhibition-intro p{font-size:11px;line-height:2.1;color:#777067;margin:0 0 4px}
+    .exhibition-feature .feature-label{display:flex;align-items:center;gap:8px}
+    .status-dot,.upcoming-dot{width:7px;height:7px;border-radius:50%;display:inline-block;background:#788b68}
+    .upcoming-dot{background:#b28b53;margin-right:5px}
+    .exhibition-facts{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px;padding-top:18px;border-top:1px solid #d9d0c3}
+    .exhibition-facts span{font-size:9px;color:#918578;display:flex;flex-direction:column;gap:4px}
+    .exhibition-facts b{font-size:10px;color:#342c27;font-weight:600}
+    .exhibition-mini-meta{display:flex;flex-direction:column;gap:5px;padding:10px 0 15px;margin-top:auto;color:#887b6e;font-size:9px}
+    .exhibition-list .show-date{font-size:24px}
+    .exhibition-list .show-copy{font-size:9px}
+    .visit-notice{display:grid;grid-template-columns:180px 1fr;gap:25px;background:#28211f;color:#eee7dc;padding:22px 26px;margin-top:35px;align-items:center}
+    .visit-notice div{display:flex;flex-direction:column;gap:6px}
+    .visit-notice div span{font:8px var(--serif);letter-spacing:.18em;color:#c5a77b}
+    .visit-notice div strong{font:23px var(--serif);font-weight:400}
+    .visit-notice p{font-size:10px;line-height:2;color:#c6bbae;margin:0}
+    @media(max-width:700px){.social-links{gap:4px;margin-right:0}.social-links a{width:25px;height:25px}.header-actions{gap:7px}.header-ticket{padding:9px 10px;font-size:9px}.exhibition-intro{grid-template-columns:1fr;gap:18px}.exhibition-facts{grid-template-columns:1fr 1fr}.visit-notice{grid-template-columns:1fr;gap:12px}}
+
   </style>
 </head>
 <body>
@@ -267,11 +296,15 @@
       <nav class="main-nav" id="mainNav" aria-label="Main navigation">
         <div class="nav-group"><button class="nav-category" type="button" aria-expanded="false">ORGANIZATION</button><div class="nav-dropdown"><a href="#about">회사 소개</a><a href="#about">조직 구조</a><a href="#about">부서 안내</a></div></div>
         <div class="nav-group"><button class="nav-category" type="button" aria-expanded="false">ARCHIVE</button><div class="nav-dropdown"><a href="#world">세계관 소개</a><a href="#world">사건 기록</a><a href="#world">이상현상 분류</a></div></div>
-        <div class="nav-group"><button class="nav-category" type="button" aria-expanded="false">FACILITY</button><div class="nav-dropdown"><a href="#performances">공연장 안내</a><a href="#contact">사무실</a><a href="#contact">출입 제한 구역</a></div></div>
+        <div class="nav-group"><button class="nav-category" type="button" aria-expanded="false">FACILITY</button><div class="nav-dropdown"><a href="#performances">전시공간 안내</a><a href="#contact">사무실</a><a href="#contact">출입 제한 구역</a></div></div>
         <div class="nav-group"><button class="nav-category" type="button" aria-expanded="false">INFORMATION</button><div class="nav-dropdown"><a href="#contact">공지사항</a><a href="#contact">이용 안내</a><a href="#contact">자주 묻는 질문</a></div></div>
       </nav>
       <div class="header-actions">
-        <a class="header-ticket" href="#performances">공연 예약 <span>↗</span></a>
+        <div class="social-links" aria-label="MEMENTO 소셜 채널">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4"></circle><circle cx="18" cy="6" r="1" class="social-dot"></circle></svg></a>
+          <a href="https://pf.kakao.com/" target="_blank" rel="noopener noreferrer" aria-label="KakaoTalk Channel" title="KakaoTalk"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="kakao-bubble" d="M12 3C6.9 3 3 6.2 3 10.2c0 2.4 1.5 4.5 3.8 5.8l-.9 4 4.1-2.2c.7.1 1.3.2 2 .2 5.1 0 9-3.2 9-7.8S17.1 3 12 3Z"></path><text x="12" y="12.6" text-anchor="middle">T</text></svg></a>
+        </div>
+        <a class="header-ticket" href="#performances">전시 관람 신청 <span>↗</span></a>
         <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>
       </div>
     </div>
@@ -304,36 +337,38 @@
       </div>
     </section>
 
-    <section class="section performances" id="performances">
+    <section class="section performances exhibitions" id="performances">
       <div class="section-inner">
-        <div class="section-head"><div><div class="section-kicker">02 / SEASON 3012</div><h2 class="section-title">무대 일정</h2></div><p class="section-desc">MEMENTO가 준비한 이번 시즌의 작품입니다.<br>각 공연의 상세 정보와 관람 일정을 확인하세요.</p></div>
-        <article class="performance-feature">
-          <div class="feature-art poster-main"><span class="poster-overline">MEMENTO ORIGINAL PLAY</span><strong>기억의<br>객석</strong><span class="poster-english">THE SEAT OF MEMORY</span><span class="poster-date">3012. 03. 12 — 04. 05</span><i class="poster-orbit"></i></div>
-          <div class="feature-info"><div class="feature-label">3012 SEASON · OPENING PRODUCTION</div><h3>기억의 객석</h3><div class="feature-subtitle">The Seat of Memory</div><p>매일 같은 시간, 극장 가장 뒤편의 한 좌석에 누군가 앉아 있다. 객석을 정리하는 직원은 그 자리를 비워두라는 지시를 받지만, 어느 날부터 무대 위 배우들이 존재하지 않는 관객에게 대사를 건네기 시작한다.</p><div class="feature-meta"><span>3012.03.12 — 04.05</span><span>110분 · 인터미션 없음</span><span>12세 이상 관람가</span></div><div style="margin-top:25px"><button class="btn-primary reserve-trigger" data-show="기억의 객석">관람 정보 및 예약 <span>↗</span></button></div></div>
+        <div class="section-head"><div><div class="section-kicker">02 / EXHIBITION PROGRAMME · 3012</div><h2 class="section-title">현재 진행 중인 전시</h2></div><p class="section-desc">MEMENTO는 무대 위의 장면과 사라진 기억을 전시합니다.<br>전시 기간과 장소, 관람 정보를 확인해 주세요.</p></div>
+        <div class="exhibition-intro"><div><span class="exhibition-overline">MEMENTO EXHIBITION SPACE</span><h3>기억은 한 번 더<br><em>전시될 수 있습니다.</em></h3></div><p>한 편의 공연이 끝난 뒤 남겨진 소품과 기록, 배우의 움직임과 관객의 기억까지. MEMENTO는 무대의 안팎을 전시의 언어로 다시 구성합니다.</p></div>
+        <article class="performance-feature exhibition-feature">
+          <div class="feature-art poster-main"><span class="poster-overline">MEMENTO ARCHIVE EXHIBITION</span><strong>기억의<br>객석</strong><span class="poster-english">THE SEAT OF MEMORY</span><span class="poster-date">3012. 03. 12 — 04. 05</span><i class="poster-orbit"></i></div>
+          <div class="feature-info"><div class="feature-label"><span class="status-dot"></span> 현재 전시 · 기획전</div><h3>기억의 객석</h3><div class="feature-subtitle">The Seat of Memory</div><p>아무도 앉지 않는 객석 하나에서 시작된 기록. 사라진 관객의 흔적을 따라 무대 사진, 배우의 대본, 남겨진 소품과 음성 기록을 한 공간에 모았습니다. 관람객은 비어 있는 객석을 따라 걸으며 한 편의 공연이 남긴 기억을 마주합니다.</p><div class="exhibition-facts"><span>전시 기간 <b>3012.03.12 — 04.05</b></span><span>전시 장소 <b>MEMENTO 제1전시실</b></span><span>참여 작가 <b>문해원 · 서이안 · 기록팀</b></span><span>관람 시간 <b>10:00 — 18:00</b></span><span>관람료 <b>무료</b></span><span>관람 안내 <b>자유 관람 · 약 40분</b></span></div><div style="margin-top:25px"><button class="btn-primary reserve-trigger" data-show="기억의 객석">전시 관람 신청 <span>↗</span></button></div></div>
         </article>
-        <div class="season-grid">
-          <article class="season-card"><div class="season-poster poster-sense"><span class="poster-overline">MOVEMENT THEATRE</span><strong>손의 감각<br>영혼의 물성</strong><span class="poster-english">THE TEXTURE OF SOUL</span><span class="poster-date">3012. 04. 17 — 05. 09</span></div><div class="season-card-info"><div class="season-type">움직임극 · 소극장</div><h3>손의 감각, 영혼의 물성</h3><p>손끝에 남은 감각은 기억보다 오래 살아남을 수 있을까. 네 명의 배우가 몸의 언어로 풀어내는 감각의 기록.</p><div class="season-meta">70분　·　전체 관람가</div><button class="text-link reserve-trigger" data-show="손의 감각, 영혼의 물성">공연 상세 및 예약 <span></span></button></div></article>
-          <article class="season-card"><div class="season-poster poster-neverland"><span class="poster-overline">MEMENTO CREATIVE MUSICAL</span><strong>굿바이,<br>네버랜드</strong><span class="poster-english">GOODBYE, NEVERLAND</span><span class="poster-date">3012. 05. 22 — 06. 14</span></div><div class="season-card-info"><div class="season-type">창작 뮤지컬 · 대극장</div><h3>굿바이, 네버랜드</h3><p>영원히 자라지 않는 마을에 마지막 초대장이 도착한다. 어른이 되기로 한 아이들의 작별 인사.</p><div class="season-meta">125분 · 인터미션 15분　·　8세 이상</div><button class="text-link reserve-trigger" data-show="굿바이, 네버랜드">공연 상세 및 예약 <span></span></button></div></article>
+        <div class="season-grid exhibition-grid">
+          <article class="season-card"><div class="season-poster poster-sense"><span class="poster-overline">SENSORY INSTALLATION</span><strong>손의 감각<br>영혼의 물성</strong><span class="poster-english">THE TEXTURE OF SOUL</span><span class="poster-date">3012. 04. 17 — 05. 09</span></div><div class="season-card-info"><div class="season-type"><span class="upcoming-dot"></span> 전시 예정 · 설치미술</div><h3>손의 감각, 영혼의 물성</h3><p>손끝에 남은 감각은 기억보다 오래 살아남을 수 있을까. 촉각을 주제로 한 오브제와 움직임의 흔적을 전시합니다.</p><div class="exhibition-mini-meta"><span>제2전시실</span><span>3012.04.17 — 05.09</span><span>무료 관람 · 전체 관람</span></div><button class="text-link reserve-trigger" data-show="손의 감각, 영혼의 물성">전시 상세 및 신청 <span></span></button></div></article>
+          <article class="season-card"><div class="season-poster poster-neverland"><span class="poster-overline">IMMERSIVE ARCHIVE</span><strong>굿바이,<br>네버랜드</strong><span class="poster-english">GOODBYE, NEVERLAND</span><span class="poster-date">3012. 05. 22 — 06. 14</span></div><div class="season-card-info"><div class="season-type"><span class="upcoming-dot"></span> 전시 예정 · 미디어아트</div><h3>굿바이, 네버랜드</h3><p>영원히 자라지 않는 마을의 마지막 초대장. 빛과 사운드, 무대 미술로 구성한 몰입형 아카이브 전시.</p><div class="exhibition-mini-meta"><span>프로젝트룸</span><span>3012.05.22 — 06.14</span><span>무료 관람 · 8세 이상</span></div><button class="text-link reserve-trigger" data-show="굿바이, 네버랜드">전시 상세 및 신청 <span></span></button></div></article>
         </div>
-        <div class="schedule-heading"><div><span class="section-kicker">CALENDAR / 3012</span><h3>공연 일정 한눈에 보기</h3></div><span class="schedule-note">일정은 세계관 내 공식 발표 기준입니다.</span></div>
-        <div class="filter-row" role="group" aria-label="공연 분류"><button class="filter-btn active" data-filter="all">전체</button><button class="filter-btn" data-filter="stage">연극</button><button class="filter-btn" data-filter="experience">움직임극</button><button class="filter-btn" data-filter="archive">뮤지컬</button></div>
-        <div class="show-list" id="showList">
-          <article class="show-item" data-category="stage"><div class="show-date">03.12<small>3012 / FRI</small></div><div class="show-name">기억의 객석 <small>THE SEAT OF MEMORY · 연극</small></div><div class="show-copy">MEMENTO 대극장 · 110분 · 12세 이상</div><button class="show-tag reserve-trigger" data-show="기억의 객석">예약하기 ↗</button></article>
-          <article class="show-item" data-category="experience"><div class="show-date">04.17<small>3012 / SAT</small></div><div class="show-name">손의 감각, 영혼의 물성 <small>THE TEXTURE OF SOUL · 움직임극</small></div><div class="show-copy">MEMENTO 블랙박스 · 70분 · 전체 관람가</div><button class="show-tag reserve-trigger" data-show="손의 감각, 영혼의 물성">예약하기 ↗</button></article>
-          <article class="show-item" data-category="archive"><div class="show-date">05.22<small>3012 / SAT</small></div><div class="show-name">굿바이, 네버랜드 <small>GOODBYE, NEVERLAND · 창작 뮤지컬</small></div><div class="show-copy">MEMENTO 대극장 · 125분 · 8세 이상</div><button class="show-tag reserve-trigger" data-show="굿바이, 네버랜드">예약하기 ↗</button></article>
+        <div class="schedule-heading"><div><span class="section-kicker">EXHIBITION CALENDAR / 3012</span><h3>전시 일정</h3></div><span class="schedule-note">전시 종료일 및 휴관일을 확인해 주세요.</span></div>
+        <div class="filter-row" role="group" aria-label="전시 분류"><button class="filter-btn active" data-filter="all">전체</button><button class="filter-btn" data-filter="current">진행 중</button><button class="filter-btn" data-filter="upcoming">예정 전시</button><button class="filter-btn" data-filter="past">지난 전시</button></div>
+        <div class="show-list exhibition-list" id="showList">
+          <article class="show-item" data-category="current"><div class="show-date">03.12<small>3012 / CURRENT</small></div><div class="show-name">기억의 객석 <small>THE SEAT OF MEMORY · 기획전</small></div><div class="show-copy">제1전시실 · 10:00–18:00 · 무료</div><button class="show-tag reserve-trigger" data-show="기억의 객석">관람 신청 ↗</button></article>
+          <article class="show-item" data-category="upcoming"><div class="show-date">04.17<small>3012 / UPCOMING</small></div><div class="show-name">손의 감각, 영혼의 물성 <small>THE TEXTURE OF SOUL · 설치미술</small></div><div class="show-copy">제2전시실 · 10:00–18:00 · 무료</div><button class="show-tag reserve-trigger" data-show="손의 감각, 영혼의 물성">관람 신청 ↗</button></article>
+          <article class="show-item" data-category="upcoming"><div class="show-date">05.22<small>3012 / UPCOMING</small></div><div class="show-name">굿바이, 네버랜드 <small>GOODBYE, NEVERLAND · 미디어아트</small></div><div class="show-copy">프로젝트룸 · 10:00–18:00 · 무료</div><button class="show-tag reserve-trigger" data-show="굿바이, 네버랜드">관람 신청 ↗</button></article>
         </div>
+        <div class="visit-notice"><div><span>VISITOR INFORMATION</span><strong>관람 안내</strong></div><p>운영 시간 10:00–18:00 · 입장 마감 17:30<br>매주 월요일 및 공휴일 휴관 · 전시별 운영 일정은 공지사항을 확인해 주세요.<br>단체 관람 및 접근성 지원은 방문 전 안내 데스크로 문의 바랍니다.</p></div>
       </div>
     </section>
 
     <section class="section venue" id="venue">
       <div class="section-inner">
-        <div class="section-head"><div><div class="section-kicker">03 / OUR THEATRE</div><h2 class="section-title">공연이 시작되는 공간.</h2></div><p class="section-desc">MEMENTO는 서로 다른 성격의 세 무대를 운영합니다.<br>작품의 크기와 형식에 따라 가장 적합한 공간을 선택합니다.</p></div>
+        <div class="section-head"><div><div class="section-kicker">03 / OUR EXHIBITION SPACE</div><h2 class="section-title">기억을 마주하는 공간.</h2></div><p class="section-desc">MEMENTO는 성격이 다른 세 개의 전시 공간을 운영합니다.<br>작품의 규모와 형식에 따라 공간을 유연하게 구성합니다.</p></div>
         <div class="venue-grid">
-          <article class="venue-card venue-grand"><div class="venue-number">01 / MAIN HALL</div><div class="venue-name">대극장</div><div class="venue-en">THE GRAND STAGE</div><div class="venue-spec"><span>좌석</span><strong>420석</strong><span>무대</span><strong>프로시니엄</strong><span>주요 장르</span><strong>연극 · 뮤지컬</strong></div></article>
-          <article class="venue-card venue-black"><div class="venue-number">02 / BLACK BOX</div><div class="venue-name">블랙박스</div><div class="venue-en">THE FLEXIBLE ROOM</div><div class="venue-spec"><span>좌석</span><strong>96석</strong><span>무대</span><strong>가변형</strong><span>주요 장르</span><strong>실험극 · 움직임극</strong></div></article>
-          <article class="venue-card venue-archive"><div class="venue-number">03 / ARCHIVE ROOM</div><div class="venue-name">기록실</div><div class="venue-en">THE MEMORY ROOM</div><div class="venue-spec"><span>수용</span><strong>30명</strong><span>형식</span><strong>예약 관람</strong><span>주요 장르</span><strong>낭독 · 전시</strong></div></article>
+          <article class="venue-card venue-grand"><div class="venue-number">01 / EXHIBITION ROOM 01</div><div class="venue-name">제1전시실</div><div class="venue-en">THE MAIN GALLERY</div><div class="venue-spec"><span>좌석</span><strong>독립형 전시 공간</strong><span>무대</span><strong>기획 전시</strong><span>주요 장르</span><strong>설치 · 아카이브</strong></div></article>
+          <article class="venue-card venue-black"><div class="venue-number">02 / EXHIBITION ROOM 02</div><div class="venue-name">제2전시실</div><div class="venue-en">THE PROJECT GALLERY</div><div class="venue-spec"><span>좌석</span><strong>소규모 전시 공간</strong><span>무대</span><strong>가변형</strong><span>주요 장르</span><strong>사진 · 오브제</strong></div></article>
+          <article class="venue-card venue-archive"><div class="venue-number">03 / MEDIA PROJECT ROOM</div><div class="venue-name">프로젝트룸</div><div class="venue-en">THE MEDIA ROOM</div><div class="venue-spec"><span>수용</span><strong>체험형 전시 공간</strong><span>형식</span><strong>시간대별 입장</strong><span>주요 장르</span><strong>미디어아트 · 체험</strong></div></article>
         </div>
-        <div class="venue-address"><strong>MEMENTO THEATRE</strong><span>서울특별시 중구 무대길 17 · MEMENTO 문화예술관</span><span>매표소 운영 10:00–19:00 / 공연일은 마지막 회차 시작 전까지</span></div>
+        <div class="venue-address"><strong>MEMENTO THEATRE</strong><span>서울특별시 중구 무대길 17 · MEMENTO 문화예술관</span><span>관람 운영 10:00–18:00 / 입장 마감 17:30 · 매주 월요일 휴관</span></div>
       </div>
     </section>
 
@@ -397,20 +432,20 @@
 
   <footer class="footer">
     <div class="footer-inner">
-      <div class="footer-top"><div><div class="footer-logo">MEMENTO</div><div class="footer-tag">THEATRE COMPANY · A WORLD BETWEEN THE CURTAINS</div></div><nav class="footer-nav"><a href="#about">회사소개</a><a href="#performances">공연일정</a><a href="#world">세계관</a><a href="#people">구성원</a><a href="#contact">문의하기</a><a href="staff.html">직원 전용</a></nav></div>
+      <div class="footer-top"><div><div class="footer-logo">MEMENTO</div><div class="footer-tag">THEATRE & EXHIBITION COMPANY · A WORLD BETWEEN THE CURTAINS</div></div><nav class="footer-nav"><a href="#about">회사소개</a><a href="#performances">전시정보</a><a href="#world">세계관</a><a href="#people">구성원</a><a href="#contact">문의하기</a><a href="staff.html">직원 전용</a></nav></div>
       <div class="footer-bottom"><span>© 2026 MEMENTO. ALL RIGHTS RESERVED. · FICTIONAL COMPANY / WORLD-BUILDING PROJECT</span><span>본 사이트는 창작 세계관을 위한 시안입니다. <a href="staff.html">STAFF ACCESS ↗</a></span></div>
     </div>
   </footer>
   <div class="modal-backdrop" id="reserveModal" role="dialog" aria-modal="true" aria-labelledby="reserveTitle">
-    <div class="modal"><button class="modal-close" id="modalClose" aria-label="닫기">×</button><div class="section-kicker">MEMENTO / RESERVATION</div><h3 id="reserveTitle">공연 예약</h3><p id="reserveDescription">관람 정보를 입력해 주세요. 현재 예약 화면은 동작 예시이며 실제 좌석을 예약하거나 결제를 진행하지 않습니다.</p>
+    <div class="modal"><button class="modal-close" id="modalClose" aria-label="닫기">×</button><div class="section-kicker">MEMENTO / EXHIBITION VISIT</div><h3 id="reserveTitle">전시 관람 신청</h3><p id="reserveDescription">관람 희망 정보를 입력해 주세요. 이 화면은 세계관 체험용 신청 시안이며 실제 방문 예약이나 결제는 진행되지 않습니다.</p>
       <form class="contact-form" id="reserveForm">
-        <div class="field full"><label for="reserveShow">공연 선택</label><select id="reserveShow"><option>기억의 객석</option><option>손의 감각, 영혼의 물성</option><option>굿바이, 네버랜드</option></select></div>
-        <div class="field"><label for="reserveDate">희망 관람일 · YEAR 3012</label><input id="reserveDate" type="date" min="3012-01-01" max="3012-12-31" required></div>
+        <div class="field full"><label for="reserveShow">전시 선택</label><select id="reserveShow"><option>기억의 객석</option><option>손의 감각, 영혼의 물성</option><option>굿바이, 네버랜드</option></select></div>
+        <div class="field"><label for="reserveDate">희망 방문일 · YEAR 3012</label><input id="reserveDate" type="date" min="3012-01-01" max="3012-12-31" required></div>
         <div class="field"><label for="reserveCount">인원</label><select id="reserveCount"><option value="1">1명</option><option value="2">2명</option><option value="3">3명</option><option value="4">4명</option></select></div>
         <div class="field"><label for="reserveName">예약자</label><input id="reserveName" placeholder="이름" required></div>
         <div class="field"><label for="reserveEmail">이메일</label><input id="reserveEmail" type="text" placeholder="이메일" autocomplete="off" required></div>
-        <div class="form-note">MEMENTO · 3012 SEASON / 선택한 관람 정보는 화면 미리보기용이며 실제 예약·결제는 진행되지 않습니다.</div>
-        <button class="form-submit" type="submit">예약 화면 확인하기 ↗</button>
+        <div class="form-note">MEMENTO · EXHIBITION 3012 / 신청 내용은 화면 미리보기용이며 실제 예약·결제는 진행되지 않습니다.</div>
+        <button class="form-submit" type="submit">관람 신청 계속하기 ↗</button>
       </form>
       <section id="seatStep" class="mx-booking-step" hidden>
         <div class="mx-booking-stephead"><span>02 / SEAT SELECTION</span><strong>좌석을 선택해 주세요</strong><small id="seatCountNote">선택 인원만큼 좌석을 선택해야 합니다.</small></div>

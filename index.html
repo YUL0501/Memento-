@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171514">
+  <meta name="description" content="MEMENTO는 설명되지 않는 장면을 공연과 기록으로 남기는 극장형 창작 회사입니다.">
+  <title>MEMENTO — 기억되지 못한 장면을 무대 위에</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#211e1b;--black:#171514;--paper:#eeeae2;--paper2:#e4dfd5;--white:#f8f5ef;--muted:#80796f;--line:rgba(48,41,34,.15);--gold:#a58b61;--gold2:#c1a77b;--wine:#651d27;--wine2:#8b3039;--sans:'Noto Sans KR',sans-serif;--serif:'Cormorant Garamond',Georgia,serif}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth;scroll-padding-top:88px}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:14px;line-height:1.75;letter-spacing:-.025em}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    button,a{ -webkit-tap-highlight-color:transparent}
+    button{cursor:pointer}
+    .topline{height:3px;background:linear-gradient(90deg,#4d171d,#a37b50,#4d171d)}
+    .site-header{height:82px;position:sticky;top:0;z-index:50;background:rgba(23,21,20,.97);color:#f3eee5;border-bottom:1px solid rgba(193,167,123,.2);backdrop-filter:blur(12px)}
+    .header-inner{max-width:1400px;height:100%;margin:auto;padding:0 5.4%;display:flex;align-items:center;justify-content:space-between;gap:30px}
+    .brand{display:flex;align-items:center;gap:13px;min-width:210px}
+    .brand-mark{width:34px;height:34px;border:1px solid var(--gold2);border-radius:50%;display:grid;place-items:center;color:var(--gold2);font-family:var(--serif);font-size:21px}
+    .brand-name{font-family:var(--serif);font-size:29px;line-height:1;letter-spacing:.14em}
+    .brand-sub{display:block;font-size:8px;letter-spacing:.22em;color:#aaa094;margin-top:5px}
+    .main-nav{display:flex;align-items:center;gap:clamp(15px,2.25vw,34px);font-size:12px;color:#ded7cb}
+    .main-nav a{position:relative;white-space:nowrap;transition:color .2s}
+    .main-nav a:after{content:"";position:absolute;left:0;bottom:-8px;width:0;height:1px;background:var(--gold2);transition:width .25s}
+    .main-nav a:hover{color:var(--gold2)}.main-nav a:hover:after{width:100%}
+    .header-actions{display:flex;align-items:center;gap:12px}
+    .header-ticket{border:1px solid rgba(193,167,123,.7);padding:10px 17px;color:#eadcc2;font-size:11px;letter-spacing:.08em;transition:.25s}
+    .header-ticket:hover{background:var(--gold2);color:var(--black)}
+    .menu-toggle{display:none;background:none;border:0;color:#f3eee5;font-size:23px;padding:7px}
+    .hero{min-height:690px;position:relative;overflow:hidden;background:#151313;color:#f4eee3;display:flex;align-items:center}
+    .hero:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 72% 32%,rgba(177,126,71,.24),transparent 24%),radial-gradient(ellipse at 75% 72%,rgba(99,25,33,.34),transparent 38%),linear-gradient(90deg,#161312 0%,rgba(22,19,18,.97) 39%,rgba(22,19,18,.42) 100%);z-index:1}
+    .hero-curtain{position:absolute;right:-2%;top:-7%;height:115%;width:56%;overflow:hidden;opacity:.94;background:linear-gradient(90deg,rgba(0,0,0,.8),transparent 16%,rgba(0,0,0,.3) 35%,transparent 60%,rgba(0,0,0,.55)),repeating-linear-gradient(90deg,#3c1018 0,#7b202c 4%,#4c111b 8%,#8f3038 11%,#3c1018 16%);clip-path:polygon(0 0,100% 0,100% 100%,5% 100%);box-shadow:inset 25px 0 45px #0b0909,inset -28px 0 50px #0b0909}
+    .hero-curtain:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 3%,rgba(0,0,0,.25) 4%,transparent 7%),linear-gradient(180deg,rgba(0,0,0,.5),transparent 32%,rgba(0,0,0,.55));}
+    .hero-curtain:after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(0deg,#0b0909,transparent);opacity:.75}
+    .stage-glow{position:absolute;z-index:1;right:25%;top:2%;width:280px;height:500px;transform:rotate(17deg);background:linear-gradient(180deg,rgba(223,192,137,.17),rgba(223,192,137,0));filter:blur(28px);clip-path:polygon(43% 0,57% 0,100% 100%,0 100%)}
+    .bulbs{position:absolute;z-index:2;right:7%;top:12%;display:flex;gap:29px;opacity:.9}
+    .bulbs span{width:5px;height:5px;border-radius:50%;background:#f0d5a2;box-shadow:0 0 8px 3px rgba(230,186,112,.65),0 0 26px 9px rgba(230,186,112,.22)}
+    .hero-inner{width:min(1400px,100%);padding:100px 8% 115px;margin:auto;position:relative;z-index:3}
+    .eyebrow{display:flex;align-items:center;gap:13px;color:var(--gold2);font-size:10px;letter-spacing:.28em;text-transform:uppercase}
+    .eyebrow:before{content:"";width:35px;height:1px;background:var(--gold2)}
+    .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(55px,7.5vw,108px);line-height:.97;letter-spacing:-.035em;margin:31px 0 25px;max-width:780px}
+    .hero h1 em{font-style:normal;color:#c4a77d}
+    .hero-copy{font-size:14px;line-height:2;color:#c8c0b3;max-width:400px;font-weight:300}
+    .hero-buttons{display:flex;align-items:center;gap:14px;margin-top:40px}
+    .btn-primary,.btn-outline{display:inline-flex;align-items:center;justify-content:center;gap:28px;padding:14px 21px;font-size:11px;letter-spacing:.09em;transition:.25s}
+    .btn-primary{background:#9b7c56;color:#191513;border:1px solid #9b7c56}
+    .btn-primary:hover{background:#c3a77d;border-color:#c3a77d}
+    .btn-outline{border:1px solid rgba(230,220,202,.42);color:#eee6d7}
+    .btn-outline:hover{border-color:var(--gold2);color:var(--gold2)}
+    .hero-side-note{position:absolute;right:5.5%;bottom:70px;z-index:3;writing-mode:vertical-rl;color:rgba(245,232,211,.58);font-family:var(--serif);font-size:13px;letter-spacing:.16em}
+    .hero-index{position:absolute;left:8%;bottom:37px;z-index:3;color:#8d857b;font-family:var(--serif);font-size:12px;letter-spacing:.18em}
+    .marquee{height:58px;background:#211d1b;color:#c8b28f;display:flex;align-items:center;overflow:hidden;border-top:1px solid rgba(193,167,123,.25);border-bottom:1px solid rgba(193,167,123,.25)}
+    .marquee-track{white-space:nowrap;animation:marquee 34s linear infinite;font-family:var(--serif);font-size:14px;letter-spacing:.24em}
+    .marquee-track span{padding:0 37px}.marquee-track b{font-size:9px;color:#7d3438;font-weight:400}
+    @keyframes marquee{to{transform:translateX(-50%)}}
+    .section{padding:118px 7.5%}
+    .section-inner{max-width:1260px;margin:auto}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:54px}
+    .section-kicker{font-family:var(--serif);font-size:13px;color:#92764e;letter-spacing:.2em;text-transform:uppercase}
+    .section-title{font-family:var(--serif);font-size:clamp(38px,4.7vw,63px);font-weight:500;line-height:1.03;letter-spacing:-.025em;margin:13px 0 0}
+    .section-desc{max-width:360px;color:#777067;font-size:12px;line-height:2.05}
+    .about{background:var(--paper)}
+    .about-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:9%;align-items:center}
+    .about-statement{font-size:clamp(22px,2.3vw,31px);font-weight:400;line-height:1.75;letter-spacing:-.055em}
+    .about-statement strong{font-weight:500;color:#8c343b}
+    .about-text{color:#777067;font-size:13px;line-height:2.15;margin-top:23px;max-width:560px}
+    .about-visual{position:relative;min-height:420px;background:#27211d;overflow:hidden}
+    .about-visual:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 5%,rgba(204,169,114,.32),transparent 34%),linear-gradient(180deg,transparent,rgba(0,0,0,.75)),repeating-linear-gradient(90deg,#38151a 0,#5e1e27 5%,#2b1218 9%,#6a2730 13%,#32131b 17%)}
+    .about-visual:after{content:"";position:absolute;inset:9% 15%;border:1px solid rgba(208,179,132,.42);box-shadow:0 0 0 12px rgba(255,255,255,.025),0 0 60px rgba(0,0,0,.5)}
+    .visual-caption{position:absolute;z-index:2;left:9%;right:9%;bottom:10%;color:#f0e7d8;text-align:center}
+    .visual-caption span{font-family:var(--serif);font-size:12px;letter-spacing:.3em;color:#c2a579}
+    .visual-caption strong{display:block;font-family:var(--serif);font-size:clamp(35px,5vw,60px);font-weight:400;letter-spacing:.04em;margin:8px 0}
+    .visual-caption small{font-size:9px;color:#c6bdb0;letter-spacing:.17em}
+    .about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border-top:1px solid var(--line);margin-top:65px;padding-top:27px}
+    .stat strong{font-family:var(--serif);font-size:38px;font-weight:500;color:#8e6e49;display:block}
+    .stat span{font-size:10px;color:#80776d;letter-spacing:.12em}
+    .performances{background:#e4dfd5}
+    .performance-feature{background:#201a19;color:#eee7da;display:grid;grid-template-columns:1fr 1fr;min-height:450px;overflow:hidden;margin-bottom:55px}
+    .feature-art{position:relative;min-height:420px;background:radial-gradient(ellipse at 50% 20%,rgba(221,182,117,.25),transparent 30%),repeating-linear-gradient(90deg,#2d1118 0,#5b1b26 5%,#32141b 9%,#742d35 13%,#291117 18%)}
+    .feature-art:before{content:"";position:absolute;left:20%;right:20%;top:0;height:100%;background:linear-gradient(180deg,rgba(230,190,125,.12),transparent 48%,rgba(0,0,0,.75));clip-path:polygon(38% 0,62% 0,100% 100%,0 100%)}
+    .feature-art:after{content:"M";position:absolute;inset:0;display:grid;place-items:center;font-family:var(--serif);font-size:230px;color:rgba(232,210,178,.13);font-style:italic}
+    .feature-info{padding:clamp(34px,5vw,72px);display:flex;flex-direction:column;justify-content:center}
+    .feature-label{color:#c5a574;font-size:9px;letter-spacing:.24em}
+    .feature-info h3{font-family:var(--serif);font-size:clamp(38px,4.4vw,59px);font-weight:400;line-height:1.08;margin:19px 0 8px}
+    .feature-subtitle{color:#c3a77d;font-family:var(--serif);font-size:17px;letter-spacing:.08em}
+    .feature-info p{color:#bbb2a6;font-size:12px;line-height:2.1;margin:23px 0 26px;max-width:420px}
+    .feature-meta{display:flex;gap:22px;color:#c6bdaf;font-size:10px;border-top:1px solid rgba(255,255,255,.14);padding-top:18px;flex-wrap:wrap}
+    .filter-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px}
+    .filter-btn{background:transparent;border:1px solid rgba(52,44,37,.22);padding:8px 17px;color:#756d63;font-size:10px;transition:.2s}
+    .filter-btn.active,.filter-btn:hover{background:#282321;color:#f2e9da;border-color:#282321}
+    .show-list{border-top:1px solid rgba(50,42,35,.25)}
+    .show-item{display:grid;grid-template-columns:112px 1.2fr 1.4fr 120px;gap:24px;align-items:center;padding:27px 12px;border-bottom:1px solid rgba(50,42,35,.2);transition:background .2s}
+    .show-item:hover{background:rgba(255,255,255,.27)}
+    .show-date{font-family:var(--serif);font-size:23px;line-height:1.1;color:#8b3039}
+    .show-date small{display:block;font-family:var(--sans);font-size:9px;letter-spacing:.1em;color:#8b8176;margin-top:6px}
+    .show-name{font-size:15px;font-weight:500}
+    .show-name small{display:block;color:#8e857a;font-size:10px;font-weight:400;margin-top:4px}
+    .show-copy{font-size:11px;color:#797167}
+    .show-tag{justify-self:end;border:1px solid rgba(139,48,57,.35);padding:6px 10px;color:#84333b;font-size:9px;letter-spacing:.08em;white-space:nowrap}
+    .text-link{display:inline-flex;align-items:center;gap:17px;font-size:10px;letter-spacing:.12em;color:#8b3039;white-space:nowrap}
+    .text-link:after{content:"↗";font-size:16px;transition:transform .2s}.text-link:hover:after{transform:translate(3px,-3px)}
+    .world{background:#211d1b;color:#eee7dc;position:relative;overflow:hidden}
+    .world:before{content:"";position:absolute;right:-130px;top:-160px;width:500px;height:500px;border-radius:50%;border:1px solid rgba(185,151,105,.14);box-shadow:0 0 0 40px rgba(185,151,105,.025),0 0 0 100px rgba(185,151,105,.02)}
+    .world .section-title{color:#eee7dc}
+    .world .section-desc{color:#aaa096}
+    .world-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:10%;align-items:center;position:relative;z-index:1}
+    .world-copy{font-size:13px;color:#bdb4a8;line-height:2.15;max-width:570px}
+    .world-copy strong{color:#c7a879;font-weight:500}
+    .world-note{border-left:1px solid #8e6e49;padding:8px 0 8px 27px;margin-top:37px;font-family:var(--serif);font-size:21px;line-height:1.55;color:#d8c7ac}
+    .world-card{border:1px solid rgba(190,160,118,.3);padding:34px 37px;background:rgba(255,255,255,.025)}
+    .world-card .number{font-family:var(--serif);font-size:12px;color:#b79664;letter-spacing:.18em}
+    .world-card h3{font-family:var(--serif);font-size:32px;font-weight:400;margin:12px 0 22px}
+    .world-list{list-style:none;padding:0;margin:0}
+    .world-list li{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-top:1px solid rgba(255,255,255,.12);font-size:11px;color:#d7cec0}
+    .world-list span{color:#a89d90;font-size:10px}
+    .people{background:var(--paper)}
+    .people-tabs{display:flex;gap:25px;border-bottom:1px solid var(--line);margin-bottom:30px}
+    .people-tab{border:0;background:none;padding:0 0 13px;color:#8a8176;font-size:12px;position:relative}
+    .people-tab.active{color:#7d2d35}.people-tab.active:after{content:"";position:absolute;bottom:-1px;left:0;right:0;height:2px;background:#8c343b}
+    .people-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+    .person-card{min-width:0}
+    .person-art{height:265px;position:relative;overflow:hidden;background:#d8d0c2;display:flex;justify-content:center;align-items:end}
+    .person-art:before{content:"";position:absolute;width:160px;height:210px;bottom:-35px;border-radius:80px 80px 10px 10px;background:linear-gradient(135deg,#a69a88,#5c5149);opacity:.82}
+    .person-art:after{content:"";position:absolute;width:95px;height:120px;bottom:140px;border-radius:50% 50% 46% 46%;background:linear-gradient(90deg,#3a302b,#827264 60%,#39302a);box-shadow:0 -18px 0 -7px #2d2623}
+    .person-card:nth-child(2) .person-art{background:#d9c8bc}.person-card:nth-child(2) .person-art:before{background:linear-gradient(130deg,#7d4b4a,#3a2828)}.person-card:nth-child(2) .person-art:after{background:linear-gradient(90deg,#1e1919,#4e3532)}
+    .person-card:nth-child(3) .person-art{background:#c9cbc2}.person-card:nth-child(3) .person-art:before{background:linear-gradient(130deg,#5e6964,#293a36)}.person-card:nth-child(3) .person-art:after{background:linear-gradient(90deg,#51453a,#aa9275)}
+    .person-card:nth-child(4) .person-art{background:#d9d1c3}.person-card:nth-child(4) .person-art:before{background:linear-gradient(130deg,#95866e,#514536)}.person-card:nth-child(4) .person-art:after{background:linear-gradient(90deg,#40372d,#897761)}
+    .person-art .portrait-mark{position:absolute;top:16px;left:17px;font-family:var(--serif);font-size:12px;color:rgba(38,33,29,.65);letter-spacing:.15em}
+    .person-info{padding:17px 2px 0}
+    .person-role{font-size:9px;color:#96774e;letter-spacing:.15em}
+    .person-name{font-size:16px;font-weight:500;margin-top:5px}
+    .person-detail{font-size:10px;color:#8a8176;margin-top:4px}
+    .team-strip{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:65px}
+    .team-cell{padding:23px 20px;border-right:1px solid var(--line)}
+    .team-cell:last-child{border-right:0}
+    .team-cell small{display:block;font-family:var(--serif);color:#9b7c56;font-size:12px;letter-spacing:.12em}
+    .team-cell strong{display:block;font-size:13px;font-weight:500;margin:5px 0}
+    .team-cell span{font-size:10px;color:#867c70}
+    .contact{background:#e3ded4}
+    .contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:10%}
+    .contact-lead{font-family:var(--serif);font-size:clamp(30px,3.4vw,46px);line-height:1.18}
+    .contact-lead em{color:#8c343b;font-style:normal}
+    .contact-small{color:#81786e;font-size:11px;margin-top:20px;line-height:2}
+    .contact-form{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+    .field{display:flex;flex-direction:column;gap:7px}
+    .field.full{grid-column:1/-1}
+    .field label{font-size:10px;color:#6f665c;letter-spacing:.09em}
+    .field input,.field select,.field textarea{border:0;border-bottom:1px solid rgba(50,42,35,.3);background:transparent;padding:11px 2px;color:#29231f;outline:none;border-radius:0;font-size:12px}
+    .field input:focus,.field select:focus,.field textarea:focus{border-color:#8b3039}
+    .field textarea{min-height:88px;resize:vertical}
+    .form-note{grid-column:1/-1;font-size:10px;color:#887d71}
+    .form-submit{grid-column:1/-1;justify-self:start;background:#26211f;color:#eee5d6;border:1px solid #26211f;padding:13px 23px;font-size:10px;letter-spacing:.1em;transition:.2s}
+    .form-submit:hover{background:#8b3039;border-color:#8b3039}
+    .footer{background:#171514;color:#c9c1b5;padding:63px 7.5% 28px}
+    .footer-inner{max-width:1260px;margin:auto}
+    .footer-top{display:flex;justify-content:space-between;gap:30px;padding-bottom:45px;border-bottom:1px solid rgba(255,255,255,.13)}
+    .footer-logo{font-family:var(--serif);font-size:42px;letter-spacing:.13em;color:#eee7dc;line-height:1}
+    .footer-tag{font-size:9px;color:#9c9183;letter-spacing:.17em;margin-top:10px}
+    .footer-nav{display:flex;gap:23px;align-items:center;flex-wrap:wrap;font-size:10px;color:#b5aa9b}
+    .footer-bottom{display:flex;justify-content:space-between;gap:20px;align-items:center;padding-top:23px;color:#82796f;font-size:9px;letter-spacing:.04em}
+    .footer-bottom a{color:#c7a879}
+    .modal-backdrop{position:fixed;inset:0;background:rgba(13,11,10,.76);z-index:100;display:none;align-items:center;justify-content:center;padding:22px}
+    .modal-backdrop.open{display:flex}
+    .modal{width:min(560px,100%);max-height:90vh;overflow:auto;background:var(--paper);padding:35px;position:relative}
+    .modal-close{position:absolute;right:18px;top:14px;border:0;background:none;font-size:23px;color:#5f554b}
+    .modal h3{font-family:var(--serif);font-size:36px;font-weight:500;margin:8px 0}
+    .modal p{font-size:11px;color:#7d7469;line-height:1.9}
+    .modal .contact-form{margin-top:25px}
+    .status-message{display:none;padding:12px 15px;background:#e5dbca;color:#57442f;font-size:11px;line-height:1.7;margin-top:14px}
+    .status-message.show{display:block}
+    .to-top{position:fixed;right:24px;bottom:24px;z-index:30;width:42px;height:42px;border:1px solid rgba(193,167,123,.5);background:#211d1b;color:#e1d0b1;font-family:var(--serif);font-size:15px;display:grid;place-items:center;opacity:0;pointer-events:none;transition:.2s}
+    .to-top.visible{opacity:1;pointer-events:auto}
+    .demo-label{display:inline-block;font-size:8px;letter-spacing:.12em;color:#8e343d;border:1px solid rgba(142,52,61,.35);padding:3px 7px;margin-left:7px;vertical-align:2px}
+    @media(max-width:1050px){.main-nav{gap:14px}.main-nav a{font-size:11px}.brand{min-width:auto}.header-inner{padding:0 4%}.people-grid{grid-template-columns:repeat(2,1fr)}.person-art{height:300px}}
+    @media(max-width:790px){.site-header{height:72px}.menu-toggle{display:block}.header-actions{margin-left:auto}.header-ticket{padding:9px 12px}.main-nav{display:none;position:absolute;top:72px;left:0;right:0;background:#1c1917;padding:20px 7% 25px;flex-direction:column;align-items:flex-start;gap:18px;border-top:1px solid rgba(193,167,123,.2)}.main-nav.open{display:flex}.main-nav a{font-size:13px}.hero{min-height:650px}.hero-inner{padding:100px 8% 120px}.hero-curtain{width:74%;right:-24%;opacity:.65}.stage-glow{right:15%}.hero-side-note{right:4%}.section{padding:85px 7%}.section-head{display:block;margin-bottom:38px}.section-desc{margin-top:20px}.about-grid,.world-grid,.contact-grid{grid-template-columns:1fr;gap:38px}.about-visual{min-height:340px}.performance-feature{grid-template-columns:1fr}.feature-art{min-height:300px}.feature-info{padding:35px}.show-item{grid-template-columns:85px 1fr auto;gap:14px}.show-copy{display:none}.team-strip{grid-template-columns:repeat(2,1fr)}.team-cell:nth-child(2){border-right:0}.team-cell:nth-child(-n+2){border-bottom:1px solid var(--line)}.contact-grid{gap:35px}.footer-top{display:block}.footer-nav{margin-top:30px}.footer-bottom{display:block;line-height:2.1}.footer-bottom span{display:block}.bulbs{right:8%;gap:20px}}
+    @media(max-width:520px){.brand-name{font-size:24px}.brand-mark{width:30px;height:30px}.brand-sub{font-size:7px}.header-ticket{font-size:9px}.hero{min-height:620px}.hero h1{font-size:56px}.hero-copy{font-size:12px}.hero-buttons{align-items:flex-start;flex-direction:column}.hero-side-note{display:none}.section{padding:72px 6%}.about-stats{gap:10px}.stat strong{font-size:30px}.stat span{font-size:8px}.show-item{grid-template-columns:74px 1fr auto;padding:20px 4px;gap:10px}.show-date{font-size:19px}.show-name{font-size:13px}.show-tag{font-size:8px;padding:5px 7px}.people-grid{gap:12px}.person-art{height:210px}.person-art:before{width:125px;height:170px}.person-art:after{width:78px;height:96px;bottom:118px}.person-name{font-size:14px}.team-cell{padding:17px 11px}.contact-form{grid-template-columns:1fr}.field.full,.form-note,.form-submit{grid-column:1}.modal{padding:27px 22px}.footer{padding:50px 6% 25px}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+  </style>
+</head>
+<body>
+  <div class="topline"></div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#top" aria-label="MEMENTO 홈">
+        <span class="brand-mark">M</span>
+        <span><span class="brand-name">MEMENTO</span><span class="brand-sub">THEATRE COMPANY</span></span>
+      </a>
+      <nav class="main-nav" id="mainNav" aria-label="주요 메뉴">
+        <a href="#about">회사소개</a><a href="#performances">공연·일정</a><a href="#world">세계관</a><a href="#people">사람들</a><a href="#contact">문의하기</a><a href="staff.html">직원 전용</a>
+      </nav>
+      <div class="header-actions">
+        <a class="header-ticket" href="#performances">공연 예약 <span>↗</span></a>
+        <button class="menu-toggle" id="menuToggle" aria-label="메뉴 열기" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-curtain" aria-hidden="true"></div><div class="stage-glow" aria-hidden="true"></div>
+      <div class="bulbs" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="hero-inner">
+        <div class="eyebrow">A THEATRE OF THE UNSEEN · EST. IN MEMORY</div>
+        <h1>기억되지 못한<br>장면을 <em>무대</em> 위에.</h1>
+        <p class="hero-copy">어떤 이야기는 막이 내린 뒤에도 끝나지 않습니다.<br>MEMENTO는 사라지는 장면을 발견하고, 무대와 기록의 언어로 다시 불러냅니다.</p>
+        <div class="hero-buttons"><a class="btn-primary" href="#performances">현재 공연 보기 <span>↗</span></a><a class="btn-outline" href="#about">MEMENTO 알아보기 <span>＋</span></a></div>
+      </div>
+      <div class="hero-side-note">THE STAGE REMEMBERS WHAT WE FORGET</div>
+      <div class="hero-index">MEMENTO / SEASON 2027</div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee-track"><span>WE KEEP THE SCENES THAT FADE</span><b>✦</b><span>기억의 바깥에서, 새로운 막이 시작됩니다</span><b>✦</b><span>THEATRE · ARCHIVE · PEOPLE</span><b>✦</b><span>WE KEEP THE SCENES THAT FADE</span><b>✦</b><span>기억의 바깥에서, 새로운 막이 시작됩니다</span><b>✦</b><span>THEATRE · ARCHIVE · PEOPLE</span><b>✦</b></div></div>
+
+    <section class="section about" id="about">
+      <div class="section-inner">
+        <div class="section-head"><div><div class="section-kicker">01 / ABOUT MEMENTO</div><h2 class="section-title">무대는 이야기를<br>기억하는 장소입니다.</h2></div><p class="section-desc">MEMENTO는 공연을 만들고, 사람을 모으고, 쉽게 설명할 수 없는 장면을 기록하는 창작 회사입니다.</p></div>
+        <div class="about-grid">
+          <div><p class="about-statement">우리는 낯선 현상을 단순한 구경거리로 소비하지 않습니다. 그것이 남긴 흔적과 목격자의 이야기를 <strong>하나의 공연 경험</strong>으로 엮어냅니다.</p><p class="about-text">기획부터 무대 제작, 배우와 창작자의 협업, 공연 이후의 기록까지. MEMENTO는 무대 안팎의 모든 순간을 하나의 세계로 연결합니다. 관객은 객석에 앉는 순간, 작품의 일부가 됩니다.</p><a class="text-link" href="#world">우리의 작업 방식 <span></span></a></div>
+          <div class="about-visual"><div class="visual-caption"><span>THE MOMENT THAT REMAINS</span><strong>After the Curtain</strong><small>ART · MEMORY · PERFORMANCE</small></div></div>
+        </div>
+        <div class="about-stats"><div class="stat"><strong>01</strong><span>ONE STAGE, MANY STORIES</span></div><div class="stat"><strong>04</strong><span>CREATIVE DEPARTMENTS</span></div><div class="stat"><strong>∞</strong><span>UNWRITTEN POSSIBILITIES</span></div></div>
+      </div>
+    </section>
+
+    <section class="section performances" id="performances">
+      <div class="section-inner">
+        <div class="section-head"><div><div class="section-kicker">02 / WHAT'S ON</div><h2 class="section-title">다가오는 공연</h2></div><p class="section-desc">익숙한 현실의 가장자리에서 시작되는 이야기.<br>이번 시즌, MEMENTO가 준비한 무대를 만나보세요.</p></div>
+        <article class="performance-feature">
+          <div class="feature-art" aria-label="붉은 커튼과 조명이 있는 무대 그래픽"></div>
+          <div class="feature-info"><div class="feature-label">2027 SEASON · MAIN PRODUCTION</div><h3>기억의 객석</h3><div class="feature-subtitle">The Seat That Remembers</div><p>아무도 앉지 않은 객석 하나. 공연이 끝난 뒤에도 그 자리에 남아 있는 것은 누구의 기억일까요. 관객과 무대의 경계가 천천히 흐려지는 MEMENTO의 시즌 대표작.</p><div class="feature-meta"><span>2027. 02. 19 — 03. 14</span><span>약 90분</span><span>권장 관람 12세 이상</span></div><div style="margin-top:25px"><button class="btn-primary reserve-trigger" data-show="기억의 객석">관람 예약하기 <span>↗</span></button></div></div>
+        </article>
+        <div class="filter-row" role="group" aria-label="공연 분류">
+          <button class="filter-btn active" data-filter="all">전체 공연</button><button class="filter-btn" data-filter="stage">연극</button><button class="filter-btn" data-filter="experience">체험형 공연</button><button class="filter-btn" data-filter="archive">기록·전시</button>
+        </div>
+        <div class="show-list" id="showList">
+          <article class="show-item" data-category="stage"><div class="show-date">02.19<small>2027 / FRI</small></div><div class="show-name">기억의 객석 <small>The Seat That Remembers</small></div><div class="show-copy">관객과 무대 사이, 사라지지 않는 한 자리의 이야기.</div><button class="show-tag reserve-trigger" data-show="기억의 객석">예약하기 ↗</button></article>
+          <article class="show-item" data-category="experience"><div class="show-date">04.02<small>2027 / FRI</small></div><div class="show-name">유리 온실의 밤 <small>Night in the Glasshouse</small></div><div class="show-copy">빛과 소리로 기록하는 낯선 밤의 감각.</div><button class="show-tag reserve-trigger" data-show="유리 온실의 밤">예약하기 ↗</button></article>
+          <article class="show-item" data-category="archive"><div class="show-date">05.21<small>2027 / FRI</small></div><div class="show-name">남겨진 장면들 <small>Fragments of the Unseen</small></div><div class="show-copy">공연이 되지 못한 이야기의 기록 전시.</div><button class="show-tag reserve-trigger" data-show="남겨진 장면들">예약하기 ↗</button></article>
+        </div>
+        <p class="form-note" style="margin-top:19px">※ 위 공연명과 일정은 세계관 구성을 위한 예시 콘텐츠입니다. 실제 공연 및 예매 일정이 아닙니다.</p>
+      </div>
+    </section>
+
+    <section class="section world" id="world">
+      <div class="section-inner">
+        <div class="section-head"><div><div class="section-kicker">03 / THE WORLD</div><h2 class="section-title">커튼 뒤편의 세계</h2></div><p class="section-desc">공연장 안에서 보이는 것은 이야기의 일부일 뿐.<br>무대 밖에는 또 다른 규칙과 기록이 존재합니다.</p></div>
+        <div class="world-grid">
+          <div><p class="world-copy">MEMENTO의 무대는 현실과 허구, 관찰과 체험의 경계에 놓여 있습니다. 이곳에서 <strong>이상현상은 공연의 소재이자 기록의 대상</strong>입니다. 회사는 각 현상을 하나의 사건으로만 다루지 않고, 그 안에 남겨진 목소리와 장면을 수집해 관객에게 전달합니다.<br><br>배우와 제작진은 같은 세계를 공유하지만, 각자가 목격한 장면은 조금씩 다릅니다. 그 차이가 작품을 만들고, 다음 막을 엽니다.</p><div class="world-note">“무대 위에서 본 것이 전부라고<br>누가 말할 수 있을까요?”</div></div>
+          <div class="world-card"><div class="number">M / ARCHIVE GUIDE</div><h3>세계관 기록실</h3><ul class="world-list"><li>COMPANY PROFILE <span>회사와 운영 원칙</span></li><li>PHENOMENA LOG <span>이상현상 기록</span></li><li>PRODUCTION NOTE <span>공연 제작 기록</span></li><li>PEOPLE & DEPARTMENTS <span>배우와 각 팀의 관계</span></li></ul><div style="margin-top:27px"><a class="text-link" style="color:#c7a879" href="#people">구성원 살펴보기 <span></span></a></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section people" id="people">
+      <div class="section-inner">
+        <div class="section-head"><div><div class="section-kicker">04 / PEOPLE</div><h2 class="section-title">무대를 만드는 사람들</h2></div><p class="section-desc">한 편의 공연은 수많은 역할과 시선이 모여 완성됩니다.<br>배우부터 제작진까지, MEMENTO의 사람들을 소개합니다.</p></div>
+        <div class="people-tabs" role="tablist" aria-label="인물 분류"><button class="people-tab active" data-people="actors" role="tab" aria-selected="true">CAST / 배우</button><button class="people-tab" data-people="staff" role="tab" aria-selected="false">CREW / 직원</button></div>
+        <div class="people-grid" id="peopleGrid">
+          <article class="person-card"><div class="person-art"><span class="portrait-mark">CAST 001</span></div><div class="person-info"><div class="person-role">LEAD ACTOR</div><div class="person-name">서이안</div><div class="person-detail">배우 · 기억의 객석</div></div></article>
+          <article class="person-card"><div class="person-art"><span class="portrait-mark">CAST 002</span></div><div class="person-info"><div class="person-role">ACTOR</div><div class="person-name">윤해원</div><div class="person-detail">배우 · 유리 온실의 밤</div></div></article>
+          <article class="person-card"><div class="person-art"><span class="portrait-mark">CAST 003</span></div><div class="person-info"><div class="person-role">ACTOR</div><div class="person-name">차도윤</div><div class="person-detail">배우 · 상주 출연진</div></div></article>
+          <article class="person-card"><div class="person-art"><span class="portrait-mark">CAST 004</span></div><div class="person-info"><div class="person-role">GUEST ACTOR</div><div class="person-name">백시온</div><div class="person-detail">객원 배우 · 프로젝트 단위 참여</div></div></article>
+        </div>
+        <div class="team-strip"><div class="team-cell"><small>01 / CREATIVE</small><strong>기획·연출팀</strong><span>작품 개발 · 연출 · 프로듀싱</span></div><div class="team-cell"><small>02 / STAGE</small><strong>무대·기술팀</strong><span>무대 디자인 · 조명 · 음향</span></div><div class="team-cell"><small>03 / ARTIST</small><strong>배우·캐스팅팀</strong><span>배우 관리 · 캐스팅 · 연습</span></div><div class="team-cell"><small>04 / ARCHIVE</small><strong>기록·운영팀</strong><span>자료 보관 · 홍보 · 관객 응대</span></div></div>
+        <p class="form-note" style="margin-top:18px">※ 인물명과 프로필은 편집 가능한 세계관용 예시입니다.</p>
+      </div>
+    </section>
+
+    <section class="section contact" id="contact">
+      <div class="section-inner">
+        <div class="section-head"><div><div class="section-kicker">05 / CONTACT</div><h2 class="section-title">다음 장면을 함께할까요?</h2></div><p class="section-desc">공연 및 협업, 대관, 일반 문의를 남겨주세요.<br>당신의 이야기도 이 무대의 다음 장면이 될 수 있습니다.</p></div>
+        <div class="contact-grid">
+          <div><div class="contact-lead">모든 이야기는<br><em>한 통의 편지</em>에서<br>시작됩니다.</div><p class="contact-small">공연·관람 문의<br>작품 협업 및 출연 제안<br>제작 및 기타 제휴 문의<br><br>공식 연락처와 실제 접수 기능은 추후 연결할 수 있도록 구성했습니다.</p></div>
+          <form class="contact-form demo-form">
+            <div class="field"><label for="inqName">이름</label><input id="inqName" name="name" placeholder="이름을 입력해 주세요" required></div>
+            <div class="field"><label for="inqEmail">이메일</label><input id="inqEmail" name="email" type="email" placeholder="답변 받을 이메일" required></div>
+            <div class="field full"><label for="inqType">문의 유형</label><select id="inqType" name="type"><option>공연 및 관람</option><option>작품 협업</option><option>출연 및 오디션</option><option>기타 문의</option></select></div>
+            <div class="field full"><label for="inqMessage">문의 내용</label><textarea id="inqMessage" name="message" placeholder="문의하실 내용을 입력해 주세요" required></textarea></div>
+            <div class="form-note">현재는 화면 시안입니다. 입력 내용은 서버로 전송되거나 저장되지 않습니다.</div>
+            <button class="form-submit" type="submit">문의 내용 확인하기　↗</button><div class="status-message" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-top"><div><div class="footer-logo">MEMENTO</div><div class="footer-tag">THEATRE COMPANY · A WORLD BETWEEN THE CURTAINS</div></div><nav class="footer-nav"><a href="#about">회사소개</a><a href="#performances">공연일정</a><a href="#world">세계관</a><a href="#people">구성원</a><a href="#contact">문의하기</a><a href="staff.html">직원 전용</a></nav></div>
+      <div class="footer-bottom"><span>© 2026 MEMENTO. ALL RIGHTS RESERVED. · FICTIONAL COMPANY / WORLD-BUILDING PROJECT</span><span>본 사이트는 창작 세계관을 위한 시안입니다. <a href="staff.html">STAFF ACCESS ↗</a></span></div>
+    </div>
+  </footer>
+  <div class="modal-backdrop" id="reserveModal" role="dialog" aria-modal="true" aria-labelledby="reserveTitle">
+    <div class="modal"><button class="modal-close" id="modalClose" aria-label="닫기">×</button><div class="section-kicker">MEMENTO / RESERVATION</div><h3 id="reserveTitle">공연 예약</h3><p id="reserveDescription">관람 정보를 입력해 주세요. 현재 예약 화면은 동작 예시이며 실제 좌석을 예약하거나 결제를 진행하지 않습니다.</p>
+      <form class="contact-form" id="reserveForm">
+        <div class="field full"><label for="reserveShow">공연 선택</label><select id="reserveShow"><option>기억의 객석</option><option>유리 온실의 밤</option><option>남겨진 장면들</option></select></div>
+        <div class="field"><label for="reserveDate">희망 관람일</label><input id="reserveDate" type="date" min="2027-01-01" required></div>
+        <div class="field"><label for="reserveCount">인원</label><select id="reserveCount"><option>1명</option><option>2명</option><option>3명</option><option>4명</option></select></div>
+        <div class="field"><label for="reserveName">예약자</label><input id="reserveName" placeholder="이름" required></div>
+        <div class="field"><label for="reserveEmail">이메일</label><input id="reserveEmail" type="email" placeholder="이메일" required></div>
+        <div class="form-note">시안 확인용 입력입니다. 개인정보를 실제로 수집하거나 저장하지 마세요.</div>
+        <button class="form-submit" type="submit">예약 화면 확인하기 ↗</button><div class="status-message" role="status"></div>
+      </form>
+    </div>
+  </div>
+  <button class="to-top" id="toTop" aria-label="맨 위로">↑</button>
+  <script>
+    const menuToggle=document.getElementById('menuToggle');
+    const mainNav=document.getElementById('mainNav');
+    menuToggle.addEventListener('click',()=>{const open=mainNav.classList.toggle('open');menuToggle.setAttribute('aria-expanded',String(open));menuToggle.textContent=open?'×':'☰';});
+    mainNav.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{mainNav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰';}));
+    document.querySelectorAll('.filter-btn').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');document.querySelectorAll('.show-item').forEach(item=>{item.hidden=btn.dataset.filter!=='all'&&item.dataset.category!==btn.dataset.filter;});}));
+    const actorData=[
+      [{role:'LEAD ACTOR',name:'서이안',detail:'배우 · 기억의 객석'},{role:'ACTOR',name:'윤해원',detail:'배우 · 유리 온실의 밤'},{role:'ACTOR',name:'차도윤',detail:'배우 · 상주 출연진'},{role:'GUEST ACTOR',name:'백시온',detail:'객원 배우 · 프로젝트 단위 참여'}],
+      [{role:'ARTISTIC DIRECTOR',name:'문해원',detail:'예술감독 · 작품 총괄'},{role:'PRODUCER / PD',name:'이도겸',detail:'제작 PD · 일정 및 제작 관리'},{role:'STAGE MANAGER',name:'한유리',detail:'무대감독 · 공연 운영'},{role:'ARCHIVE DIRECTOR',name:'서주원',detail:'기록팀장 · 자료 아카이브'}]
+    ];
+    document.querySelectorAll('.people-tab').forEach((tab,index)=>tab.addEventListener('click',()=>{document.querySelectorAll('.people-tab').forEach(t=>{t.classList.toggle('active',t===tab);t.setAttribute('aria-selected',String(t===tab));});const grid=document.getElementById('peopleGrid');grid.innerHTML=actorData[index].map((p,i)=>'<article class="person-card"><div class="person-art"><span class="portrait-mark">'+(index?'CREW ':'CAST ')+String(i+1).padStart(3,'0')+'</span></div><div class="person-info"><div class="person-role">'+p.role+'</div><div class="person-name">'+p.name+'</div><div class="person-detail">'+p.detail+'</div></div></article>').join('');}));
+    const modal=document.getElementById('reserveModal');
+    document.querySelectorAll('.reserve-trigger').forEach(btn=>btn.addEventListener('click',()=>{document.getElementById('reserveShow').value=btn.dataset.show||'기억의 객석';modal.classList.add('open');document.getElementById('reserveName').focus();}));
+    function closeModal(){modal.classList.remove('open');}
+    document.getElementById('modalClose').addEventListener('click',closeModal);
+    modal.addEventListener('click',e=>{if(e.target===modal)closeModal();});
+    document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+    document.querySelectorAll('.demo-form,#reserveForm').forEach(form=>form.addEventListener('submit',e=>{e.preventDefault();const status=form.querySelector('.status-message');status.textContent='입력 화면을 확인했습니다. 이 시안은 실제 접수·예약을 전송하거나 저장하지 않습니다. 실제 운영 시 예약 시스템 또는 문의 서버 연결이 필요합니다.';status.classList.add('show');}));
+    const toTop=document.getElementById('toTop');
+    window.addEventListener('scroll',()=>toTop.classList.toggle('visible',window.scrollY>500),{passive:true});
+    toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+  </script>
+</body>
+</html>

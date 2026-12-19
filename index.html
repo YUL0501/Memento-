@@ -660,7 +660,7 @@
     navGroups.forEach(group=>{
       const trigger=group.querySelector('.nav-category');
       trigger.setAttribute('aria-expanded','false');
-      trigger.addEventListener('click',()=>{const willOpen=!group.classList.contains('open');closeNavGroups(group);group.classList.toggle('open',willOpen);trigger.setAttribute('aria-expanded',String(willOpen));});
+      trigger.addEventListener('click',()=>{if(group.classList.contains('nav-employee')){window.location.href='staff.html';return;}const willOpen=!group.classList.contains('open');closeNavGroups(group);group.classList.toggle('open',willOpen);trigger.setAttribute('aria-expanded',String(willOpen));});
       group.querySelectorAll('.nav-dropdown a').forEach(link=>link.addEventListener('click',()=>{group.classList.remove('open');trigger.setAttribute('aria-expanded','false');mainNav.classList.remove('open');menuToggle.setAttribute('aria-expanded','false');menuToggle.textContent='☰';}));
     });
     document.addEventListener('click',e=>{if(!e.target.closest('.nav-group'))closeNavGroups();});

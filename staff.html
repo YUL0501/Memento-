@@ -38,13 +38,13 @@
     <section class="intro"><div class="eyebrow">PRIVATE ACCESS / STAFF ONLY</div><h1>Behind the<br><em>curtain.</em></h1><p>무대가 열리기 전, 모든 장면은 이곳에서 준비됩니다.<br>공연 제작과 일정, 구성원 소식 및 내부 자료를 확인하는 MEMENTO 구성원 전용 공간입니다.</p><div class="footnote">EVERY PERFORMANCE BEGINS SOMEWHERE.</div></section>
     <section class="login-card" aria-labelledby="loginTitle">
       <div class="card-top"><span>MEMBER ACCESS</span><span class="card-mark">M.</span></div>
-      <h2 id="loginTitle">직원 로그인</h2><p class="desc">등록된 사내 계정으로 접속해 주세요.</p>
+      <h2 id="loginTitle">직원 로그인</h2><p class="desc">테스트용 아이디와 비밀번호를 입력하면 직원 홈페이지로 이동합니다.</p>
       <form id="loginForm">
         <div class="field"><label for="staffId">아이디</label><input id="staffId" name="staffId" autocomplete="username" placeholder="사내 아이디" required></div>
         <div class="field"><label for="staffPassword">비밀번호</label><input id="staffPassword" name="staffPassword" type="password" autocomplete="current-password" placeholder="비밀번호" required></div>
         <div class="options"><label class="remember"><input type="checkbox" disabled> 아이디 저장 <span style="color:#a49a8e">(준비 중)</span></label><span>SECURE AREA</span></div>
         <button class="login-button" type="submit">로그인</button>
-        <div class="login-message" id="loginMessage" role="status">현재 화면은 로그인 UI 시안입니다. 실제 계정 인증은 연결되어 있지 않으며 입력한 정보는 전송·저장되지 않습니다. 아래 미리보기 링크에서 직원 홈페이지의 화면 구성을 확인할 수 있습니다.</div>
+        <div class="login-message" id="loginMessage" role="status">테스트 모드: 임의의 아이디와 비밀번호로 직원 홈페이지에 접속할 수 있습니다.</div>
       </form>
       <div class="or">OR</div>
       <a class="preview-link" href="staff-home.html">직원 홈페이지 화면 미리보기　↗</a>
@@ -52,7 +52,7 @@
     </section>
   </main>
   <script>
-    document.getElementById('loginForm').addEventListener('submit',function(e){e.preventDefault();const message=document.getElementById('loginMessage');message.classList.add('show');document.getElementById('staffPassword').value='';});
+    document.getElementById('loginForm').addEventListener('submit',function(e){e.preventDefault();const staffId=document.getElementById('staffId').value.trim();const staffPassword=document.getElementById('staffPassword').value;if(!staffId||!staffPassword)return;window.location.href='staff-home.html';});
   </script>
 </body>
 </html>

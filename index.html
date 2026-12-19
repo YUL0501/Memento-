@@ -283,6 +283,48 @@
     .visit-notice p{font-size:10px;line-height:2;color:#c6bbae;margin:0}
     @media(max-width:700px){.social-links{gap:4px;margin-right:0}.social-links a{width:25px;height:25px}.header-actions{gap:7px}.header-ticket{padding:9px 10px;font-size:9px}.exhibition-intro{grid-template-columns:1fr;gap:18px}.exhibition-facts{grid-template-columns:1fr 1fr}.visit-notice{grid-template-columns:1fr;gap:12px}}
 
+
+    /* Exhibition programme: editorial horizontal gallery */
+    .exhibition-showcase{display:grid;grid-template-columns:minmax(260px,28%) minmax(0,1fr);min-height:650px;background:#f8f7f4;margin:0 calc(-7.5%);padding:0 0 0 7.5%;overflow:hidden}
+    .exhibition-side{border-right:1px solid #bdb8b0;display:flex;flex-direction:column;justify-content:space-between;padding:42px 34px 24px 0;min-height:650px}
+    .exhibition-side h2{font-size:clamp(38px,3.3vw,56px);font-weight:700;letter-spacing:-.07em;margin:22px 0 30px;color:#211e1d}
+    .exhibition-side-copy p{font-size:14px;line-height:1.9;color:#403b37;max-width:250px}
+    .exhibition-more{display:inline-flex;align-items:center;gap:12px;margin-top:48px;background:#252120;color:#fff;text-decoration:none;padding:9px 12px;font-size:12px}
+    .exhibition-more b{font-size:17px;font-weight:400}
+    .exhibition-controls{display:flex;align-items:center;gap:13px;color:#292523}
+    .exhibition-count{font-size:15px;letter-spacing:.08em;margin-right:5px}.exhibition-count b{font-weight:600}.exhibition-count i{font-style:normal;color:#aaa;margin:0 4px}
+    .exhibition-control{border:0;background:transparent;color:#282321;font-size:22px;line-height:1;padding:4px;cursor:pointer}
+    .exhibition-control:hover{color:#a34a35}
+    .exhibition-rail-wrap{min-width:0;overflow:hidden;padding:0 0 12px 0}
+    .exhibition-rail{height:100%;display:flex;gap:26px;overflow-x:auto;overflow-y:hidden;padding:0 34px 20px 38px;scroll-snap-type:x mandatory;scroll-behavior:smooth;scrollbar-width:none}
+    .exhibition-rail::-webkit-scrollbar{display:none}
+    .exhibition-slide{flex:0 0 clamp(270px,26vw,380px);min-width:0;scroll-snap-align:start;display:flex;flex-direction:column}
+    .exhibition-poster{height:clamp(390px,37vw,540px);min-height:390px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:23px 22px;color:#211d1b;text-align:center;background:#d8d0c4}
+    .exhibition-poster:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.7}
+    .exhibition-poster>*{position:relative;z-index:1}
+    .poster-index{align-self:flex-start;font-size:8px;letter-spacing:.16em}
+    .exhibition-poster strong{font:clamp(31px,3.4vw,48px)/1.12 var(--serif);font-weight:600;letter-spacing:-.04em;margin:auto 0}
+    .poster-sub{font:10px var(--serif);letter-spacing:.16em}
+    .poster-poster-date{font-size:10px;letter-spacing:.08em}
+    .poster-mark{position:absolute;right:18px;bottom:20px;font:72px var(--serif);opacity:.16}
+    .poster-memory{background:linear-gradient(155deg,#9a7964 0 28%,#d4c8b9 28% 48%,#655a54 48% 68%,#c6b9aa 68%);color:#f8f2e9}
+    .poster-memory:before{background:repeating-linear-gradient(0deg,transparent 0 42px,#fff2 43px 44px),linear-gradient(90deg,#17141255,transparent 40%,#17141233)}
+    .poster-sense{background:linear-gradient(145deg,#b9a998,#eee8df 42%,#82736b 43%,#d6c9bb 70%,#4b403a);color:#24201e}
+    .poster-sense:before{background:linear-gradient(168deg,transparent 0 22%,#fff9 22% 36%,transparent 36% 52%,#211b1b33 52% 68%,transparent 68%),radial-gradient(ellipse at 50% 48%,#fff8,transparent 60%)}
+    .poster-neverland{background:radial-gradient(ellipse at 50% 38%,#d5b85d,#1d6560 45%,#102d36 80%);color:#fff2c9}
+    .poster-neverland:before{background:radial-gradient(circle at 20% 20%,#fff8 1px,transparent 2px),radial-gradient(circle at 75% 60%,#fff8 1px,transparent 2px),linear-gradient(145deg,transparent,#081b2580)}
+    .poster-glass{background:linear-gradient(135deg,#eee9df,#b4c2b7 45%,#647b76 46%,#e4d8c9 70%,#a18b7c);color:#2b302d}
+    .poster-glass:before{background:repeating-linear-gradient(120deg,transparent 0 34px,#ffffff77 35px 37px,transparent 38px 70px),radial-gradient(ellipse at 50% 40%,#fff9,transparent 55%)}
+    .exhibition-slide-meta{padding:12px 0 8px;border-bottom:1px solid #77716a}
+    .exhibition-slide-meta>div{display:flex;align-items:center;gap:12px;white-space:nowrap}
+    .exhibition-status{display:inline-block;padding:4px 9px;background:#e33c28;color:#fff;font-size:11px;font-weight:600}
+    .exhibition-status.upcoming{background:#b18a55}
+    .exhibition-dates{font-size:13px;color:#49433e}
+    .exhibition-slide-meta h3{font-size:18px;line-height:1.4;margin:14px 0 8px;color:#211e1d}
+    .exhibition-slide-meta .text-link{font-size:11px;margin-top:2px}
+    @media(max-width:900px){.exhibition-showcase{grid-template-columns:220px minmax(0,1fr)}.exhibition-side{padding-right:20px}.exhibition-rail{padding-left:24px;gap:18px}.exhibition-slide{flex-basis:280px}}
+    @media(max-width:700px){.exhibition-showcase{grid-template-columns:1fr;margin:0 -7.5%;padding:0 0 0 7.5%;min-height:0}.exhibition-side{min-height:0;border-right:0;border-bottom:1px solid #bdb8b0;padding:30px 7.5% 18px 0;display:grid;grid-template-columns:1fr auto;gap:15px;align-items:end}.exhibition-side h2{margin:8px 0 10px}.exhibition-side-copy p{font-size:12px;margin:0}.exhibition-more{margin-top:15px}.exhibition-controls{gap:8px;align-self:end}.exhibition-rail{padding:22px 7.5% 18px 0;gap:14px}.exhibition-slide{flex-basis:min(76vw,310px)}.exhibition-poster{height:420px;min-height:420px}.exhibition-slide-meta h3{font-size:16px}}
+
   </style>
 </head>
 <body>
@@ -338,18 +380,44 @@
     </section>
 
     <section class="section performances exhibitions" id="performances">
-      <div class="section-inner">
-        <div class="section-head"><div><div class="section-kicker">02 / EXHIBITION PROGRAMME · 3012</div><h2 class="section-title">현재 진행 중인 전시</h2></div><p class="section-desc">MEMENTO는 무대 위의 장면과 사라진 기억을 전시합니다.<br>전시 기간과 장소, 관람 정보를 확인해 주세요.</p></div>
-        <div class="exhibition-intro"><div><span class="exhibition-overline">MEMENTO EXHIBITION SPACE</span><h3>기억은 한 번 더<br><em>전시될 수 있습니다.</em></h3></div><p>한 편의 공연이 끝난 뒤 남겨진 소품과 기록, 배우의 움직임과 관객의 기억까지. MEMENTO는 무대의 안팎을 전시의 언어로 다시 구성합니다.</p></div>
-        <article class="performance-feature exhibition-feature">
-          <div class="feature-art poster-main"><span class="poster-overline">MEMENTO ARCHIVE EXHIBITION</span><strong>기억의<br>객석</strong><span class="poster-english">THE SEAT OF MEMORY</span><span class="poster-date">3012. 03. 12 — 04. 05</span><i class="poster-orbit"></i></div>
-          <div class="feature-info"><div class="feature-label"><span class="status-dot"></span> 현재 전시 · 기획전</div><h3>기억의 객석</h3><div class="feature-subtitle">The Seat of Memory</div><p>아무도 앉지 않는 객석 하나에서 시작된 기록. 사라진 관객의 흔적을 따라 무대 사진, 배우의 대본, 남겨진 소품과 음성 기록을 한 공간에 모았습니다. 관람객은 비어 있는 객석을 따라 걸으며 한 편의 공연이 남긴 기억을 마주합니다.</p><div class="exhibition-facts"><span>전시 기간 <b>3012.03.12 — 04.05</b></span><span>전시 장소 <b>MEMENTO 제1전시실</b></span><span>참여 작가 <b>문해원 · 서이안 · 기록팀</b></span><span>관람 시간 <b>10:00 — 18:00</b></span><span>관람료 <b>무료</b></span><span>관람 안내 <b>자유 관람 · 약 40분</b></span></div><div style="margin-top:25px"><button class="btn-primary reserve-trigger" data-show="기억의 객석">전시 관람 신청 <span>↗</span></button></div></div>
-        </article>
-        <div class="season-grid exhibition-grid">
-          <article class="season-card"><div class="season-poster poster-sense"><span class="poster-overline">SENSORY INSTALLATION</span><strong>손의 감각<br>영혼의 물성</strong><span class="poster-english">THE TEXTURE OF SOUL</span><span class="poster-date">3012. 04. 17 — 05. 09</span></div><div class="season-card-info"><div class="season-type"><span class="upcoming-dot"></span> 전시 예정 · 설치미술</div><h3>손의 감각, 영혼의 물성</h3><p>손끝에 남은 감각은 기억보다 오래 살아남을 수 있을까. 촉각을 주제로 한 오브제와 움직임의 흔적을 전시합니다.</p><div class="exhibition-mini-meta"><span>제2전시실</span><span>3012.04.17 — 05.09</span><span>무료 관람 · 전체 관람</span></div><button class="text-link reserve-trigger" data-show="손의 감각, 영혼의 물성">전시 상세 및 신청 <span></span></button></div></article>
-          <article class="season-card"><div class="season-poster poster-neverland"><span class="poster-overline">IMMERSIVE ARCHIVE</span><strong>굿바이,<br>네버랜드</strong><span class="poster-english">GOODBYE, NEVERLAND</span><span class="poster-date">3012. 05. 22 — 06. 14</span></div><div class="season-card-info"><div class="season-type"><span class="upcoming-dot"></span> 전시 예정 · 미디어아트</div><h3>굿바이, 네버랜드</h3><p>영원히 자라지 않는 마을의 마지막 초대장. 빛과 사운드, 무대 미술로 구성한 몰입형 아카이브 전시.</p><div class="exhibition-mini-meta"><span>프로젝트룸</span><span>3012.05.22 — 06.14</span><span>무료 관람 · 8세 이상</span></div><button class="text-link reserve-trigger" data-show="굿바이, 네버랜드">전시 상세 및 신청 <span></span></button></div></article>
+      <div class="exhibition-showcase">
+        <aside class="exhibition-side">
+          <div class="exhibition-side-copy">
+            <span class="section-kicker">MEMENTO / PROGRAMME</span>
+            <h2>전시</h2>
+            <p>모두의 감각과 기억이 머무는 곳.<br>MEMENTO가 기획한 전시와 새로운 예술적 시도를 소개합니다.</p>
+            <a class="exhibition-more" href="#exhibition-calendar">더보기 <b>＋</b></a>
+          </div>
+          <div class="exhibition-controls">
+            <span class="exhibition-count"><b id="exhibitionCurrent">01</b> <i>|</i> <span id="exhibitionTotal">04</span></span>
+            <button type="button" class="exhibition-control" id="exhibitionPause" aria-label="자동 넘김 일시정지">Ⅱ</button>
+            <button type="button" class="exhibition-control" id="exhibitionPlay" aria-label="자동 넘김 재생">▶</button>
+            <button type="button" class="exhibition-control" id="exhibitionPrev" aria-label="이전 전시">‹</button>
+            <button type="button" class="exhibition-control" id="exhibitionNext" aria-label="다음 전시">›</button>
+          </div>
+        </aside>
+        <div class="exhibition-rail-wrap">
+          <div class="exhibition-rail" id="exhibitionRail" aria-label="MEMENTO 전시 목록">
+            <article class="exhibition-slide">
+              <div class="exhibition-poster poster-memory"><span class="poster-index">MEMENTO EXHIBITION / 01</span><strong>기억의<br>객석</strong><span class="poster-sub">THE SEAT OF MEMORY</span><span class="poster-poster-date">3012.03.12 — 04.05</span><span class="poster-mark">M</span></div>
+              <div class="exhibition-slide-meta"><div><span class="exhibition-status ended">종료</span><span class="exhibition-dates">3012.03.12 ~ 3012.04.05</span></div><h3>기억의 객석</h3><button class="text-link reserve-trigger" data-show="기억의 객석">전시 상세 및 신청 <span>↗</span></button></div>
+            </article>
+            <article class="exhibition-slide">
+              <div class="exhibition-poster poster-sense"><span class="poster-index">SENSORY INSTALLATION / 02</span><strong>손의 감각<br>영혼의 물성</strong><span class="poster-sub">THE TEXTURE OF SOUL</span><span class="poster-poster-date">3012.04.17 — 05.09</span><span class="poster-mark">Ⅱ</span></div>
+              <div class="exhibition-slide-meta"><div><span class="exhibition-status upcoming">전시</span><span class="exhibition-dates">3012.04.17 ~ 3012.05.09</span></div><h3>손의 감각, 영혼의 물성</h3><button class="text-link reserve-trigger" data-show="손의 감각, 영혼의 물성">전시 상세 및 신청 <span>↗</span></button></div>
+            </article>
+            <article class="exhibition-slide">
+              <div class="exhibition-poster poster-neverland"><span class="poster-index">IMMERSIVE ARCHIVE / 03</span><strong>굿바이,<br>네버랜드</strong><span class="poster-sub">GOODBYE, NEVERLAND</span><span class="poster-poster-date">3012.05.22 — 06.14</span><span class="poster-mark">✳</span></div>
+              <div class="exhibition-slide-meta"><div><span class="exhibition-status upcoming">전시</span><span class="exhibition-dates">3012.05.22 ~ 3012.06.14</span></div><h3>굿바이, 네버랜드</h3><button class="text-link reserve-trigger" data-show="굿바이, 네버랜드">전시 상세 및 신청 <span>↗</span></button></div>
+            </article>
+            <article class="exhibition-slide">
+              <div class="exhibition-poster poster-glass"><span class="poster-index">ARCHIVE PROJECT / 04</span><strong>유리 정원의<br>잔향</strong><span class="poster-sub">ECHOES IN A GLASS GARDEN</span><span class="poster-poster-date">3012.06.26 — 07.19</span><span class="poster-mark">✧</span></div>
+              <div class="exhibition-slide-meta"><div><span class="exhibition-status upcoming">전시</span><span class="exhibition-dates">3012.06.26 ~ 3012.07.19</span></div><h3>유리 정원의 잔향</h3><button class="text-link reserve-trigger" data-show="유리 정원의 잔향">전시 상세 및 신청 <span>↗</span></button></div>
+            </article>
+          </div>
         </div>
-        <div class="schedule-heading"><div><span class="section-kicker">EXHIBITION CALENDAR / 3012</span><h3>전시 일정</h3></div><span class="schedule-note">전시 종료일 및 휴관일을 확인해 주세요.</span></div>
+      </div>
+        <div class="schedule-heading" id="exhibition-calendar"><div><span class="section-kicker">EXHIBITION CALENDAR / 3012</span><h3>전시 일정</h3></div><span class="schedule-note">전시 종료일 및 휴관일을 확인해 주세요.</span></div>
         <div class="filter-row" role="group" aria-label="전시 분류"><button class="filter-btn active" data-filter="all">전체</button><button class="filter-btn" data-filter="current">진행 중</button><button class="filter-btn" data-filter="upcoming">예정 전시</button><button class="filter-btn" data-filter="past">지난 전시</button></div>
         <div class="show-list exhibition-list" id="showList">
           <article class="show-item" data-category="current"><div class="show-date">03.12<small>3012 / CURRENT</small></div><div class="show-name">기억의 객석 <small>THE SEAT OF MEMORY · 기획전</small></div><div class="show-copy">제1전시실 · 10:00–18:00 · 무료</div><button class="show-tag reserve-trigger" data-show="기억의 객석">관람 신청 ↗</button></article>
@@ -518,6 +586,33 @@
     window.addEventListener('scroll',()=>toTop.classList.toggle('visible',window.scrollY>500),{passive:true});
     toTop.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
   </script>
-  <script src="memento-enhancements.js?v=4" defer></script>
+  
+<script>
+(()=> {
+ const rail=document.getElementById('exhibitionRail');
+ if(!rail) return;
+ const slides=[...rail.querySelectorAll('.exhibition-slide')];
+ const current=document.getElementById('exhibitionCurrent');
+ const total=document.getElementById('exhibitionTotal');
+ const step=()=>slides[0]?.getBoundingClientRect().width+(parseFloat(getComputedStyle(rail).gap)||0);
+ let timer=null,playing=true;
+ total.textContent=String(slides.length).padStart(2,'0');
+ function update(){const n=Math.round(rail.scrollLeft/step());current.textContent=String(Math.min(slides.length,n+1)).padStart(2,'0')}
+ function move(dir){rail.scrollBy({left:step()*dir,behavior:'smooth'})}
+ document.getElementById('exhibitionPrev')?.addEventListener('click',()=>move(-1));
+ document.getElementById('exhibitionNext')?.addEventListener('click',()=>move(1));
+ rail.addEventListener('scroll',()=>{requestAnimationFrame(update)});
+ function stop(){if(timer)clearInterval(timer);timer=null;playing=false}
+ function play(){if(timer)clearInterval(timer);playing=true;timer=setInterval(()=>{if(rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-8)rail.scrollTo({left:0,behavior:'smooth'});else move(1)},5000)}
+ document.getElementById('exhibitionPause')?.addEventListener('click',stop);
+ document.getElementById('exhibitionPlay')?.addEventListener('click',play);
+ rail.addEventListener('pointerdown',stop,{passive:true});
+ rail.addEventListener('mouseenter',()=>{if(timer)clearInterval(timer);timer=null});
+ rail.addEventListener('mouseleave',()=>{if(playing)play()});
+ update();play();
+})();
+</script>
+
+<script src="memento-enhancements.js?v=4" defer></script>
 </body>
 </html>

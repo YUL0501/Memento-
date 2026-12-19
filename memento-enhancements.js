@@ -91,9 +91,7 @@ function init(){
  addStyleLink();
  const loginOpen=mountInternal();
  const nav=$('#mainNav');
- if(nav){$('a[href="staff.html"]',nav).forEach(link=>{link.href='#staff-login';link.addEventListener('click',e=>{e.preventDefault();loginOpen()})})}
- const actions=$('.header-actions');
- if(actions){const b=create('button','header-ticket mx-header-staff','직원 로그인 ↗');b.type='button';b.setAttribute('aria-label','직원 로그인 열기');b.addEventListener('click',loginOpen);actions.insertBefore(b,actions.firstChild)}
+ if(nav){$('.employee-only-trigger',nav).forEach(button=>button.addEventListener('click',loginOpen));$('a[href="staff.html"]',nav).forEach(link=>{link.href='#staff-login';link.addEventListener('click',e=>{e.preventDefault();loginOpen()})})}
  $$('.footer-nav a[href="staff.html"],.footer-bottom a[href="staff.html"]').forEach(a=>{a.href='#staff-login';a.addEventListener('click',e=>{e.preventDefault();loginOpen()})});
  mountEntry();
 }

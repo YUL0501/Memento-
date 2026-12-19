@@ -30,24 +30,24 @@ const catalog=[
 const staffItems=[
  ['DASHBOARD','내부 메인 대시보드'],['INCIDENTS','이상현상 사건 관리'],['REPORTS','사건 처리 보고서'],['ARCHIVE','사건 아카이브'],['COMMUNITY','직원 커뮤니티'],['ANONYMOUS','익명 게시판'],['NOTICES','공지사항'],['DIRECTORY','직원 명부'],['LIBRARY','내부 자료실'],['PROFILE','개인 프로필']
 ];
-function addStyleLink(){let l=$('link[data-memento-enhancements]')||$('link[href*="memento-enhancements.css"]');if(!l){l=document.createElement('link');l.rel='stylesheet';document.head.append(l)}l.dataset.mementoEnhancements='1';l.href='memento-enhancements.css?v=10';}
+function addStyleLink(){let l=$('link[data-memento-enhancements]')||$('link[href*="memento-enhancements.css"]');if(!l){l=document.createElement('link');l.rel='stylesheet';document.head.append(l)}l.dataset.mementoEnhancements='1';l.href='memento-enhancements.css?v=11';}
 function create(tag,cls,html){const n=document.createElement(tag);if(cls)n.className=cls;if(html!==undefined)n.innerHTML=html;return n}
 function mountEntry(){
- const root=create('div','memento-entry');root.id='mementoEntry';root.setAttribute('role','dialog');root.setAttribute('aria-label','MEMENTO 극장 입장');root.innerHTML='<div class="mx-stage-light"></div><div class="mx-curtain left"></div><div class="mx-curtain right"></div><div class="mx-entry-brand"><strong>MEMENTO</strong><span>THEATRE COMPANY · EST. IN MEMORY</span></div><div class="mx-entry-instruction">THE SHOW IS READY · PULL THE GOLDEN CORD<small>금색 끈을 아래로 당겨 입장하세요 · 키보드 Enter 또는 Space</small><span class="mx-entry-status" aria-live="polite">필수 리소스를 준비하고 있습니다</span></div><button class="mx-tie" type="button" aria-label="금색 끈을 아래로 당겨 입장하기" disabled><span class="mx-tassel"></span></button>';
+ const root=create('div','memento-entry');root.id='mementoEntry';root.setAttribute('role','dialog');root.setAttribute('aria-label','MEMENTO 극장 입장');
+ root.innerHTML='<div class="mx-stage-light"></div><div class="mx-curtain left"></div><div class="mx-curtain right"></div><div class="mx-entry-brand"><strong>MEMENTO</strong><span>THEATRE COMPANY · EST. IN MEMORY</span></div><div class="mx-entry-instruction">THE SHOW IS READY · PULL THE GOLDEN CORD<small>금색 끈을 아래로 당겨 입장하세요 · 클릭 또는 Enter 키로도 입장할 수 있습니다.</small><span class="mx-entry-status" aria-live="polite">입장 준비 완료 · 끈을 당겨주세요</span></div><button class="mx-tie" type="button" aria-label="금색 끈을 아래로 당겨 입장하기"><span class="mx-tassel"></span></button>';
  document.body.append(root);document.body.classList.add('mx-entry-locked');
- const tie=$('.mx-tie',root),left=$('.mx-curtain.left',root),right=$('.mx-curtain.right',root),status=$('.mx-entry-status',root);
- let ready=false,drag=false,startY=0,progress=0,done=false;
+ const tie=$('.mx-tie',root),left=$('.mx-curtain.left',root),right=$('.mx-curtain.right',root);
+ let drag=false,startY=0,progress=0,done=false;
  function setProgress(p){progress=Math.max(0,Math.min(1,p));const x=progress*49;left.style.transform='translateX(-'+x+'%)';right.style.transform='translateX('+x+'%)';$('.mx-stage-light',root).style.opacity=String(progress*.95)}
- function enter(){if(!ready||done)return;done=true;drag=false;tie.classList.remove('is-dragging');root.classList.add('is-opening');setProgress(1);root.classList.add('is-open');setTimeout(()=>{root.remove();document.body.classList.remove('mx-entry-locked')},2250)}
- function down(e){if(!ready||done)return;e.preventDefault();drag=true;startY=e.clientY;tie.classList.add('is-dragging');tie.setPointerCapture?.(e.pointerId)}
- function move(e){if(!drag)return;e.preventDefault();const delta=e.clientY-startY;setProgress(delta/165);tie.style.transform='translateY('+Math.max(0,Math.min(36,delta*.12))+'px)'}
- function up(e){if(!drag)return;drag=false;tie.classList.remove('is-dragging');tie.style.transform='';if(progress>=.72)enter();else{setProgress(0)}}
+ function enter(){if(done)return;done=true;drag=false;tie.classList.remove('is-dragging');root.classList.add('is-opening');setProgress(1);requestAnimationFrame(()=>root.classList.add('is-open'));setTimeout(()=>{root.remove();document.body.classList.remove('mx-entry-locked')},2500)}
+ function down(e){if(done||e.button>0)return;e.preventDefault();drag=true;startY=e.clientY;tie.classList.add('is-dragging');try{tie.setPointerCapture(e.pointerId)}catch(_){}}
+ function move(e){if(!drag)return;e.preventDefault();const delta=Math.max(0,e.clientY-startY);setProgress(delta/95);tie.style.transform='translateY('+Math.min(36,delta*.12)+'px)'}
+ function up(){if(!drag)return;drag=false;tie.classList.remove('is-dragging');tie.style.transform='';if(progress>=.58)enter();else setProgress(0)}
  tie.addEventListener('pointerdown',down);tie.addEventListener('pointermove',move);tie.addEventListener('pointerup',up);tie.addEventListener('pointercancel',up);
- tie.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&ready){e.preventDefault();enter()}});
- document.addEventListener('keydown',e=>{if(root.isConnected&&ready&&!done&&(e.key==='Enter'||e.key===' ')){e.preventDefault();enter()}});
- const resources=Promise.all([document.fonts?.ready||Promise.resolve(),...Array.from(document.images).map(img=>img.complete?Promise.resolve():new Promise(res=>{img.addEventListener('load',res,{once:true});img.addEventListener('error',res,{once:true})}))]);
- const timeout=new Promise(res=>setTimeout(res,6500));
- Promise.race([resources,timeout]).then(()=>{if(!root.isConnected)return;ready=true;tie.disabled=false;root.classList.add('is-ready');status.textContent='입장 준비 완료 · 끈을 당겨주세요';tie.focus({preventScroll:true})});
+ tie.addEventListener('click',enter);
+ tie.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enter()}});
+ document.addEventListener('keydown',e=>{if(root.isConnected&&!done&&(e.key==='Enter'||e.key===' ')){e.preventDefault();enter()}});
+ tie.disabled=false;root.classList.add('is-ready');
 }
 function mountArchive(){
  const backdrop=create('div','mx-archive-backdrop');backdrop.id='mementoArchive';backdrop.innerHTML='<section class="mx-archive-panel" role="dialog" aria-modal="true" aria-label="MEMENTO Archive"><button class="mx-archive-close" aria-label="메뉴 닫기">×</button><aside class="mx-archive-intro"><div class="mx-archive-kicker">MEMENTO / DIRECTORY</div><h2>Behind<br>the Curtain.</h2><p>회사와 사람, 사건과 공간에 관한 기록을 열람합니다. 각 항목을 선택하면 독립된 소개 페이지가 열립니다.</p><div class="mx-archive-quote">“기억은 무대가 끝난 뒤에도 남습니다.”</div></aside><div class="mx-archive-content"></div></section>';

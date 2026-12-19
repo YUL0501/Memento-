@@ -1,12 +1,11 @@
 <!doctype html>
 <html lang="ko">
 <head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#1b1716">
-  <title>STAFF OFFICE — MEMENTO</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1b1716"><title>대시보드 — MEMENTO STAFF OFFICE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Noto+Sans+KR:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
     :root{--ink:#28221f;--dark:#1b1716;--paper:#eeeae2;--soft:#e5dfd4;--gold:#aa8d63;--wine:#792c36;--muted:#857b70;--line:rgba(48,40,33,.14);--serif:'Cormorant Garamond',Georgia,serif;--sans:'Noto Sans KR',sans-serif}
     *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:13px}
     a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
@@ -136,32 +135,22 @@
     @media(max-width:760px){.community-heading{align-items:flex-start;flex-direction:column}.community-aside{grid-template-columns:1fr 1fr}.post-composer{padding:16px}.post-card{padding:16px}}
     @media(max-width:520px){.community-aside{grid-template-columns:1fr}.community-counter{grid-column:auto}.composer-bottom{align-items:flex-start;flex-direction:column}.composer-bottom .action-btn{width:100%}.feed-toolbar{margin-top:4px}}
 
-  </style>
+  
+.section-block{padding-top:0;scroll-margin-top:0}
+</style>
 </head>
 <body>
-  <header class="topbar"><button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="내부 메뉴 열기" aria-expanded="false">☰</button><a class="brand" href="index.html"><span class="mark">M</span><span><span class="brand-name">MEMENTO</span><span class="brand-sub">STAFF OFFICE</span></span></a><div class="top-right"><span>INTERNAL WORKSPACE · PREVIEW</span><a href="index.html">메인 사이트 ↗</a></div></header>
-  <div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
-  <div class="layout">
-    <aside class="sidebar">
-      <div class="side-heading">WORKSPACE MENU</div>
-      <nav class="side-nav" id="sideNav">
-        <div class="nav-group-label">WORKSPACE</div>
-        <a class="active" href="#overview"><span>01</span>대시보드</a>
-        <div class="nav-group-label">PRODUCTION</div>
-        <a href="#productions"><span>02</span>공연 관리</a>
-        <a href="#calendar"><span>03</span>일정 관리</a>
-        <div class="nav-group-label">PEOPLE & RECORDS</div>
-        <a href="#members"><span>04</span>인력 관리</a>
-        <a href="#archive"><span>05</span>자료 아카이브</a>
-        <a href="#notices"><span>06</span>공지 사항</a>
-        <div class="nav-group-label">COMMUNITY</div>
-        <a href="#anonymous"><span>07</span>익명 게시판 <i class="nav-new">LIVE</i></a>
-      </nav>
-      <div class="side-bottom"><strong>MEMENTO / 2027</strong>공연 제작과 기록을 위한 내부 업무 공간의 화면 시안입니다.</div>
-    </aside>
-    <main class="content">
-      <div class="preview-banner"><b>PREVIEW MODE</b><span>직원 홈페이지 디자인 미리보기입니다. 아직 실제 로그인 인증이나 내부 데이터베이스와 연결되지 않았으며, 아래 숫자와 자료는 모두 예시입니다.</span></div>
-      <section id="overview">
+<header class="topbar"><button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="내부 메뉴 열기" aria-expanded="false">☰</button><a class="brand" href="index.html"><span class="mark">M</span><span><span class="brand-name">MEMENTO</span><span class="brand-sub">STAFF OFFICE</span></span></a><div class="top-right"><span>INTERNAL WORKSPACE · PREVIEW</span><a href="index.html">메인 사이트 ↗</a></div></header>
+<div class="sidebar-overlay" id="sidebarOverlay" aria-hidden="true"></div>
+<div class="layout">
+<aside class="sidebar">
+<div class="side-heading">WORKSPACE MENU</div>
+<nav class="side-nav" id="sideNav"><div class="nav-group-label">WORKSPACE</div><a class="active" href="staff-home.html" aria-current="page"><span>01</span>대시보드</a><div class="nav-group-label">PRODUCTION</div><a class="" href="staff-productions.html" ><span>02</span>공연 관리</a><a class="" href="staff-calendar.html" ><span>03</span>일정 관리</a><div class="nav-group-label">PEOPLE & RECORDS</div><a class="" href="staff-members.html" ><span>04</span>인력 관리</a><a class="" href="staff-archive.html" ><span>05</span>자료 아카이브</a><a class="" href="staff-notices.html" ><span>06</span>공지 사항</a><div class="nav-group-label">COMMUNITY</div><a class="" href="staff-anonymous.html" ><span>07</span>익명 게시판 <i class="nav-new">LIVE</i></a></nav>
+<div class="side-bottom"><strong>MEMENTO / 3012</strong>공연 제작과 기록을 위한 내부 업무 공간의 화면 시안입니다.</div>
+</aside>
+<main class="content">
+<div class="preview-banner"><b>PREVIEW MODE</b><span>직원 홈페이지 디자인 미리보기입니다. 실제 로그인 인증이나 내부 데이터베이스와 연결되지 않았으며, 아래 숫자와 자료는 모두 예시입니다.</span></div>
+<section id="overview">
         <div class="heading-row"><div><div class="eyebrow">MEMENTO STAFF OFFICE / 01</div><h1>Good evening.</h1><div class="subcopy">오늘의 무대를 준비하는 모든 구성원에게.</div></div><div class="date-label">SEASON 2027 · INTERNAL</div></div>
         <div class="summary-grid"><article class="summary-card"><small>ONGOING PRODUCTIONS</small><strong>03</strong><span>진행 중인 제작 프로젝트 예시</span></article><article class="summary-card"><small>UPCOMING SCHEDULES</small><strong>08</strong><span>예정된 내부 일정 예시</span></article><article class="summary-card"><small>CAST & CREW</small><strong>24</strong><span>등록 구성원 수 예시</span></article><article class="summary-card"><small>NEW NOTICES</small><strong>02</strong><span>확인이 필요한 공지 예시</span></article></div>
         <div class="main-grid">
@@ -169,105 +158,23 @@
             <div class="production-row"><div class="production-date">02.19<small>2027 / FRI</small></div><div class="production-title">기억의 객석<small>메인 프로덕션 · 연습 및 무대 준비</small></div><span class="status red">리허설 준비</span></div>
             <div class="production-row"><div class="production-date">04.02<small>2027 / FRI</small></div><div class="production-title">유리 온실의 밤<small>체험형 공연 · 제작 진행</small></div><span class="status">기획 진행</span></div>
             <div class="production-row"><div class="production-date">05.21<small>2027 / FRI</small></div><div class="production-title">남겨진 장면들<small>기록 전시 · 자료 수집</small></div><span class="status">자료 정리</span></div>
-            <div style="margin-top:20px"><a class="action-btn" href="#productions">공연 관리 열기 ↗</a></div>
+            <div style="margin-top:20px"><a class="action-btn" href="staff-productions.html">공연 관리 열기 ↗</a></div>
           </section>
-          <section class="panel"><div class="panel-head"><h2>Latest Notices</h2><span>NOTICE</span></div><ul class="notice-list"><li><time>12.18</time><p>2027 시즌 제작 일정 초안 공유<small>기획·연출팀</small></p></li><li><time>12.15</time><p>프로필 사진 및 구성원 정보 업데이트 안내<small>운영팀</small></p></li><li><time>12.11</time><p>공연장 안전 점검 일정 안내<small>무대·기술팀</small></p></li></ul><div style="margin-top:18px"><a class="action-btn" href="#notices">공지 사항 보기 ↗</a></div></section>
+          <section class="panel"><div class="panel-head"><h2>Latest Notices</h2><span>NOTICE</span></div><ul class="notice-list"><li><time>12.18</time><p>2027 시즌 제작 일정 초안 공유<small>기획·연출팀</small></p></li><li><time>12.15</time><p>프로필 사진 및 구성원 정보 업데이트 안내<small>운영팀</small></p></li><li><time>12.11</time><p>공연장 안전 점검 일정 안내<small>무대·기술팀</small></p></li></ul><div style="margin-top:18px"><a class="action-btn" href="staff-notices.html">공지 사항 보기 ↗</a></div></section>
         </div>
-        <div class="quick-grid"><a class="quick-link" href="#productions"><span>01</span><strong>공연 제작 관리</strong><small>작품 및 진행 현황</small></a><a class="quick-link" href="#calendar"><span>02</span><strong>캘린더</strong><small>연습·공연·회의 일정</small></a><a class="quick-link" href="#members"><span>03</span><strong>구성원 디렉터리</strong><small>배우·직원·팀 정보</small></a><a class="quick-link" href="#archive"><span>04</span><strong>자료 아카이브</strong><small>대본·문서·기록 관리</small></a></div>
+        <div class="quick-grid"><a class="quick-link" href="#productions"><span>01</span><strong>공연 제작 관리</strong><small>작품 및 진행 현황</small></a><a class="quick-link" href="staff-calendar.html"><span>02</span><strong>캘린더</strong><small>연습·공연·회의 일정</small></a><a class="quick-link" href="staff-members.html"><span>03</span><strong>구성원 디렉터리</strong><small>배우·직원·팀 정보</small></a><a class="quick-link" href="staff-archive.html"><span>04</span><strong>자료 아카이브</strong><small>대본·문서·기록 관리</small></a></div>
       </section>
+<div class="bottom-note">MEMENTO STAFF OFFICE · OVERVIEW · SCREEN DESIGN PREVIEW · SAMPLE CONTENT ONLY</div>
+</main>
+</div>
+<script>
+ const sidebarToggle=document.getElementById('sidebarToggle');
+ const sidebarOverlay=document.getElementById('sidebarOverlay');
+ function closeSidebar(){document.body.classList.remove('sidebar-open');sidebarToggle.setAttribute('aria-expanded','false');sidebarToggle.setAttribute('aria-label','내부 메뉴 열기');sidebarToggle.textContent='☰';}
+ function openSidebar(){document.body.classList.add('sidebar-open');sidebarToggle.setAttribute('aria-expanded','true');sidebarToggle.setAttribute('aria-label','내부 메뉴 닫기');sidebarToggle.textContent='×';}
+ sidebarToggle.addEventListener('click',()=>document.body.classList.contains('sidebar-open')?closeSidebar():openSidebar());
+ sidebarOverlay.addEventListener('click',closeSidebar);
+ document.addEventListener('keydown',event=>{if(event.key==='Escape')closeSidebar();});
+ </script>
 
-      <section class="section-block" id="productions"><div class="eyebrow">02 / PRODUCTION MANAGEMENT</div><h2 class="section-title">공연 관리</h2><p class="section-intro">작품별 담당 부서와 현재 제작 단계를 확인하는 공간입니다.</p><table class="simple-table"><thead><tr><th>작품명</th><th>담당</th><th>단계</th><th>공연 예정일</th></tr></thead><tbody><tr><td>기억의 객석</td><td>기획·연출팀</td><td>리허설 준비</td><td>2027.02.19</td></tr><tr><td>유리 온실의 밤</td><td>무대·기술팀</td><td>제작 진행</td><td>2027.04.02</td></tr><tr><td>남겨진 장면들</td><td>기록·운영팀</td><td>자료 수집</td><td>2027.05.21</td></tr></tbody></table></section>
-
-      <section class="section-block" id="calendar"><div class="eyebrow">03 / SCHEDULE</div><h2 class="section-title">일정 관리</h2><p class="section-intro">리허설, 제작 회의, 공연 및 사내 일정을 한곳에서 관리합니다.</p><table class="simple-table"><thead><tr><th>날짜</th><th>일정</th><th>장소</th><th>담당</th></tr></thead><tbody><tr><td>2027.01.08</td><td>시즌 제작 회의</td><td>회의실 A</td><td>전 부서</td></tr><tr><td>2027.01.15</td><td>대본 리딩</td><td>연습실 1</td><td>배우·연출</td></tr><tr><td>2027.02.05</td><td>무대 기술 리허설</td><td>메인 스테이지</td><td>무대·기술팀</td></tr></tbody></table></section>
-
-      <section class="section-block" id="members"><div class="eyebrow">04 / PEOPLE & TEAMS</div><h2 class="section-title">인력 관리</h2><p class="section-intro">배우, PD, 연출진 및 각 제작 부서의 역할을 관리합니다.</p><table class="simple-table"><thead><tr><th>이름</th><th>직책</th><th>소속 팀</th><th>구분</th></tr></thead><tbody><tr><td>문해원</td><td>예술감독</td><td>기획·연출팀</td><td>상근</td></tr><tr><td>이도겸</td><td>제작 PD</td><td>기획·연출팀</td><td>상근</td></tr><tr><td>한유리</td><td>무대감독</td><td>무대·기술팀</td><td>상근</td></tr><tr><td>서이안</td><td>배우</td><td>배우·캐스팅팀</td><td>출연진</td></tr></tbody></table></section>
-
-      <section class="section-block" id="archive"><div class="eyebrow">05 / ARCHIVE</div><h2 class="section-title">자료 아카이브</h2><p class="section-intro">대본, 공연 사진, 제작 노트, 세계관 문서 등을 분류해 보관합니다.</p><table class="simple-table"><thead><tr><th>분류</th><th>자료 예시</th><th>관리 부서</th><th>상태</th></tr></thead><tbody><tr><td>PRODUCTION</td><td>시즌 2027 제작 계획서</td><td>기획·연출팀</td><td>등록 예정</td></tr><tr><td>SCRIPT</td><td>기억의 객석 대본</td><td>연출팀</td><td>검토 중</td></tr><tr><td>ARCHIVE</td><td>현상 기록 및 공연 자료</td><td>기록·운영팀</td><td>분류 예정</td></tr></tbody></table></section>
-
-      <section class="section-block" id="notices"><div class="eyebrow">06 / NOTICE BOARD</div><h2 class="section-title">공지 사항</h2><p class="section-intro">내부 공지와 부서별 전달 사항을 모아두는 게시판입니다.</p><table class="simple-table"><thead><tr><th>분류</th><th>제목</th><th>게시 부서</th><th>날짜</th></tr></thead><tbody><tr><td>전체 공지</td><td>2027 시즌 제작 일정 초안 공유</td><td>기획·연출팀</td><td>2026.12.18</td></tr><tr><td>운영 안내</td><td>구성원 프로필 업데이트 안내</td><td>운영팀</td><td>2026.12.15</td></tr></tbody></table></section>
-
-      <section class="section-block anonymous-section" id="anonymous">
-        <div class="eyebrow">07 / STAFF COMMUNITY · ANONYMOUS</div>
-        <div class="community-heading"><div><h2 class="section-title">익명 게시판</h2><p class="section-intro">이름 대신 오늘의 익명으로. 직원들의 가벼운 이야기와 업무 뒷담화(?)가 오가는 공간입니다.</p></div><span class="community-live"><i></i> STAFF LOUNGE</span></div>
-        <div class="community-layout">
-          <div class="community-main">
-            <form class="post-composer" id="postComposer">
-              <div class="composer-top"><span class="anon-avatar">?</span><div><strong>익명으로 이야기하기</strong><small>작성자 정보는 게시글에 표시되지 않습니다.</small></div></div>
-              <input id="postTitle" maxlength="70" placeholder="제목을 입력해 주세요" aria-label="게시글 제목" required>
-              <textarea id="postBody" maxlength="600" rows="3" placeholder="직원들에게 하고 싶은 이야기를 남겨보세요." aria-label="게시글 내용" required></textarea>
-              <div class="composer-bottom"><span>※ 현재는 브라우저 미리보기용 게시판입니다.</span><button class="action-btn" type="submit">익명으로 게시하기 ↗</button></div>
-            </form>
-            <div class="feed-toolbar"><div class="feed-tabs" role="group" aria-label="게시글 정렬"><button class="feed-tab active" type="button" data-feed="latest">최신순</button><button class="feed-tab" type="button" data-feed="popular">공감순</button></div><span id="postCount">POSTS · 04</span></div>
-            <div class="post-feed" id="postFeed" aria-live="polite"></div>
-          </div>
-          <aside class="community-aside">
-            <div class="community-info"><span class="aside-kicker">NOTICE</span><h3>익명 라운지 이용 안내</h3><p>서로의 신원을 추측하거나 개인 정보를 공개하지 말아 주세요. 특정 직원을 향한 괴롭힘과 모욕적인 표현은 삼가 주세요.</p></div>
-            <div class="community-info community-prompt"><span class="aside-kicker">TODAY'S TOPIC</span><h3>오늘의 무대 뒤편은?</h3><p>오늘 있었던 소소한 일, 연습실에서 생긴 일, 아무에게나 말하기 어려웠던 작은 고민까지.</p></div>
-            <div class="community-counter"><strong>ANONYMOUS</strong><span>이름 없이 남기는 사내 이야기</span></div>
-          </aside>
-        </div>
-      </section>
-      <div class="bottom-note">MEMENTO STAFF OFFICE · SCREEN DESIGN PREVIEW · SAMPLE CONTENT ONLY</div>
-    </main>
-  </div>
-  <script>
-    const navLinks=Array.from(document.querySelectorAll('#sideNav a'));
-    const sidebarToggle=document.getElementById('sidebarToggle');
-    const sidebarOverlay=document.getElementById('sidebarOverlay');
-    function closeSidebar(){document.body.classList.remove('sidebar-open');sidebarToggle.setAttribute('aria-expanded','false');sidebarToggle.setAttribute('aria-label','내부 메뉴 열기');sidebarToggle.textContent='☰';}
-    function openSidebar(){document.body.classList.add('sidebar-open');sidebarToggle.setAttribute('aria-expanded','true');sidebarToggle.setAttribute('aria-label','내부 메뉴 닫기');sidebarToggle.textContent='×';}
-    sidebarToggle.addEventListener('click',()=>document.body.classList.contains('sidebar-open')?closeSidebar():openSidebar());
-    sidebarOverlay.addEventListener('click',closeSidebar);
-    navLinks.forEach(link=>link.addEventListener('click',()=>{navLinks.forEach(item=>item.classList.toggle('active',item===link));closeSidebar();}));
-    document.addEventListener('keydown',event=>{if(event.key==='Escape')closeSidebar();});
-    const sections=navLinks.map(link=>document.querySelector(link.getAttribute('href')));
-    if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){navLinks.forEach(link=>link.classList.toggle('active',link.getAttribute('href')==='#'+entry.target.id));}});},{rootMargin:'-18% 0px -68% 0px'});sections.forEach(section=>section&&observer.observe(section));}
-
-    const postFeed=document.getElementById('postFeed');
-    const postCount=document.getElementById('postCount');
-    const seedPosts=[
-      {id:1,author:'익명 027',time:'방금 전',category:'연습실',title:'오늘 연습실 조명 왜 혼자 켜져 있었나요',body:'분명 퇴근할 때 전부 껐는데 다시 들어오니까 무대 쪽만 켜져 있더라고요. 혹시 마지막으로 확인한 분 계신가요?',likes:12,liked:false,comments:[['익명 014','저도 어제 봤어요. 무대감독님께 말씀드렸습니다.'],['익명 031','센서 오작동이라고 전달받았는데 오늘도 그런가요?']]},
-      {id:2,author:'익명 014',time:'18분 전',category:'잡담',title:'구내 휴게실에 새로 들어온 차 맛있네요',body:'이름표가 떨어져 있어서 무슨 차인지는 모르겠는데 향이 좋아요. 드셔본 분?',likes:8,liked:false,comments:[['익명 006','복도 끝 서랍에 있던 홍차 아닌가요?'],['익명 021','그거 제 겁니다... 맛있게 드셨다면 다행입니다.']]},
-      {id:3,author:'익명 031',time:'42분 전',category:'업무',title:'이번 주 일정표 업데이트했습니다',body:'금요일 리허설 시간이 30분 늦춰졌습니다. 기존 공지 확인하셨던 분들도 새 일정표 한 번씩 확인 부탁드려요.',likes:5,liked:false,comments:[['익명 002','확인했습니다. 알려주셔서 감사해요!']]},
-      {id:4,author:'익명 006',time:'1시간 전',category:'질문',title:'기록 연구 구역에서 발견한 오래된 티켓',body:'날짜가 인쇄되지 않은 티켓이 자료 상자에 들어 있던데, 이거 어느 부서로 전달하면 될까요?',likes:17,liked:false,comments:[['익명 019','기록·운영팀 접수함에 넣어두시면 됩니다.'],['익명 027','티켓 사진은 찍지 않는 편이 좋겠어요. 일단 담당자에게 전달해 주세요.']]}
-    ];
-    let posts=seedPosts.map(p=>({...p,comments:p.comments.map(c=>[...c])}));
-    let feedMode='latest';
-    function escapeHTML(value){return String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));}
-    function renderFeed(){
-      const list=posts.slice().sort((a,b)=>feedMode==='popular'?b.likes-a.likes:b.id-a.id);
-      postCount.textContent='POSTS · '+String(posts.length).padStart(2,'0');
-      postFeed.innerHTML='';
-      if(!list.length){postFeed.innerHTML='<div class="feed-empty">아직 게시글이 없습니다. 첫 이야기를 남겨보세요.</div>';return;}
-      list.forEach(post=>{
-        const article=document.createElement('article');article.className='post-card';
-        const comments=post.comments.map(comment=>'<div class="comment-item"><b>'+escapeHTML(comment[0])+'</b><span>'+escapeHTML(comment[1])+'</span></div>').join('');
-        article.innerHTML='<div class="post-meta"><span class="anon-dot">M</span><strong>'+escapeHTML(post.author)+'</strong><span class="post-category">'+escapeHTML(post.category)+'</span><time>'+escapeHTML(post.time)+'</time></div><h3>'+escapeHTML(post.title)+'</h3><div class="post-content">'+escapeHTML(post.body)+'</div><div class="post-actions"><button class="post-action '+(post.liked?'liked':'')+'" type="button" data-like="'+post.id+'">♡ 공감 '+post.likes+'</button><span class="post-action">댓글 '+post.comments.length+'</span></div><div class="comment-list">'+comments+'</div><form class="comment-form" data-comment="'+post.id+'"><input maxlength="180" aria-label="익명 댓글" placeholder="익명으로 댓글 남기기" required><button type="submit">등록</button></form>';
-        postFeed.append(article);
-      });
-    }
-    document.getElementById('postComposer').addEventListener('submit',event=>{
-      event.preventDefault();
-      const title=document.getElementById('postTitle'),body=document.getElementById('postBody');
-      if(!title.value.trim()||!body.value.trim())return;
-      posts.unshift({id:Date.now(),author:'익명 '+String(Math.floor(Math.random()*89)+10).padStart(3,'0'),time:'방금 전',category:'자유',title:title.value.trim(),body:body.value.trim(),likes:0,liked:false,comments:[]});
-      title.value='';body.value='';feedMode='latest';
-      document.querySelectorAll('.feed-tab').forEach(tab=>tab.classList.toggle('active',tab.dataset.feed==='latest'));
-      renderFeed();
-    });
-    postFeed.addEventListener('click',event=>{
-      const button=event.target.closest('[data-like]');if(!button)return;
-      const post=posts.find(item=>item.id===Number(button.dataset.like));if(!post)return;
-      post.liked=!post.liked;post.likes=Math.max(0,post.likes+(post.liked?1:-1));renderFeed();
-    });
-    postFeed.addEventListener('submit',event=>{
-      const form=event.target.closest('[data-comment]');if(!form)return;
-      event.preventDefault();const input=form.querySelector('input');if(!input.value.trim())return;
-      const post=posts.find(item=>item.id===Number(form.dataset.comment));if(!post)return;
-      post.comments.push(['익명 '+String(Math.floor(Math.random()*89)+10).padStart(3,'0'),input.value.trim()]);renderFeed();
-    });
-    document.querySelectorAll('.feed-tab').forEach(tab=>tab.addEventListener('click',()=>{feedMode=tab.dataset.feed;document.querySelectorAll('.feed-tab').forEach(item=>item.classList.toggle('active',item===tab));renderFeed();}));
-    renderFeed();
-  </script>
-</body>
-</html>
+</body></html>
